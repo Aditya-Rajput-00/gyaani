@@ -1,0 +1,66 @@
+# Project Roadmap: Gyaani (ज्ञानी)
+
+**Tagline:** *Learn Smarter. Remember Better.*
+**Last Updated:** 2026-12-15
+**Current Phase:** Phase 1 — Product Planning & Architecture
+**Overall Phase 1 Progress:** 4/10 tasks Completed; 1/10 task In Progress (Task 1.5, awaiting documentation approval and Git commit/push); 5/10 tasks Not Started (Tasks 1.6–1.10)
+
+---
+
+## Status Legend
+
+- **Completed:** Deliverable finalized, reviewed, approved, and committed/pushed (where applicable).
+- **Review Required:** Draft deliverable complete and awaiting independent review/approval.
+- **In Progress:** Active work underway or awaiting final closure steps.
+- **Not Started:** Planned or pending definition; work has not begun.
+- **Blocked:** Cannot proceed until an upstream dependency or decision is resolved.
+
+---
+
+## 14-Phase Project Roadmap Overview
+
+| Phase | Phase Name | Status | Progress |
+| :--- | :--- | :--- | :--- |
+| **Phase 1** | Product Planning & Architecture | **In Progress** | 4/10 Completed; 1/10 In Progress (Task 1.5); 5/10 Not Started (Tasks 1.6–1.10) |
+| **Phase 2** | UI/UX & Design System | **Not Started** | Pending Phase 1 completion |
+| **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
+| **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
+| **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
+| **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
+| **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
+| **Phase 8** | Interactive Learning Features | **Not Started** | Pending planning & foundation |
+| **Phase 9** | Personalized Revision Engine | **Not Started** | Pending planning & foundation |
+| **Phase 10** | Dashboard & Learning Analytics | **Not Started** | Pending planning & foundation |
+| **Phase 11** | Goals, Reminders & PDF Exports | **Not Started** | Pending planning & foundation |
+| **Phase 12** | Security, QA & Optimization | **Not Started** | Pending implementation phases |
+| **Phase 13** | Deployment & Beta Launch | **Not Started** | Pending Day-One readiness gate |
+| **Phase 14** | Post-launch Improvements | **Not Started** | Post-launch scope |
+
+---
+
+## Phase 1: Product Planning & Architecture (Detailed Status)
+
+| Task | Description | Deliverable & Version | Commit | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Task 1.1** | Finalize Product Requirements Document | [PRD.md](file:///d:/Project/gyaani/PRD.md) (`v0.2.0`) | `d3fa05d` | **Completed** |
+| **Task 1.2** | Target Users and Core Learning Problems | [TARGET_USERS_AND_PROBLEMS.md](file:///d:/Project/gyaani/TARGET_USERS_AND_PROBLEMS.md) (Initial approved version) | `f04407b` | **Completed** |
+| **Task 1.3** | Finalize Gyaani MVP Scope | [MVP_SCOPE.md](file:///d:/Project/gyaani/MVP_SCOPE.md) (`v0.1.4`) | `03a3857` | **Completed** |
+| **Task 1.4** | Design Gyaani System Architecture | [SYSTEM_ARCHITECTURE.md](file:///d:/Project/gyaani/SYSTEM_ARCHITECTURE.md) (`v0.1.2`) | `75be863` | **Completed** |
+| **Task 1.5** | Frontend, Backend & AI Communication Documentation | [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1` approved; tracking docs awaiting approval & commit/push) | `Pending` | **In Progress** |
+| **Task 1.6** | Database Schema and Relationships *(designated next task; full task scope pending start)* | — | — | **Not Started** |
+| **Task 1.7** | Pending definition | — | — | **Not Started** |
+| **Task 1.8** | Pending definition *(technology choices noted in architecture docs as deferred to Task 1.8)* | — | — | **Not Started** |
+| **Task 1.9** | Pending definition | — | — | **Not Started** |
+| **Task 1.10** | Pending definition | — | — | **Not Started** |
+
+### Task 1.5 Closure Checklist
+- [x] `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`) reviewed and approved
+- [x] Core project tracking documents (`PROJECT_ROADMAP.md`, `PROJECT_CONTEXT.md`, `CURRENT_TASK.md`, `CHANGELOG.md`, `DECISIONS.md`) drafted
+- [ ] Independent verification of project control documents
+- [ ] Git commit and push to `origin/master`
+
+---
+
+## Phases 2–14: Upcoming Phases (Pending Task Planning)
+
+Detailed task breakdowns for Phases 2 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.

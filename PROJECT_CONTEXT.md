@@ -1,0 +1,141 @@
+# Project Context: Gyaani (ज्ञानी)
+
+**Tagline:** *Learn Smarter. Remember Better.*
+**Last Updated:** 2026-12-15
+**Current Phase:** Phase 1 — Product Planning & Architecture (Task 1.5 approved; tracking consolidation pending commit/push)
+
+This document is the central living reference for the **Gyaani** project, synthesized directly from the five approved Phase 1 planning specifications:
+- [PRD.md](file:///d:/Project/gyaani/PRD.md) (`v0.2.0`)
+- [TARGET_USERS_AND_PROBLEMS.md](file:///d:/Project/gyaani/TARGET_USERS_AND_PROBLEMS.md) (Initial approved version)
+- [MVP_SCOPE.md](file:///d:/Project/gyaani/MVP_SCOPE.md) (`v0.1.4`)
+- [SYSTEM_ARCHITECTURE.md](file:///d:/Project/gyaani/SYSTEM_ARCHITECTURE.md) (`v0.1.2`)
+- [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`)
+
+---
+
+## 1. Vision and Purpose
+
+- **Product Name:** Gyaani (ज्ञानी)
+- **Approved Product Vision:** Help students understand learning materials, prepare more effectively, and remember what they learn through AI-powered learning resources and personalized revision.
+- **Purpose & Differentiation:** Deliver an accurate, personalized, end-to-end browser-based learning journey grounded in the student's own study materials—moving from raw content ingestion to structured notes, active recall, wrong-answer remediation, spaced repetition, and deterministic readiness tracking.
+- **Business Model:** 100% free for students with no subscriptions or paid feature walls, protected by transparent fair-use limits. Optional donations or sponsorships may be considered post-launch without gating core features.
+
+---
+
+## 2. Target Users
+
+Gyaani is built for three confirmed student categories (behavioral specifics remain unvalidated hypotheses pending user research):
+1. **School Students (Classes 6–12):** Textbook chapters, board/school exam prep, foundational definitions/formulas, and bilingual clarity (`EN`/`HI`).
+2. **College Students (UG/PG):** Lecture decks, technical PDFs, handouts, seminar readings, semester courses, and grounded Q&A.
+3. **Competitive Exam Aspirants:** Preparation across **government, engineering, medical, management, and other entrance examinations** (including JEE/NEET, UPSC, GATE, CAT), requiring long-term retention, speed/accuracy tracking, and exam simulation.
+
+---
+
+## 3. Core Problems Being Solved
+
+1. **Understanding:** Condensing lengthy, complex, or cross-language materials into structured explanations, notes, visual aids, and grounded doubt resolution.
+2. **Revision:** Eliminating hours of manual note-making and guiding what to revise next via manual selection, AI recommendations, and adaptive planning.
+3. **Memory Retention:** Overcoming passive re-reading through active recall (quizzes, flashcards), spaced repetition, and targeted wrong-answer drills.
+4. **Exam Preparation:** Providing deterministic readiness tracking, weak-concept diagnostics, syllabus mapping, study timing, question banks, and mock exam simulation without claiming exam-result guarantees.
+
+---
+
+## 4. Core Product Features & Approved MVP Scope
+
+- **Launch Philosophy:** **All-in Production-Ready Day-One Gate.** Development across the 14-phase roadmap may occur incrementally, but public launch waits until all finalized Day-One requirements (`MVP-001`–`MVP-053`, `MEM-001`–`MEM-005`) are implemented, tested, secured, and verified.
+- **Supported Day-One Inputs:**
+  - Multi-document batch uploads: `.pdf`, `.pptx`, `.docx`, pasted text/personal notes.
+  - Day-One **OCR** (scanned PDFs/images) and **handwriting recognition** (Hindi & English, including mixed Hindi-English where supported).
+  - Formula & diagram extraction where technically supported.
+  - **One YouTube video link per chat** when accessible transcripts (or another legitimate method) are available—combinable with multiple uploaded documents in the same workspace, without promising universal transcript availability.
+- **Core Learning Outputs:** Topic-wise summaries, structured notes, important definitions, key formulas, flashcards, practice quizzes, visual learning across **9 finalized formats** (flowcharts, concept maps, mind maps, educational diagrams, timelines, process illustrations, step-by-step visual explanations, charts/graphs, labeled diagrams), and downloadable bilingual/math **PDF revision packs**.
+- **Editable Content & Traceability:** Verifiable source references (`chunk_id`/page/slide/timestamp), direct user editing of AI-generated materials, and version history with restore.
+- **Language Support (Finalized):** **English and Hindi** with independent input/output selection (`EN->EN`, `HI->HI`, `EN->HI`, `HI->EN`), preserving canonical technical terms, mathematical notation, and Devanagari rendering.
+- **Explicit Post-Launch Exclusions:**
+  - Audio features, voice interaction, and text-to-speech (TTS), including audio/video file uploads.
+  - Downloadable native mobile apps (iOS/Android) and installable PWA packaging *(browser caching and service workers remain permitted for Day-One offline access)*.
+
+---
+
+## 5. Main User Workflows
+
+1. **Onboarding & Authentication:** Google OAuth (PKCE + `state` + `nonce`) or Email/Password login -> theme/language/profile setup -> Dashboard.
+2. **Workspace & Material Ingestion:** Create Personal or Shared workspaces (by subject, semester, course, exam) with nested folders -> upload multi-document batches + optional 1 YouTube link/chat -> choose original-file retention -> async `202` job extraction/OCR/HWR/generation -> view/edit study kit with citations & version history.
+3. **Grounded Ask AI & Multimodal Doubt Solver:** Select one of the 5 teaching modes -> ask grounded questions (Individual or Group AI) or submit typed/image/handwritten/equation/diagram doubts -> review verified citations or uncertainty notices.
+4. **Practice, Exam Simulation & Remediation:** Filter Question Bank -> take practice quizzes or timed full-length mock exams/PYQs -> review 5-part wrong-answer feedback -> trigger targeted additional practice.
+5. **Revision, Goals, Timer & Calendar Sync:** Review due spaced-repetition flashcards -> configure multiple simultaneous goals & approve/edit AI-suggested adaptive planner updates -> run Pomodoro (`25/5`) or custom study timer -> sync study sessions/revisions/exams/deadlines two-way with Google Calendar.
+6. **Offline Study & Reconnect Sync:** Read cached saved materials/flashcards offline across reloads -> queue flashcard reviews and timer logs via `client_event_id` -> safely reconcile on reconnect.
+
+---
+
+## 6. AI Capabilities and Teaching Modes
+
+- **Five Finalized Teaching Modes:** (1) **Explain Mode**, (2) **Deep Learning Mode**, (3) **Socratic Mode**, (4) **Exam Mode**, (5) **Quick Revision Mode**.
+- **10 Logical Backend AI Services:** Content Understanding & Summarization, Grounded Ask AI, Multimodal AI Doubt Solver, Quiz & Question Generation (+ rubric-backed short-answer grading), Flashcard Generation, Teaching Mode Controller, Personalized Recommendation Service, Adaptive Revision & Spaced-Repetition Service, Deterministic Performance Analysis Service, and Visual Learning Generation Service.
+- **Grounding & Safety Rules:** AI providers are never called from the frontend; retrieved chunks use untrusted-data delimiters against prompt injection; backend validates every returned `chunk_id` before displaying citations; insufficient context or low OCR confidence triggers explicit uncertainty notices rather than hallucinations.
+
+---
+
+## 7. Workspace and Collaboration Features
+
+- **Workspace Organization & Search:** Multiple workspaces, nested folders/subfolders, permission-checked rename/move/delete, and permission-filtered global search (by workspace, subject, content type, date).
+- **Roles & Permissions:**
+  - **Owner:** Full control (invite/remove members, manage roles & `can_comment`, upload/edit/delete, generate shared materials/quizzes, start Group AI, delete workspace).
+  - **Editor:** Upload, edit, restore versions, organize folders/materials, generate shared study kits/flashcards/visuals/quizzes, start & prompt Group AI.
+  - **Viewer:** Read/study, download permitted exports, search, view Group AI, use private Individual AI, and take quizzes/flashcards privately. Cannot edit, upload, start Group AI, or generate shared artifacts.
+  - **`can_comment` (Separate Flag):** Enables threaded comments, replies, `@mentions`, and notifications; never a workspace role and never grants edit/generation permissions.
+- **Real-Time Collaboration:** Authenticated WebSockets (with REST delta polling fallback) supporting live co-editing, presence, workspace chat, threaded comments, and job progress updates.
+- **Individual vs. Group AI:** Individual AI is private per student and can use personal preference memory; Group AI is shared within the workspace and **strictly excludes** all members' private preference memory and personal analytics.
+
+---
+
+## 8. Personalization and Revision System
+
+- **Personalization Axes:** Difficulty-based (`Easy`, `Medium`, `Hard`), performance-based, and goal-based.
+- **Automatic Preference Memory:** Persists learning preferences across conversations and personal workspaces, with full student controls to **review, edit, reset, or disable** saved preferences—and strict isolation from other workspace members.
+- **Revision & Analytics:** Combines manual selection, 4-signal AI recommendations, and spaced repetition. **Preparation Score** is computed **deterministically** from recorded assessment results, remains hidden behind a neutral insufficient-data state until minimum data exists, and never claims guaranteed exam success.
+- **Goals, Adaptive Planner, Timer & Gamification:** Multiple simultaneous goals (target date, milestones, schedule/progress, insights) across Flexible/Balanced/Intensive styles; conflict detection with mandatory student approval/editing of AI-proposed adjustments; Pomodoro (`25/5`) + custom timer with completed vs. interrupted tracking, reports, and manual corrections; streaks, XP, badges, daily/weekly challenges, milestones, and optional hideable individual/group leaderboards rewarding meaningful learning.
+
+---
+
+## 9. Exam Preparation System
+
+- **Question Bank & Provenance:** Strictly separates **verified previous-year questions (PYQs)**, **AI-generated questions**, and **student-created questions** (AI questions must never be labeled as official PYQs), filterable by exam, board/university, subject, chapter, topic/subtopic, difficulty, format, and year.
+- **Mock Exams & Exam Simulation:** Full-length mock exams, timed exams, negative marking where applicable, pattern-dependent formats (School, College, JEE/NEET, UPSC, GATE, CAT), confirmation prompts if patterns are uncertain/outdated, bookmarking, custom sets, retrying incorrect questions, answer review, saved test history/comparison, and section-based simulation with navigation, mark-for-review, and manual/auto-submission.
+- **5-Part Wrong-Answer Remediation:** (1) Correct answer, (2) Explanation, (3) Relevant source material reference, (4) Weak-concept identification, and (5) Additional practice.
+
+---
+
+## 10. Privacy and Security Requirements
+
+- **Data Categories & Granular Deletion:** Covers original files, extracted text, generated materials & version history, embeddings/indexes, preference memory, workspace chat/comments, processing metadata, operational logs, and backups. Deleting an individual generated material **never** auto-deletes separately retained originals, shared source text used by other materials, or unrelated workspace content.
+- **Consent & Provider Terms:** Private uploads are never used for model training without explicit opt-in consent; third-party AI provider data-retention policies are evaluated separately from no-training terms (no unverified zero-data-retention promises).
+- **Security Controls:** TLS 1.2+, encryption at rest, magic-byte MIME validation, short-lived signed file URLs, CSRF protection on cookie endpoints, refresh-token rotation with reuse detection, and age-appropriate younger-student privacy hooks (`TU-OQ-06` unresolved).
+
+---
+
+## 11. Design and Branding Guidelines
+
+- **Official Palette:** Warm Ivory (`#F3EDDA`), Black (`#171717`), Orange (`#F25623`), Dark Gray (`#4D4D4D`).
+- **Aesthetic Direction:** Minimal and retro-modern; warm, approachable, professional; strong typography and generous whitespace; zero generic coaching-institute clutter.
+- **Themes & Accessibility:** Explicit **Light Mode** and **Dark Mode** (manual or follow device, persisted) plus **High-Contrast Mode**, adjustable text size, keyboard navigation/focus visibility, screen-reader compatibility, captions/transcripts for supported video sources, and WCAG 2.1 Level AA compliance.
+- **Dashboards:** Switchable **School, College, and Competitive Exam** profiles with rearrange/show/hide widgets.
+
+---
+
+## 12. Architecture & Communication Principles (Approved vs. Proposed)
+
+- **Approved Architectural Requirements & Communication Contracts:**
+  - *Topology & Boundaries:* Browser-first **Modular Monolith + Asynchronous Worker Pool** (per approved `SYSTEM_ARCHITECTURE.md` `v0.1.2`, Task 1.4), avoiding unnecessary microservices and using swappable backend adapter interfaces for AI, OCR/HWR, Auth, Storage, Calendar, and Email (AI providers are never called directly from the frontend).
+  - *API & Real-Time Contracts:* `/api/v1/` HTTPS REST/JSON using `snake_case` canonical `{ data, meta }` / `{ error }` envelopes, `X-Request-ID`, `Idempotency-Key`, `202 Accepted` async jobs (`queued`, `processing`, `completed`, `failed`, `cancelled`), and authenticated WebSockets (single-use ticket) with mandatory REST delta polling fallback.
+  - *Integrations & Offline Boundary:* Two-way Google Calendar sync (study sessions, revision schedules, exam dates, deadlines) with `(calendar_connection_id, idempotency_key)` uniqueness, `etag`/`local_version` conflict detection, and user-controlled conflict resolution; offline access to saved materials/flashcards via browser caching/service workers without PWA installation, plus `client_event_id` idempotent reconnect sync.
+  - *Hardware & Source Code Constraints:* Compatible with Windows 11, 8 GB RAM, 512 GB SSD dev laptops (no heavy local LLMs); **partially open-source** separating public UI/utilities/docs from proprietary AI orchestration, personalization, and secrets.
+- **Proposed Architecture Patterns (Awaiting Final Engineering Sign-Off in Task 1.8):**
+  - Hybrid Vector + Full-Text RAG retrieval, CRDT/OT real-time co-editing implementation with periodic version snapshots, optional Ask AI SSE token streaming (`stream: true`), and concrete IndexedDB + optional non-installable Service Worker offline caching implementation (with all database, queue/broker, framework, vendor, and library choices deferred to Task 1.8).
+
+---
+
+## 13. Technical Decisions: Finalized vs. Pending
+
+- **Finalized (Requirements, Approved Architecture Direction & Protocol Contracts):** **Modular Monolith + Asynchronous Worker Pool** topology (`SYSTEM_ARCHITECTURE.md` `v0.1.2`); `/api/v1/` `snake_case` envelopes & `202` async job lifecycle; OAuth PKCE/`state`/`nonce`/CSRF/refresh reuse detection; `Owner`/`Editor`/`Viewer` + `can_comment` backend enforcement; `POST /api/v1/pdf-exports` + `/api/v1/jobs/{job_id}` workflow; workspace-scoped `/api/v1/workspaces/{workspace_id}/doubt-solver/solve`; server-validated `chunk_id` citations; `client_event_id` offline sync; calendar `(calendar_connection_id, idempotency_key)` uniqueness; no direct frontend AI calls; no unnecessary microservices.
+- **Proposed / Pending Task 1.8 & Open Validation:** React + Vite, Python + FastAPI, PostgreSQL (prod) / local dev DB, PyTorch/Hugging Face, `PyMuPDF`/`python-docx`/`python-pptx`, Supabase Auth (candidate), queue/Pub/Sub broker, hybrid Vector + Full-Text RAG, CRDT/OT implementation, optional Ask AI SSE streaming, concrete offline caching implementation, visual/PDF rendering engines, AI/OCR/HWR vendors, SM-2 vs. FSRS, Preparation Score formula/threshold, numerical fair-use quotas, metadata/log/backup retention durations, Hindi UI chrome localization, and `TU-OQ-06`/`08`/`10`.

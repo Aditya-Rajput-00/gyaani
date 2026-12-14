@@ -1,0 +1,121 @@
+# Project Decisions Register: Gyaani (ज्ञानी)
+
+**Last Updated:** 2026-12-15
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), and `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`).
+
+> [!NOTE]
+> **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
+
+---
+
+## 1. Product Decisions
+
+### Approved
+- **Product Identity:** Named **Gyaani (ज्ञानी)** with tagline *"Learn Smarter. Remember Better."* and vision to help students understand learning materials, prepare more effectively, and remember what they learn through AI-powered learning resources and personalized revision.
+- **Target Audience:** School students (Classes 6–12), college students (UG/PG), and competitive exam aspirants across government, engineering, medical, management, and other entrance examinations.
+- **Core Learning Problems:** Understanding, revision, memory retention, and exam preparation.
+- **Free Access & Fair Use:** 100% free for students with no subscriptions or paid feature walls, governed by transparent fair-use limits. Optional donations/sponsorships may be considered post-launch.
+- **Differentiation:** Accurate, personalized, end-to-end learning journey grounded in student-provided materials.
+- **No Exam Guarantees:** Readiness indicators and Preparation Scores reflect recorded practice performance only and must never guarantee exam success.
+- **Source Code Strategy:** Partially open-source (selected UI components, basic document utilities, and docs potentially public; core AI orchestration, personalization/memory logic, proprietary business logic, internal datasets, and secrets kept private).
+
+### Pending
+- **Persona & Problem Validation (`TU-OQ-10`):** Empirical user interviews, cohort recruitment across Classes 6–12, UG/PG, and competitive exams, and V1–V4 validation gates (all current segment profiles are unvalidated hypotheses).
+- **Exact Numerical Fair-Use Quotas (`MVP-UNR-15` / `OQ-09`):** Exact caps on file sizes, OCR/HWR pages, daily AI generations, Doubt Solver queries, and Group AI limits.
+- **Future Sustainability Mechanism:** Whether and how optional post-launch donations or sponsorships are structured.
+
+---
+
+## 2. MVP Scope Decisions
+
+### Approved
+- **Day-One Launch Gate:** All finalized MVP requirements (`MVP-001`–`MVP-053`, `MEM-001`–`MEM-005`) must be implemented, tested, secured, and verified before public launch; internal development proceeds incrementally.
+- **Initial Inputs:** Multi-document batch uploads (`.pdf`, `.pptx`, `.docx`), pasted text/personal notes, Day-One OCR, Day-One Hindi/English handwriting recognition, and **one YouTube video link per chat** (combinable with uploaded documents when accessible transcripts exist, with no universal transcript guarantee).
+- **Study Outputs & Traceability:** Topic-wise summaries, notes, definitions, formulas, flashcards, quizzes, **9 finalized visual learning formats** (flowcharts, concept maps, mind maps, educational diagrams, timelines, process illustrations, step-by-step visual explanations, charts/graphs, labeled diagrams), editable AI content with version history, verifiable source references, and downloadable PDF revision packs.
+- **Workspaces & Collaboration:** Personal and shared workspaces (by subject, semester, course, exam), nested folders, global permission-scoped search, **Owner / Editor / Viewer** roles, separate `can_comment` permissions (threaded comments, replies, `@mentions`), real-time collaborative editing, workspace chat, and Individual vs. Group AI modes.
+- **Study Continuity & Integrations:** Multiple simultaneous learning goals with Flexible/Balanced/Intensive adaptive planner (student must approve/edit AI proposals; conflict detection included), default `25/5` Pomodoro + custom timer (completed vs. interrupted tracking, reports, manual corrections), notifications (read/unread, prefs, muting, optional in-app/email, daily/weekly/custom recurring reminders + pause/disable), two-way Google Calendar sync (study sessions, revision schedules, exam dates, deadlines), browser offline access to saved materials/flashcards + safe reconnect sync, and gamification (streaks, XP, badges, daily/weekly challenges, milestones, optional hideable individual/group leaderboards rewarding meaningful learning).
+- **Explicit Post-Launch Exclusions:** Audio features, voice interaction, text-to-speech (TTS), audio/video file uploads, downloadable native mobile apps (iOS/Android), and PWA installation packaging *(browser caching and service workers remain permitted for Day-One offline access)*.
+
+### Pending
+- **Legacy Office & Text Extensions (`MVP-UNR-04`):** Final status of legacy `.ppt`/`.doc` support and exact plain-text upload extensions (`.txt`, `.md`).
+- **PYQ & Syllabus Catalog Scope (`MVP-UNR-07`):** Initial list of pre-populated boards, universities, and competitive exams, plus PYQ/pattern verification and curation pipeline.
+- **Goal-Based Personalization Granularity (`TU-OQ-08`):** Exact initial goal types and burnout-safe adjustment rules for missed daily goals.
+- **Workspace Sharing Limits (`MVP-UNR-05`):** Invite link mechanics, max workspace member caps, and moderation/reporting tooling.
+
+---
+
+## 3. Architecture Decisions
+
+### Approved
+- **Modular Monolith + Asynchronous Worker Pool Topology:** Approved browser-first architecture direction (`SYSTEM_ARCHITECTURE.md` `v0.1.2`, Task 1.4), avoiding premature microservices for an early-stage product while isolating internal domain modules and asynchronous background workers.
+- **Development Hardware Compatibility:** Architecture must run locally on **Windows 11, 8 GB RAM, and 512 GB SSD** without requiring large local AI models.
+- **Provider Abstraction:** AI, OCR/HWR, embedding, auth, storage, and email integrations sit behind backend adapter interfaces; AI providers are never called directly from the frontend.
+- **Non-PWA Offline Persistence Boundary:** Offline access to saved materials/flashcards survives connectivity loss and supported reloads via browser caching/service workers without shipping an installable PWA; offline AI generation and live collaboration remain disallowed.
+- **Two-Way Calendar Integrity Safeguards:** Requires `(calendar_connection_id, idempotency_key)` uniqueness, `etag` + `local_version` conflict detection, UTC + IANA timezone persistence, deletion propagation, and user-controlled conflict resolution (without promising perfect automatic reconciliation).
+
+### Pending
+- **Proposed Structural Patterns (Pending Task 1.8 / Engineering Sign-Off):** Hybrid Vector + Full-Text RAG retrieval and CRDT/OT real-time co-editing implementation with periodic version snapshots.
+- **Proposed Stack Candidates (Deferred to Task 1.8):** React + Vite (frontend), Python + FastAPI (backend), PostgreSQL (production DB) + local dev DB choice, vector/FTS engine, PyTorch & Hugging Face, `PyMuPDF` / `python-docx` / `python-pptx`, Redis/Valkey or DB-backed job queue & Pub/Sub broker, CRDT/OT library, diagram/PDF rendering engines, and free/low-cost cloud hosting/object-storage vendors.
+- **Offline Caching & Reconciliation Stack (`MVP-UNR-11`):** Exact browser storage wrapper/service-worker implementation and stale-version conflict UX.
+
+---
+
+## 4. API and Communication Decisions
+
+### Approved
+- **Transport & Versioning:** HTTPS/TLS 1.2+ and `wss://`, `/api/v1/` REST/JSON prefix, `snake_case` naming, and `X-Request-ID` correlation propagation.
+- **Canonical Envelopes:** Standardized `{ data, meta }`, `{ data, pagination, meta }`, `{ data (202 job), meta }`, and `{ error }` (`code`, `message`, optional `details`, `request_id`, `retryable`) structures with zero stack-trace/secret/private-content leakage.
+- **Async Job Model:** `HTTP 202 Accepted` with `job_id`, `status_url`, and status lifecycle (`queued`, `processing`, `completed`, `failed`, `cancelled`).
+- **Unified PDF Export Workflow:** `POST /api/v1/pdf-exports` (`study_kit` or `material`) -> `202` -> `GET /api/v1/jobs/{job_id}` -> `GET /api/v1/pdf-exports/{export_id}/download` (short-lived signed URL).
+- **Workspace-Scoped Doubt Solver:** `POST /api/v1/workspaces/{workspace_id}/doubt-solver/solve` enforcing workspace membership, source access, and Group AI private-memory isolation.
+- **Real-Time & Offline Protocols:** Single-use WS ticket auth, channel partitioning by `workspace:{id}` and `user:{id}`, mandatory REST delta polling fallback, `Idempotency-Key` on retry-sensitive mutations, and `client_event_id` idempotent offline batch sync.
+
+### Pending
+- **Ask AI Streaming Mode (`stream: true`):** Optional FastAPI SSE streaming (`delta` / `completed` / `error` with pre-emission citation validation) is **proposed** alongside standard synchronous JSON (`stream: false`); final inclusion/rollout timing pending engineering sign-off.
+- **Exact Numeric Payload & Rate Thresholds:** Max batch upload size, per-endpoint rate-limit windows, and SSE/API timeout budgets pending Task 1.8 / provider benchmarking.
+
+---
+
+## 5. AI and Learning Decisions
+
+### Approved
+- **Finalized Languages:** **English and Hindi** for Day One with independent input/output selection (`EN->EN`, `HI->HI`, `EN->HI`, `HI->EN`), Hindi/English OCR & handwriting support, and strict preservation of technical terms and mathematical notation.
+- **Five Teaching Modes:** Explain Mode, Deep Learning Mode, Socratic Mode, Exam Mode, and Quick Revision Mode.
+- **Source Grounding & Citation Validation:** AI providers are never called from the frontend; backend validates every returned `chunk_id` against the permitted retrieved set and rejects/strips fabricated citations; insufficient context or low OCR confidence returns explicit uncertainty notices.
+- **Deterministic Scoring & Remediation:** Preparation Score is strictly deterministic from recorded assessments (never AI-invented), hidden behind a neutral insufficient-data state until threshold met; quizzes support MCQ, True/False, Short Answer across Easy/Medium/Hard with 5-part wrong-answer feedback; verified PYQs are never mislabeled as AI-generated; uncertain/outdated exam patterns prompt confirmation.
+- **Personalization Memory Controls:** Automatic preference memory persists across workspaces/conversations, provides review/edit/reset/disable controls, and is **strictly excluded** from shared workspace views and Group AI.
+
+### Pending
+- **AI/OCR/HWR Provider Selection (`MVP-UNR-02`, `MVP-UNR-03`):** Final vendor/model choices balancing Devanagari/math accuracy, 8 GB RAM dev constraints, cost, and contractual retention vs. training terms.
+- **Analytics & Spaced-Repetition Algorithms (`MVP-UNR-09`):** Exact Preparation Score weighting formula, minimum assessment threshold, active-timer idle rules, SM-2 vs. FSRS selection, anti-guessing XP scoring rules, and material-deletion analytics behavior.
+
+---
+
+## 6. Security and Privacy Decisions
+
+### Approved
+- **Auth & Session Security:** Google OAuth (PKCE + anti-CSRF `state` + OIDC `nonce` + allowlisted redirects) and Email/Password auth; short-lived access tokens in JS memory only; `HttpOnly`/`Secure`/`SameSite` refresh cookies with rotation and `token_family_id` reuse detection; CSRF protection on cookie-auth state-changing routes; server-side revocation on logout/password reset/account deletion.
+- **Backend Authorization & Isolation:** Every protected REST/WS request enforces backend `Owner`/`Editor`/`Viewer` and `can_comment` checks; Group AI and shared workspaces never access private user memory or personal analytics.
+- **Prompt-Injection Defense:** Retrieved chunks, OCR text, and user inputs are wrapped as untrusted data separated from system instructions, with strict schema and citation enforcement.
+- **Data Retention & Granular Deletion:** User chooses whether original files are retained post-extraction; independent deletion of original files, individual generated materials (without auto-deleting separately retained originals, shared source chunks, or unrelated workspace content), preference memory, and full account deletion; clear separation between immediate active deletion and delayed backup/log expiration.
+- **AI Training & Retention Transparency:** Private student content is never used for model training without explicit opt-in consent; provider data retention is evaluated separately from training policies, and zero-data-retention is never promised unless contractually supported.
+
+### Pending
+- **Auth Provider Implementation (Task 1.8 / `OQ-02`):** Supabase Auth (candidate) vs. custom FastAPI OAuth/JWT implementation.
+- **Younger Student Privacy & Guardian Consent (`TU-OQ-06`):** Legal/policy rules for age-gating, guardian consent, and minor-specific onboarding for Classes 6–8.
+- **Exact Retention Windows (`MVP-UNR-15` / `OQ-12`):** Specific retention and expiration durations for processing metadata, operational logs, and infrastructure backups.
+
+---
+
+## 7. UI/UX and Branding Decisions
+
+### Approved
+- **Official Brand Palette:** Warm Ivory (`#F3EDDA`), Black (`#171717`), Orange (`#F25623`), Dark Gray (`#4D4D4D`).
+- **Visual Direction:** Minimal, retro-modern, warm, approachable, professional, strong typography, generous whitespace, avoiding generic coaching-institute clutter.
+- **Themes & Dashboards:** Light Mode and Dark Mode (manual or follow device, persisted) + High-Contrast Mode; School, College, and Competitive Exam dashboard profiles with dynamic switching and widget rearrange/show/hide controls.
+- **Accessibility:** WCAG 2.1 Level AA compliance including adjustable text size, high-contrast mode, accessible forms/buttons/errors, keyboard navigation/focus indicators, screen-reader compatibility, and captions/transcripts for supported video sources.
+
+### Pending
+- **Full Hindi UI Chrome Localization (`MVP-UNR-08`):** Whether navigation menus and system UI chrome are localized into Hindi on Day One alongside English/Hindi study content.
+- **Theme Token Variants & Typography (`MVP-UNR-14`, `OQ-10`):** Exact CSS color tokens for Dark/High-Contrast modes preserving brand identity and WCAG contrast, plus Latin + Devanagari open-source font pairings.
+- **Visual Diagram & PDF Rendering Libraries (`MVP-UNR-13`):** Selection of frontend diagram/chart libraries and bilingual+math+visual PDF export engine.
