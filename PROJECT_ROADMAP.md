@@ -3,7 +3,7 @@
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-15
 **Current Phase:** Phase 1 — Product Planning & Architecture
-**Overall Phase 1 Progress:** 4/10 tasks Completed; 1/10 task In Progress (Task 1.5, awaiting documentation approval and Git commit/push); 5/10 tasks Not Started (Tasks 1.6–1.10)
+**Overall Phase 1 Progress:** 5/10 tasks Completed; 5/10 tasks Not Started (Tasks 1.6–1.10)
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
-| **Phase 1** | Product Planning & Architecture | **In Progress** | 4/10 Completed; 1/10 In Progress (Task 1.5); 5/10 Not Started (Tasks 1.6–1.10) |
+| **Phase 1** | Product Planning & Architecture | **In Progress** | 5/10 Completed; 5/10 Not Started (Tasks 1.6–1.10) |
 | **Phase 2** | UI/UX & Design System | **Not Started** | Pending Phase 1 completion |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
@@ -46,8 +46,8 @@
 | **Task 1.2** | Target Users and Core Learning Problems | [TARGET_USERS_AND_PROBLEMS.md](file:///d:/Project/gyaani/TARGET_USERS_AND_PROBLEMS.md) (Initial approved version) | `f04407b` | **Completed** |
 | **Task 1.3** | Finalize Gyaani MVP Scope | [MVP_SCOPE.md](file:///d:/Project/gyaani/MVP_SCOPE.md) (`v0.1.4`) | `03a3857` | **Completed** |
 | **Task 1.4** | Design Gyaani System Architecture | [SYSTEM_ARCHITECTURE.md](file:///d:/Project/gyaani/SYSTEM_ARCHITECTURE.md) (`v0.1.2`) | `75be863` | **Completed** |
-| **Task 1.5** | Frontend, Backend & AI Communication Documentation | [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1` approved; tracking docs awaiting approval & commit/push) | `Pending` | **In Progress** |
-| **Task 1.6** | Database Schema and Relationships *(designated next task; full task scope pending start)* | — | — | **Not Started** |
+| **Task 1.5** | Frontend, Backend & AI Communication Documentation | [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`) + core project tracking documents | `a7dbeff` | **Completed** |
+| **Task 1.6** | Database Schema and Relationships *(designated next task; ready to begin, work not started)* | — | — | **Not Started** |
 | **Task 1.7** | Pending definition | — | — | **Not Started** |
 | **Task 1.8** | Pending definition *(technology choices noted in architecture docs as deferred to Task 1.8)* | — | — | **Not Started** |
 | **Task 1.9** | Pending definition | — | — | **Not Started** |
@@ -55,9 +55,9 @@
 
 ### Task 1.5 Closure Checklist
 - [x] `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`) reviewed and approved
-- [x] Core project tracking documents (`PROJECT_ROADMAP.md`, `PROJECT_CONTEXT.md`, `CURRENT_TASK.md`, `CHANGELOG.md`, `DECISIONS.md`) drafted
-- [ ] Independent verification of project control documents
-- [ ] Git commit and push to `origin/master`
+- [x] Core project tracking documents (`PROJECT_ROADMAP.md`, `PROJECT_CONTEXT.md`, `CURRENT_TASK.md`, `CHANGELOG.md`, `DECISIONS.md`) consolidated
+- [x] Independent verification of project control documents
+- [x] Git commit and push to `origin/master` (`a7dbeff`)
 
 ---
 

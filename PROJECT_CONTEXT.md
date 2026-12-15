@@ -2,7 +2,8 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-15
-**Current Phase:** Phase 1 — Product Planning & Architecture (Task 1.5 approved; tracking consolidation pending commit/push)
+**Current Phase:** Phase 1 — Product Planning & Architecture (Tasks 1.1–1.5 Completed; Task 1.6 is the next planned task)
+**Current Status:** Task 1.5 is complete—[FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`) and the core project tracking documents have been committed (`a7dbeff`) and pushed to `origin/master`. **Task 1.6 — Database Schema and Relationships** is the next planned task (Not Started).
 
 This document is the central living reference for the **Gyaani** project, synthesized directly from the five approved Phase 1 planning specifications:
 - [PRD.md](file:///d:/Project/gyaani/PRD.md) (`v0.2.0`)

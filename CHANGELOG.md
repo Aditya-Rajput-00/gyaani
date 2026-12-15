@@ -12,28 +12,24 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.2** | `TARGET_USERS_AND_PROBLEMS.md` — Target Users & Core Problems | Initial approved version | `f04407b` | Pushed to `origin/master` |
 | **1.3** | `MVP_SCOPE.md` — Finalized Day-One MVP Scope | `v0.1.4` | `03a3857` | Pushed to `origin/master` |
 | **1.4** | `SYSTEM_ARCHITECTURE.md` — System Architecture Specification | `v0.1.2` | `75be863` | Pushed to `origin/master` |
-| **1.5** | `FRONTEND_BACKEND_AI_COMMUNICATION.md` — Frontend, Backend & AI Communication Specification | `v0.1.1` | `Pending` | Approved; commit & push pending |
+| **1.5** | `FRONTEND_BACKEND_AI_COMMUNICATION.md` — Frontend, Backend & AI Communication Specification | `v0.1.1` | `a7dbeff` | Pushed to `origin/master` |
 
 ---
 
-## Pending Release / Uncommitted Changes
+## Committed History (`origin/master`)
 
-### Task 1.5 — Communication Specification & Project Management Consolidation (`2026-12-15`)
+### 15 December 2026 (`2026-12-15`)
 
-- **Approved Deliverable:** [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`) passed independent review and is approved; commit and push to `origin/master` remain pending.
-  - **Major Corrections Incorporated in `v0.1.1`:**
-    1. **Authentication Security:** Added OAuth `state` and OIDC `nonce` validation, strictly allowlisted redirect handling, CSRF protection for cookie-authenticated state-changing endpoints, refresh-token rotation with reuse detection (`token_family_id` revocation), secure cookie configuration, and clear frontend/backend token responsibilities while keeping the auth provider vendor-neutral.
+- **`a7dbeff` — Task 1.5 Completed (`FRONTEND_BACKEND_AI_COMMUNICATION.md` `v0.1.1` & Tracking Consolidation):**
+  - **Commit Message:** `docs: finalize Phase 1 communication contracts and tracking docs` (6 files committed, 1,690 insertions, pushed to `origin/master`).
+  - **Approved Deliverable:** [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`) finalized and approved after independent review, incorporating:
+    1. **Authentication Security:** OAuth `state` and OIDC `nonce` validation, strictly allowlisted redirect handling, CSRF protection for cookie-authenticated state-changing endpoints, refresh-token rotation with reuse detection (`token_family_id` revocation), secure cookie configuration, and clear frontend/backend token responsibilities while keeping the auth provider vendor-neutral.
     2. **Workspace Role Consistency:** Standardized `Owner`, `Editor`, `Viewer`, and separate `can_comment` permissions across all sections; clarified `Viewer` read-only Group AI access, `Owner`/`Editor` Group AI initiation and shared quiz generation restrictions, and private Individual AI access.
     3. **PDF Export API Consistency:** Unified PDF exports into one workflow (`POST /api/v1/pdf-exports` -> `202 Accepted` with `job_id` -> `GET /api/v1/jobs/{job_id}` -> `GET /api/v1/pdf-exports/{export_id}/download` signed URL) and clarified Study Kits vs. individual Generated Materials.
     4. **AI Doubt Solver Endpoint Consistency:** Standardized on the workspace-scoped route `POST /api/v1/workspaces/{workspace_id}/doubt-solver/solve` across contracts, sequence diagrams, and endpoint inventory, enforcing workspace membership, source access checks, and Group AI private-memory isolation.
     5. **Canonical API Response Envelopes:** Applied consistent `snake_case` `{ data, meta }`, `{ data, pagination, meta }`, `{ data (job), meta }`, and `{ error }` envelopes across all JSON examples.
     6. **Ask AI Streaming & Cancellation:** Distinguished synchronous Ask AI (`stream: false`), optional FastAPI SSE streaming (`stream: true` with `delta`/`completed`/`error` events, server-side citation validation before final emission, `AbortController` cancellation, and history-check recovery), and `202 Accepted` async jobs.
-- **Project Management Documents Created (Pending Review & Commit):**
-  - `PROJECT_ROADMAP.md`, `PROJECT_CONTEXT.md`, `CURRENT_TASK.md`, `CHANGELOG.md`, `DECISIONS.md`.
-
----
-
-## Committed History (`origin/master`)
+  - **Project Tracking Consolidation:** Created and committed the five root project tracking documents (`PROJECT_ROADMAP.md`, `PROJECT_CONTEXT.md`, `CURRENT_TASK.md`, `CHANGELOG.md`, `DECISIONS.md`).
 
 - **`75be863` — Task 1.4 (`SYSTEM_ARCHITECTURE.md` `v0.1.2`):** Approved modular monolith + async worker system architecture, database entity model, two-way Google Calendar safeguards, younger-student privacy hooks, non-PWA offline caching scope, and key Mermaid data flows.
 - **`03a3857` — Task 1.3 (`MVP_SCOPE.md` `v0.1.4`):** Approved Day-One production-ready MVP scope specification (`MVP-001`–`MVP-053`, `MEM-001`–`MEM-005`), finalized English & Hindi language scope, 5 teaching modes, 9 visual learning formats, exam practice/PYQs/simulation, and post-launch exclusions.
