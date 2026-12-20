@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-20
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), and approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), and approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -130,3 +130,19 @@
 - **Account Deletion Lifecycle:** After the approved account-deletion/purge workflow removes the user's personal data and personal workspaces from active systems, the `USER` row is physically deleted; no terminal user tombstone remains. A sanitized deletion-completion audit event may remain subject to the still-unresolved log-retention period. This does not resolve exact backup or log expiration durations.
 - **Canonical Topic Identity and Private Mastery:** Canonical topics support mapping workspace-specific topics to a common identity. Canonical topic mastery is a deterministic, user-private aggregate of that user's own assessment activity across workspaces; shared workspaces and Group AI cannot discover the user's other workspaces, materials, or scores.
 - **Lightweight Flashcard Revision History:** Per-card revision history preserves stable flashcard identity and associated revision schedules when a card is edited; it does not require full-deck snapshots for individual card edits.
+
+---
+
+## 9. Security, Privacy & Threat Model Decisions (Task 1.7)
+
+### Approved — Pending Git Commit/Push
+- **Design & Requirements Boundary:** `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`) is approved as a technology-neutral security/privacy **design and requirements document**—not proof that controls are implemented, penetration-tested, or legally certified. Covers 9 threat areas (**61 threat IDs**), 21 asset groups (`AST-01`–`AST-21`), 9 trust boundaries (`TB-01`–`TB-09`), the approved 8-step account-deletion purge sequence, and 10 downstream verification gates (`GATE-AUTH-01`–`GATE-LOG-01`).
+- **Technology-Neutral Boundaries:** Keeps database, vector/search, auth provider, LLM/OCR/HWR vendors, queue/broker, KMS, logging, CRDT/OT, PDF/diagram rendering, and package selections strictly deferred to Task 1.8.
+- **Cross-Document Conflict Alignment:** Aligns material-deletion isolation with `MVP-041` / Task 1.6 (`DB` Sec. 8.2) rather than earlier `PRD.md` `PDR-004` wording, aligns Day-One collaboration/OCR/HWR/offline/leaderboard scope with `MVP_SCOPE.md` (`v0.1.4`) rather than earlier `PRD.md` Sec. 22 exclusions, and aligns OAuth/Doubt Solver endpoints with the stricter `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`) contracts rather than simplified `SYSTEM_ARCHITECTURE.md` L.1/L.4 diagrams.
+
+### Open Question
+- **New Task 1.7 Open Questions (`SEC-OQ-01`–`SEC-OQ-06`):** Free-text `@Name` mention scrubbing inside shared message bodies on account deletion (`SEC-OQ-01`), browser-side IndexedDB encryption key model (`SEC-OQ-02`), exact password/reset/invite-token TTLs and policy (`SEC-OQ-03`), uploaded binary malware-scanning strategy (`SEC-OQ-04`), formal incident-response SLAs and breach-notification windows (`SEC-OQ-05`), and exact CORS/CSP/cookie header profiles (`SEC-OQ-06`).
+- **Carried-Forward Upstream Open Questions:** `OQ-01`, `OQ-02`, `OQ-04`, `OQ-09`, `OQ-12`, `OQ-14`, `MVP-UNR-02`–`05`, `MVP-UNR-09`, `MVP-UNR-11`, `MVP-UNR-15`, and `TU-OQ-06` remain explicitly unresolved without invented answers.
+
+### Deferred
+- **Task 1.8 Technology & Vendor Selections:** Concrete relational DB/local dev DB, vector/FTS engine, queue/Pub/Sub broker, auth provider & KDF library/parameters, LLM/embedding/OCR/HWR vendors, CRDT/OT library, visual/PDF rendering engines, private object storage, KMS/key-management mechanism, email provider, WAF/rate-limiter store, structured logging/observability platform, CI/CD secret scanner, and offline storage wrapper library remain deferred to **Task 1.8**.

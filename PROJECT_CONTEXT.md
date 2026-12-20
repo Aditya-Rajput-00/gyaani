@@ -2,8 +2,8 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-20
-**Current Phase:** Phase 1 — Product Planning & Architecture (Tasks 1.1–1.6 **Completed**; Tasks 1.7–1.10 **Not Started**)
-**Current Status:** Tasks 1.1–1.6 are **Completed**. Task 1.6 — Database Schema and Relationships (`v0.1.2`) and its tracking updates were committed and pushed to `origin/master` (`b6d715a`, `2026-12-20`). **Task 1.7 — Security, Privacy & Threat Model Design** is **Not Started** and is ready to begin as the next planned task.
+**Current Phase:** Phase 1 — Product Planning & Architecture (Tasks 1.1–1.6 **Completed**; Task 1.7 **Approved — Awaiting Git Commit/Push**; Tasks 1.8–1.10 **Not Started**)
+**Current Status:** Tasks 1.1–1.6 are **Completed**. Task 1.6 — Database Schema and Relationships (`v0.1.2`) and its tracking updates are closed (`b6d715a`, tracking closure `a3fc300`). **Task 1.7 — Security, Privacy & Threat Model Design** (`SECURITY_PRIVACY_AND_THREAT_MODEL.md`, `v0.1.0`) is **Approved — Awaiting Git Commit/Push** (not yet Completed). **Tasks 1.8–1.10** remain **Not Started** until Task 1.7 is fully closed.
 
 This document is the central living reference for the **Gyaani** project, synthesized from the approved Phase 1 planning specifications and logical database schema:
 - [PRD.md](file:///d:/Project/gyaani/PRD.md) (`v0.2.0`)
@@ -12,6 +12,7 @@ This document is the central living reference for the **Gyaani** project, synthe
 - [SYSTEM_ARCHITECTURE.md](file:///d:/Project/gyaani/SYSTEM_ARCHITECTURE.md) (`v0.1.2`)
 - [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`)
 - [DATABASE_SCHEMA_AND_RELATIONSHIPS.md](file:///d:/Project/gyaani/DATABASE_SCHEMA_AND_RELATIONSHIPS.md) (`v0.1.2`, committed `b6d715a`)
+- [SECURITY_PRIVACY_AND_THREAT_MODEL.md](file:///d:/Project/gyaani/SECURITY_PRIVACY_AND_THREAT_MODEL.md) (`v0.1.0`, approved; pending commit/push)
 
 ---
 
@@ -140,5 +141,6 @@ Gyaani is built for three confirmed student categories (behavioral specifics rem
 ## 13. Technical Decisions: Finalized vs. Pending
 
 - **Finalized (Requirements, Approved Architecture Direction, Protocol Contracts & Logical Schema):** **Modular Monolith + Asynchronous Worker Pool** topology (`SYSTEM_ARCHITECTURE.md` `v0.1.2`); `/api/v1/` `snake_case` envelopes & `202` async job lifecycle; OAuth PKCE/`state`/`nonce`/CSRF/refresh reuse detection; `Owner`/`Editor`/`Viewer` + `can_comment` backend enforcement; `POST /api/v1/pdf-exports` + `/api/v1/jobs/{job_id}` workflow; workspace-scoped `/api/v1/workspaces/{workspace_id}/doubt-solver/solve`; server-validated `chunk_id` citations; `client_event_id` offline sync; calendar `(calendar_connection_id, idempotency_key)` uniqueness; no direct frontend AI calls; no unnecessary microservices. The technology-neutral logical schema (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2`) is approved and **Completed** (`b6d715a`, pushed to `origin/master`): shared content is workspace-owned and isolated through membership/roles; account deletion uses `ON DELETE SET NULL` for shared attributions displayed as **“Deleted User”**, with a sole-owner transfer-or-delete pre-gate, and physically deletes the `USER` row after the approved purge workflow. Canonical-topic mastery is private to the user across workspaces, and lightweight flashcard revisions preserve stable card IDs and revision schedules.
-- **Next Planned Task (Not Started):** Task 1.7 — Security, Privacy & Threat Model Design. Its planned deliverable is `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (not yet created); Task 1.7 is ready to begin now that Task 1.6 is closed. Its scope and measurable acceptance criteria are recorded in `PROJECT_ROADMAP.md` and `CURRENT_TASK.md`.
+- **Security, Privacy & Threat Model Design (Task 1.7 — Approved — Awaiting Git Commit/Push):** [SECURITY_PRIVACY_AND_THREAT_MODEL.md](file:///d:/Project/gyaani/SECURITY_PRIVACY_AND_THREAT_MODEL.md) (`v0.1.0`) is approved as a technology-neutral **design and requirements document** (not proof of implementation or security certification), pending commit/push. It covers 9 threat areas (61 threat IDs), 21 asset groups (`AST-01`–`AST-21`), 9 trust boundaries (`TB-01`–`TB-09`), the approved 8-step account-deletion purge sequence, 10 downstream verification gates (`GATE-AUTH-01`–`GATE-LOG-01`), and open questions (`SEC-OQ-01`–`SEC-OQ-06` plus carried-forward upstream items).
+- **Next Planned Task (Not Started):** Task 1.8 — Technology stack & package versions remains **Not Started** until Task 1.7 is fully closed.
 - **Proposed / Pending Task 1.8 & Open Validation:** React + Vite, Python + FastAPI, PostgreSQL (prod) / local dev DB, PyTorch/Hugging Face, `PyMuPDF`/`python-docx`/`python-pptx`, Supabase Auth (candidate), queue/Pub/Sub broker, hybrid Vector + Full-Text RAG, CRDT/OT implementation, optional Ask AI SSE streaming, concrete offline caching implementation, visual/PDF rendering engines, AI/OCR/HWR vendors, SM-2 vs. FSRS, Preparation Score formula/threshold, numerical fair-use quotas, metadata/log/backup retention durations, Hindi UI chrome localization, and `TU-OQ-06`/`08`/`10`.

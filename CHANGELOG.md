@@ -4,6 +4,15 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 20 December 2026 (`2026-12-20`)
+
+- **Task 1.7 — Security, Privacy & Threat Model Design (`v0.1.0`):** Reviewed and approved as a technology-neutral **design and requirements document** (not proof of implementation or security certification). Covers **61 threat IDs** across 9 threat categories, **21 asset groups** (`AST-01`–`AST-21`), **9 trust boundaries** (`TB-01`–`TB-09`), the approved **8-step account-deletion purge sequence**, **10 downstream verification gates** (`GATE-AUTH-01`–`GATE-LOG-01`), and new open questions (`SEC-OQ-01`–`SEC-OQ-06`) alongside carried-forward upstream open questions. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
+- **Task 1.8 — Technology Stack & Package Versions:** Remains **Not Started** until Task 1.7 is fully closed.
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -15,7 +24,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.5** | `FRONTEND_BACKEND_AI_COMMUNICATION.md` — Frontend, Backend & AI Communication Specification | `v0.1.1` | `a7dbeff` | Pushed to `origin/master` |
 | **1.6** | `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` — Database Schema and Relationships | `v0.1.2` | `b6d715a` | Pushed (`origin/master`, `2026-12-20`) |
 
-> **Next Planned Task:** **Task 1.7 — Security, Privacy & Threat Model Design** is **Not Started** (planned next task; `SECURITY_PRIVACY_AND_THREAT_MODEL.md` has not yet been created).
+> **Next Planned Task:** **Task 1.8 — Technology Stack & Package Versions** is **Not Started** (deferred until Task 1.7 Git closure completes).
 
 ---
 
