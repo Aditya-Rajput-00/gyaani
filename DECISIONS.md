@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-21
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), and approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, pending commit/push).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), and approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -169,8 +169,8 @@
 
 ## 11. Free-First AI Model & Inference Strategy Decisions (Task 1.9)
 
-### Approved — Pending Git Commit/Push
-- **Strategy & Evaluation-Plan Boundary:** `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`) is approved as a **planning and evaluation strategy document**—zero live benchmarks, verified API pricing, or guaranteed free-tier quotas are claimed. Covers 11 Day-One AI workloads (`WL-01`–`WL-11`) and all 5 finalized teaching modes.
+### Approved
+- **Strategy & Evaluation-Plan Boundary:** `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`) is approved, committed, and pushed to `origin/master` (`ffd051a`, `2026-12-21`) as a **planning and evaluation strategy document**—zero live benchmarks, verified API pricing, or guaranteed free-tier quotas are claimed. Covers 11 Day-One AI workloads (`WL-01`–`WL-11`) and all 5 finalized teaching modes.
 - **8 GB RAM / Base-Runtime Boundary:** Reconciles `PyTorch`/`Hugging Face` mentions with Windows 11 / 8 GB RAM / 512 GB SSD (`NFR-008`, `RSK-06`) by keeping `PyTorch` and heavy local neural weights out of the base runtime (no GPU/local LLM assumption).
 - **Separate Privacy Gates & Core Isolation:** Mandates separate evaluation of **Gate A (no-training)** vs. **Gate B (data-retention / abuse logs / caching / ZDR)** on the exact target tier (`PDR-009`), reaffirms `MEM-004` Group AI isolation (`private_memory_applied = false`), `chunk_id` citation allowlist validation, prompt-injection delimiters (`THR-AI-*`), and zero-payload `AI_USAGE_LOG` accounting.
 - **Phase 7 Exit Gates:** Establishes **8 pass/fail exit gates** (`GATE-AI-EVAL-01`–`08`) governing privacy verification, vector dimension alignment, bilingual/math fidelity, OCR/HWR calibration, citation integrity, adversarial/`MEM-004` tests, cost/fallback handling, and 8 GB dev parity.

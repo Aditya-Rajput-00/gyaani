@@ -4,15 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 21 December 2026 (`2026-12-21`)
-
-- **Task 1.9 — Free-First AI Model & Inference Strategy (`v0.1.0`):** Reviewed and approved as a **planning and evaluation strategy document** (not benchmarked results, live-verified pricing, or guaranteed free-tier quotas). Covers **11 Day-One AI workloads** (`WL-01`–`WL-11`), all **5 teaching modes**, Windows 11 / 8 GB RAM alignment (`NFR-008`), **4-tier routing**, **5 swappable backend adapters** + `MockAIAdapter`, separate **Gate A (no-training)** vs. **Gate B (data-retention)** privacy evaluation (`PDR-009`), **8 benchmark datasets** (`DS-01`–`DS-08`), **8 Phase 7 exit gates** (`GATE-AI-EVAL-01`–`08`), and new open questions (`AI-OQ-01`–`AI-OQ-05`). Actual model selection, live pricing/quotas, and benchmarking are **Deferred to Phase 7**. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
-- **Task 1.10 — Document Technical Decisions & Obtain Approval:** Remains **Not Started** until Task 1.9 is fully closed.
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -25,14 +16,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.6** | `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` — Database Schema and Relationships | `v0.1.2` | `b6d715a` | Pushed (`origin/master`, `2026-12-20`) |
 | **1.7** | `SECURITY_PRIVACY_AND_THREAT_MODEL.md` — Security, Privacy & Threat Model Design | `v0.1.0` | `b83939f` | Pushed (`origin/master`, `2026-12-21`) |
 | **1.8** | `TECH_STACK_AND_PACKAGES.md` — Technology Stack & Package Strategy | `v0.1.0` | `f0f1c8f` | Pushed (`origin/master`, `2026-12-21`) |
+| **1.9** | `AI_MODEL_AND_INFERENCE_STRATEGY.md` — Free-First AI Model & Inference Strategy | `v0.1.0` | `ffd051a` | Pushed (`origin/master`, `2026-12-21`) |
 
-> **Next Planned Task:** **Task 1.10 — Document Technical Decisions & Obtain Approval** is **Not Started** (deferred until Task 1.9 Git closure completes).
+> **Next Planned Task:** **Task 1.10 — Document Technical Decisions & Obtain Approval** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 21 December 2026 (`2026-12-21`)
+
+- **`ffd051a` — Task 1.9 Completed (`AI_MODEL_AND_INFERENCE_STRATEGY.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 1.9 AI model and inference strategy and update tracking` (6 files changed, 403 insertions(+), 25 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [AI_MODEL_AND_INFERENCE_STRATEGY.md](file:///d:/Project/gyaani/AI_MODEL_AND_INFERENCE_STRATEGY.md) (`v0.1.0`) approved as a **planning and evaluation strategy document** (not benchmarked results, live-verified pricing, or guaranteed free-tier quotas), covering **11 Day-One AI workloads** (`WL-01`–`WL-11`), all **5 teaching modes**, Windows 11 / 8 GB RAM alignment (`NFR-008`), **4-tier routing**, **5 swappable backend adapters** + `MockAIAdapter`, separate **Gate A (no-training)** vs. **Gate B (data-retention)** privacy evaluation (`PDR-009`), **8 benchmark datasets** (`DS-01`–`DS-08`), **8 Phase 7 exit gates** (`GATE-AI-EVAL-01`–`08`), and new open questions (`AI-OQ-01`–`AI-OQ-05`). Actual model selection, live pricing/quotas, and benchmarking are **Deferred to Phase 7**.
+  - **Task 1.10 Status:** **Not Started** (next planned task; unblocked and ready to begin).
 
 - **`f0f1c8f` — Task 1.8 Completed (`TECH_STACK_AND_PACKAGES.md` `v0.1.0` & Tracking Updates):**
   - **Commit Message:** `docs: approve Task 1.8 tech stack and package strategy and update tracking` (6 files changed, 426 insertions(+), 26 deletions(-); pushed to `origin/master`).

@@ -9,12 +9,17 @@
 
 **Task 1.9 — Free-First AI Model & Inference Strategy**
 
-**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+**Status:** **Completed**
 
 - **Approved deliverable:** [AI_MODEL_AND_INFERENCE_STRATEGY.md](file:///d:/Project/gyaani/AI_MODEL_AND_INFERENCE_STRATEGY.md) (`v0.1.0`), reviewed and approved as a **planning and evaluation strategy document** (not benchmarked results, verified live pricing, or guaranteed free-tier quotas).
 - **Approved coverage:** **11 Day-One AI workloads** (`WL-01`–`WL-11`), all **5 finalized teaching modes**, API vs. local inference reconciled with **Windows 11 / 8 GB RAM / 512 GB SSD** (`NFR-008`), **4-tier routing** with **5 swappable backend adapters** + `MockAIAdapter`, separate **Gate A (no-training)** vs. **Gate B (data-retention)** privacy evaluation (`PDR-009`), **8 Phase 7 benchmark datasets** (`DS-01`–`DS-08`), **8 Phase 7 exit gates** (`GATE-AI-EVAL-01`–`08`), and new open questions (`AI-OQ-01`–`AI-OQ-05`).
 - **Deferred boundary:** Actual LLM, multimodal Doubt Solver, grading, embedding, OCR, and HWR model/provider choices, live pricing/quota verification, runtime benchmarking, and Gate A/B contract verification remain **Deferred to Phase 7**; heavy local neural models remain deferred post-launch.
-- **Remaining closure action:** Commit and push `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`) and related tracking updates. Do not mark Task 1.9 **Completed** before that closure.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `ffd051a` (`2026-12-21`)
+  - **Commit Message:** `docs: approve Task 1.9 AI model and inference strategy and update tracking`
+  - **Committed Scope:** 6 files changed, 403 insertions, 25 deletions
 
 ---
 
@@ -22,7 +27,7 @@
 
 **Task 1.10 — Document Technical Decisions & Obtain Approval**
 
-**Status:** **Not Started**. Task 1.10 must not begin until Task 1.9 is fully closed.
+**Status:** **Not Started**. With Task 1.9 closed (`ffd051a`), Task 1.10 is unblocked and ready to begin as the next task.
 
 - **Scope:** Consolidate Phase 1 technical, architectural, database, security/privacy, stack, and AI-strategy decisions across Tasks 1.1–1.9 and obtain final Phase 1 approval gate before Phase 2.
 
@@ -92,6 +97,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `ffd051a` — Task 1.9 (`AI_MODEL_AND_INFERENCE_STRATEGY.md` `v0.1.0` + project tracking updates)
 - `f0f1c8f` — Task 1.8 (`TECH_STACK_AND_PACKAGES.md` `v0.1.0` + project tracking updates)
 - `b83939f` — Task 1.7 (`SECURITY_PRIVACY_AND_THREAT_MODEL.md` `v0.1.0` + project tracking updates)
 - `b6d715a` — Task 1.6 (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2` + project tracking updates)
