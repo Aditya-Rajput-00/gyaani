@@ -4,15 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 16 December 2026 (`2026-12-16`)
-
-- **Task 1.6 — Database Schema and Relationships (`v0.1.2`):** Passed independent technical review and approved, including the shared-workspace attribution and account-deletion policies, canonical topic/private mastery additions, and lightweight flashcard revision history. The approved workflow physically deletes the `USER` row after purge; shared-workspace attribution is set to `NULL` and displayed as **“Deleted User”**, with a sole-owner transfer-or-delete pre-gate. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
-- **Task 1.7 — Security, Privacy & Threat Model Design:** Defined as the next task, **Not Started** until Task 1.6 is fully closed. `SECURITY_PRIVACY_AND_THREAT_MODEL.md` is the planned deliverable; its scope and acceptance criteria are recorded in `PROJECT_ROADMAP.md` and `CURRENT_TASK.md`. Per user direction, the document content is deferred and has not been created.
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -22,10 +13,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.3** | `MVP_SCOPE.md` — Finalized Day-One MVP Scope | `v0.1.4` | `03a3857` | Pushed to `origin/master` |
 | **1.4** | `SYSTEM_ARCHITECTURE.md` — System Architecture Specification | `v0.1.2` | `75be863` | Pushed to `origin/master` |
 | **1.5** | `FRONTEND_BACKEND_AI_COMMUNICATION.md` — Frontend, Backend & AI Communication Specification | `v0.1.1` | `a7dbeff` | Pushed to `origin/master` |
+| **1.6** | `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` — Database Schema and Relationships | `v0.1.2` | `b6d715a` | Pushed (`origin/master`, `2026-12-20`) |
+
+> **Next Planned Task:** **Task 1.7 — Security, Privacy & Threat Model Design** is **Not Started** (planned next task; `SECURITY_PRIVACY_AND_THREAT_MODEL.md` has not yet been created).
 
 ---
 
 ## Committed History (`origin/master`)
+
+### 20 December 2026 (`2026-12-20`)
+
+- **`b6d715a` — Task 1.6 Completed (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 1.6 logical database schema and update tracking` (6 files changed, 2,279 insertions, 23 deletions; pushed to `origin/master`).
+  - **Approved Deliverable:** [DATABASE_SCHEMA_AND_RELATIONSHIPS.md](file:///d:/Project/gyaani/DATABASE_SCHEMA_AND_RELATIONSHIPS.md) (`v0.1.2`) passed independent technical review and is approved, including shared-workspace attribution (`ON DELETE SET NULL`, displayed as **“Deleted User”**, sole-owner transfer-or-delete pre-gate), account-deletion lifecycle (physical deletion of the `USER` row after purge), canonical topic identity and private canonical-topic mastery, and lightweight flashcard revision history preserving card identity and revision schedules.
+  - **Task 1.7 Status:** **Not Started** (planned next task; `SECURITY_PRIVACY_AND_THREAT_MODEL.md` has not yet been created).
 
 ### 15 December 2026 (`2026-12-15`)
 

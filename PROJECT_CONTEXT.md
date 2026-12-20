@@ -1,9 +1,9 @@
 # Project Context: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-16
-**Current Phase:** Phase 1 — Product Planning & Architecture (Tasks 1.1–1.5 Completed; Task 1.6 approved and awaiting commit/push)
-**Current Status:** Task 1.6 — Database Schema and Relationships — has passed independent technical review. Schema version `0.1.2` and its remaining proposed policies are approved, pending final Git commit and push. **Task 1.7 — Security, Privacy & Threat Model Design** is defined as the next task and remains **Not Started** until Task 1.6 is fully closed.
+**Last Updated:** 2026-12-20
+**Current Phase:** Phase 1 — Product Planning & Architecture (Tasks 1.1–1.6 **Completed**; Tasks 1.7–1.10 **Not Started**)
+**Current Status:** Tasks 1.1–1.6 are **Completed**. Task 1.6 — Database Schema and Relationships (`v0.1.2`) and its tracking updates were committed and pushed to `origin/master` (`b6d715a`, `2026-12-20`). **Task 1.7 — Security, Privacy & Threat Model Design** is **Not Started** and is ready to begin as the next planned task.
 
 This document is the central living reference for the **Gyaani** project, synthesized from the approved Phase 1 planning specifications and logical database schema:
 - [PRD.md](file:///d:/Project/gyaani/PRD.md) (`v0.2.0`)
@@ -11,7 +11,7 @@ This document is the central living reference for the **Gyaani** project, synthe
 - [MVP_SCOPE.md](file:///d:/Project/gyaani/MVP_SCOPE.md) (`v0.1.4`)
 - [SYSTEM_ARCHITECTURE.md](file:///d:/Project/gyaani/SYSTEM_ARCHITECTURE.md) (`v0.1.2`)
 - [FRONTEND_BACKEND_AI_COMMUNICATION.md](file:///d:/Project/gyaani/FRONTEND_BACKEND_AI_COMMUNICATION.md) (`v0.1.1`)
-- [DATABASE_SCHEMA_AND_RELATIONSHIPS.md](file:///d:/Project/gyaani/DATABASE_SCHEMA_AND_RELATIONSHIPS.md) (`v0.1.2`, approved; pending commit/push)
+- [DATABASE_SCHEMA_AND_RELATIONSHIPS.md](file:///d:/Project/gyaani/DATABASE_SCHEMA_AND_RELATIONSHIPS.md) (`v0.1.2`, committed `b6d715a`)
 
 ---
 
@@ -139,6 +139,6 @@ Gyaani is built for three confirmed student categories (behavioral specifics rem
 
 ## 13. Technical Decisions: Finalized vs. Pending
 
-- **Finalized (Requirements, Approved Architecture Direction, Protocol Contracts & Logical Schema):** **Modular Monolith + Asynchronous Worker Pool** topology (`SYSTEM_ARCHITECTURE.md` `v0.1.2`); `/api/v1/` `snake_case` envelopes & `202` async job lifecycle; OAuth PKCE/`state`/`nonce`/CSRF/refresh reuse detection; `Owner`/`Editor`/`Viewer` + `can_comment` backend enforcement; `POST /api/v1/pdf-exports` + `/api/v1/jobs/{job_id}` workflow; workspace-scoped `/api/v1/workspaces/{workspace_id}/doubt-solver/solve`; server-validated `chunk_id` citations; `client_event_id` offline sync; calendar `(calendar_connection_id, idempotency_key)` uniqueness; no direct frontend AI calls; no unnecessary microservices. The technology-neutral logical schema (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2`) is approved, pending commit/push: shared content is workspace-owned and isolated through membership/roles; account deletion uses `ON DELETE SET NULL` for shared attributions displayed as **“Deleted User”**, with a sole-owner transfer-or-delete pre-gate, and physically deletes the `USER` row after the approved purge workflow. Canonical-topic mastery is private to the user across workspaces, and lightweight flashcard revisions preserve stable card IDs and revision schedules.
-- **Next Planned Task (Not Started):** Task 1.7 — Security, Privacy & Threat Model Design. Its planned deliverable is `SECURITY_PRIVACY_AND_THREAT_MODEL.md`; creation and task work are deferred until Task 1.6 is fully closed. Its scope and measurable acceptance criteria are recorded in `PROJECT_ROADMAP.md` and `CURRENT_TASK.md`.
+- **Finalized (Requirements, Approved Architecture Direction, Protocol Contracts & Logical Schema):** **Modular Monolith + Asynchronous Worker Pool** topology (`SYSTEM_ARCHITECTURE.md` `v0.1.2`); `/api/v1/` `snake_case` envelopes & `202` async job lifecycle; OAuth PKCE/`state`/`nonce`/CSRF/refresh reuse detection; `Owner`/`Editor`/`Viewer` + `can_comment` backend enforcement; `POST /api/v1/pdf-exports` + `/api/v1/jobs/{job_id}` workflow; workspace-scoped `/api/v1/workspaces/{workspace_id}/doubt-solver/solve`; server-validated `chunk_id` citations; `client_event_id` offline sync; calendar `(calendar_connection_id, idempotency_key)` uniqueness; no direct frontend AI calls; no unnecessary microservices. The technology-neutral logical schema (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2`) is approved and **Completed** (`b6d715a`, pushed to `origin/master`): shared content is workspace-owned and isolated through membership/roles; account deletion uses `ON DELETE SET NULL` for shared attributions displayed as **“Deleted User”**, with a sole-owner transfer-or-delete pre-gate, and physically deletes the `USER` row after the approved purge workflow. Canonical-topic mastery is private to the user across workspaces, and lightweight flashcard revisions preserve stable card IDs and revision schedules.
+- **Next Planned Task (Not Started):** Task 1.7 — Security, Privacy & Threat Model Design. Its planned deliverable is `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (not yet created); Task 1.7 is ready to begin now that Task 1.6 is closed. Its scope and measurable acceptance criteria are recorded in `PROJECT_ROADMAP.md` and `CURRENT_TASK.md`.
 - **Proposed / Pending Task 1.8 & Open Validation:** React + Vite, Python + FastAPI, PostgreSQL (prod) / local dev DB, PyTorch/Hugging Face, `PyMuPDF`/`python-docx`/`python-pptx`, Supabase Auth (candidate), queue/Pub/Sub broker, hybrid Vector + Full-Text RAG, CRDT/OT implementation, optional Ask AI SSE streaming, concrete offline caching implementation, visual/PDF rendering engines, AI/OCR/HWR vendors, SM-2 vs. FSRS, Preparation Score formula/threshold, numerical fair-use quotas, metadata/log/backup retention durations, Hindi UI chrome localization, and `TU-OQ-06`/`08`/`10`.
