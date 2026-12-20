@@ -4,6 +4,15 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 16 December 2026 (`2026-12-16`)
+
+- **Task 1.6 — Database Schema and Relationships (`v0.1.2`):** Passed independent technical review and approved, including the shared-workspace attribution and account-deletion policies, canonical topic/private mastery additions, and lightweight flashcard revision history. The approved workflow physically deletes the `USER` row after purge; shared-workspace attribution is set to `NULL` and displayed as **“Deleted User”**, with a sole-owner transfer-or-delete pre-gate. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
+- **Task 1.7 — Security, Privacy & Threat Model Design:** Defined as the next task, **Not Started** until Task 1.6 is fully closed. `SECURITY_PRIVACY_AND_THREAT_MODEL.md` is the planned deliverable; its scope and acceptance criteria are recorded in `PROJECT_ROADMAP.md` and `CURRENT_TASK.md`. Per user direction, the document content is deferred and has not been created.
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |

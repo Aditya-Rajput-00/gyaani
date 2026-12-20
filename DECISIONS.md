@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-15
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), and `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`).
+**Last Updated:** 2026-12-16
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), and approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -119,3 +119,14 @@
 - **Full Hindi UI Chrome Localization (`MVP-UNR-08`):** Whether navigation menus and system UI chrome are localized into Hindi on Day One alongside English/Hindi study content.
 - **Theme Token Variants & Typography (`MVP-UNR-14`, `OQ-10`):** Exact CSS color tokens for Dark/High-Contrast modes preserving brand identity and WCAG contrast, plus Latin + Devanagari open-source font pairings.
 - **Visual Diagram & PDF Rendering Libraries (`MVP-UNR-13`):** Selection of frontend diagram/chart libraries and bilingual+math+visual PDF export engine.
+
+---
+
+## 8. Database Schema Decisions (Task 1.6)
+
+### Approved — Pending Git Commit/Push
+- **Technology-Neutral Logical Schema:** `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`) passed independent technical review and is approved. No database engine, vendor, physical DDL, or migration choice is approved by Task 1.6; technology selection remains deferred to Task 1.8.
+- **Shared Workspace Ownership and Attribution:** Shared contributions belong to the workspace rather than the contributor. On account deletion, shared-workspace attribution references use `ON DELETE SET NULL`, display as **“Deleted User”**, and user-identifying mentions are scrubbed. Shared contributions remain available to active members. A sole owner cannot delete their account while other active members remain unless ownership is transferred or the shared workspace is deleted first.
+- **Account Deletion Lifecycle:** After the approved account-deletion/purge workflow removes the user's personal data and personal workspaces from active systems, the `USER` row is physically deleted; no terminal user tombstone remains. A sanitized deletion-completion audit event may remain subject to the still-unresolved log-retention period. This does not resolve exact backup or log expiration durations.
+- **Canonical Topic Identity and Private Mastery:** Canonical topics support mapping workspace-specific topics to a common identity. Canonical topic mastery is a deterministic, user-private aggregate of that user's own assessment activity across workspaces; shared workspaces and Group AI cannot discover the user's other workspaces, materials, or scores.
+- **Lightweight Flashcard Revision History:** Per-card revision history preserves stable flashcard identity and associated revision schedules when a card is edited; it does not require full-deck snapshots for individual card edits.

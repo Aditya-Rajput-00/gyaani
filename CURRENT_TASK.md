@@ -1,30 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-16
 **Current Phase:** Phase 1 — Product Planning & Architecture
 
 ---
 
-## Current Task
+## Task 1.6 Closure
 
 **Task 1.6 — Database Schema and Relationships**
 
-**Status:** **Not Started** (Ready to begin; design and implementation work have not started)
+**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+
+- **Approved deliverable:** [DATABASE_SCHEMA_AND_RELATIONSHIPS.md](file:///d:/Project/gyaani/DATABASE_SCHEMA_AND_RELATIONSHIPS.md) (`v0.1.2`), independently reviewed and approved.
+- **Approved policies:** Shared workspace contributions remain with the workspace; account-deletion attribution FKs use `ON DELETE SET NULL` and render as **“Deleted User”**; a sole-owner shared workspace must have ownership transferred or be deleted before account deletion. Account deletion follows the approved purge workflow and physically deletes the `USER` row. Approved logical refinements include canonical topic identity, strictly user-private canonical-topic mastery across workspaces, and lightweight flashcard revision history that preserves card IDs and revision schedules.
+- **Technology boundary:** Task 1.6 remains technology-neutral. Database-engine/vendor and storage choices remain deferred to Task 1.8.
+- **Remaining closure action:** Commit and push the approved schema and related project updates. Do not mark Task 1.6 Completed before that closure.
 
 ---
 
-## Objective
+## Next Task (Not Started)
 
-Design and document Gyaani's logical database schema, core domain entities, relationships, ownership and isolation boundaries, and data-integrity/indexing constraints aligned with `PRD.md` (`v0.2.0`), `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), and `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`).
+**Task 1.7 — Security, Privacy & Threat Model Design**
 
-> [!IMPORTANT]
-> **Technology Selection Deferred:** Database technology selection (such as PostgreSQL, local development DB engines, or vector/full-text storage backends) remains **deferred** unless separately approved (currently deferred to Task 1.8). Do not approve or lock in database vendor/engine choices as part of Task 1.6 preparation.
+**Status:** **Not Started**. Task 1.7 must not begin until Task 1.6 is fully closed.
 
----
+- **Planned deliverable:** `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (not yet created).
+- **Scope:** Design and requirements for security/privacy purpose and boundaries; assets; trust boundaries and attack surfaces; threat scenarios and impacts for authentication/session security, authorization/workspace isolation, roles/collaboration, uploads/file processing, AI/prompt injection/private-data leakage, personal data and AI memory, account deletion/retention, API abuse/denial of service, and external integrations/OAuth; proposed mitigations and requirements; privacy/data handling; security logging, monitoring and incidents; dependencies on approved architecture, communication contracts and schema; measurable acceptance criteria; exclusions and deferred decisions.
+- **Acceptance criteria:** All listed threat areas and required document sections are covered; scenarios link to impacts and mitigations; approved existing requirements, proposed controls requiring later approval, and open questions are distinctly labeled; content is consistent with approved sources and respects deferred technology choices; measurable acceptance criteria are stated; no implementation or security assurance is claimed.
 
-## Pending Deliverable
-
-- **Deliverable:** Database schema and relationships specification document (pending start; no design or schema files created yet).
+The document content is deferred until Task 1.6 is fully closed; Task 1.7 remains a planned deliverable, not work in progress.
 
 ---
 
