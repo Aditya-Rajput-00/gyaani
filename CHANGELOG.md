@@ -4,6 +4,15 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 21 December 2026 (`2026-12-21`)
+
+- **Task 1.8 — Technology Stack & Package Strategy (`v0.1.0`):** Reviewed and approved as a **proposed planning and package-strategy document** (not installed/tested code or live-verified free-tier pricing). Covers core engineering stack candidates across areas **`(a)`–`(h)`**, Windows 11 / 8 GB RAM / 512 GB SSD dev constraints, lockfile/pinning policy (`Pending Installation Verification (Phases 3–4)`), **5 pre-implementation spikes** (`SPK-01`–`SPK-05`), **7 Phase 3–4 verification gates** (`GATE-STACK-01`–`07`), `PyMuPDF` AGPLv3 vs. BSD `pypdf` license review flag, `OQ-02` auth adapter options, and explicit deferral of free-first LLM, embedding, OCR, and HWR model selection and inference routing to **Task 1.9**. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
+- **Task 1.9 — Define Free-First AI Model & Inference Strategy:** Remains **Not Started** until Task 1.8 is fully closed.
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -16,7 +25,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.6** | `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` — Database Schema and Relationships | `v0.1.2` | `b6d715a` | Pushed (`origin/master`, `2026-12-20`) |
 | **1.7** | `SECURITY_PRIVACY_AND_THREAT_MODEL.md` — Security, Privacy & Threat Model Design | `v0.1.0` | `b83939f` | Pushed (`origin/master`, `2026-12-21`) |
 
-> **Next Planned Task:** **Task 1.8 — Technology Stack & Package Versions** is **Not Started** (next planned task; unblocked and ready to begin).
+> **Next Planned Task:** **Task 1.9 — Define Free-First AI Model & Inference Strategy** is **Not Started** (deferred until Task 1.8 Git closure completes).
 
 ---
 

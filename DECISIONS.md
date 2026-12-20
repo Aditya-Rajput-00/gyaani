@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-21
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), and approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), and approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -146,3 +146,21 @@
 
 ### Deferred
 - **Task 1.8 Technology & Vendor Selections:** Concrete relational DB/local dev DB, vector/FTS engine, queue/Pub/Sub broker, auth provider & KDF library/parameters, LLM/embedding/OCR/HWR vendors, CRDT/OT library, visual/PDF rendering engines, private object storage, KMS/key-management mechanism, email provider, WAF/rate-limiter store, structured logging/observability platform, CI/CD secret scanner, and offline storage wrapper library remain deferred to **Task 1.8**.
+
+---
+
+## 10. Technology Stack & Package Strategy Decisions (Task 1.8)
+
+### Approved — Pending Git Commit/Push
+- **Planning & Pinning Strategy Boundary:** `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`) is approved as a **proposed planning and package-strategy document**—not installed/tested code or live-verified free-tier pricing. Establishes reproducible lockfile pinning (`pyproject.toml` + `uv.lock`/exact lockfile; `package.json` + `package-lock.json`/`npm ci`; runtime vs. dev separation) with zero fabricated live version numbers (`Pending Installation Verification (Phases 3–4)`).
+- **Constraints, Spikes & Gates:** Reaffirms Windows 11 / 8 GB RAM / 512 GB SSD dev compatibility, free-first cost realism, `AuthAdapter`/`JobQueueAdapter`/storage/email/calendar adapter boundaries, **5 pre-implementation spikes** (`SPK-01`–`SPK-05`), and **7 Phase 3–4 verification gates** (`GATE-STACK-01`–`07`).
+
+### Proposed
+- **Recommended Engineering Stack (Pending Phase 3–4 Installation Verification):** React + TypeScript + Vite frontend (React Router, TanStack Query, Zustand, React Hook Form + Zod, Tailwind CSS + Radix UI, `react-markdown` + `remark-math` + `rehype-katex` + `rehype-sanitize`, `Dexie.js`/`idb` non-PWA offline store, `Mermaid`/`Recharts`/`React Flow`); Python + FastAPI + Uvicorn + Pydantic + SQLAlchemy + Alembic + `httpx` backend; PostgreSQL (production; remote dev branch or lightweight local Postgres for dev parity) + `pgvector` + native FTS (`tsvector`/GIN, `simple` + `pg_trgm`); PostgreSQL-backed queue or Redis/Valkey + `ARQ` + `APScheduler`; `argon2-cffi`, `Authlib`, `PyJWT`, `cryptography`; `TipTap`/`Yjs` over FastAPI WebSockets; S3-compatible private object storage (`boto3`, R2/B2/local mock), `structlog`; and QA/CI tooling (`Vitest`, RTL, `Playwright`, `@axe-core/playwright`, `ESLint`/`Prettier`/`tsc`, `pytest`, `ruff`, `mypy`, `bandit`, `gitleaks`, `pip-audit`, `npm audit`).
+
+### Open Question
+- **Stack & Policy Decisions Remaining Open:** `OQ-02` (direct FastAPI OAuth/JWT vs. Supabase Auth candidate), `PyMuPDF` (AGPLv3) vs. BSD `pypdf` license review, `OQ-04` (YouTube transcript extraction method), `OQ-06` / `MVP-UNR-13` (`WeasyPrint` vs. `Typst` vs. sandboxed Chromium PDF engine & 9-format diagram combo), `MVP-UNR-04`–`06`, `MVP-UNR-11`, `MVP-UNR-15`, and `SEC-OQ-01`–`06`.
+
+### Deferred
+- **Deferred to Task 1.9 (Free-First AI Model & Inference Strategy):** Primary/fallback LLMs, multimodal Doubt Solver/vision model, short-answer rubric grading model, multilingual (`EN`/`HI`) embedding model & vector dimension, OCR & handwriting recognition (HWR) benchmarking, API vs. local inference routing (including `PyTorch`/`Hugging Face`), tiered cost/routing caps, and contractual **data-retention vs. no-training** evaluation (`OQ-01`, `MVP-UNR-02`–`03`).
+- **Deferred to Production Hardening:** Dedicated cloud KMS / secret-manager service beyond gitignored `.env` (dev) and host encrypted env secrets (early prod).
