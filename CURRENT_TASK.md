@@ -9,12 +9,17 @@
 
 **Task 1.8 — Technology Stack & Package Strategy**
 
-**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+**Status:** **Completed**
 
 - **Approved deliverable:** [TECH_STACK_AND_PACKAGES.md](file:///d:/Project/gyaani/TECH_STACK_AND_PACKAGES.md) (`v0.1.0`), reviewed and approved as a **proposed planning and package-strategy document** (not installed/tested code or live-verified pricing).
 - **Approved coverage:** Core engineering stack candidates across areas **`(a)`–`(h)`**, Windows 11 / 8 GB RAM / 512 GB SSD dev constraints, free-first cost realism, lockfile/pinning policy (`Pending Installation Verification (Phases 3–4)`), **5 pre-implementation spikes** (`SPK-01`–`SPK-05`), **7 Phase 3–4 verification gates** (`GATE-STACK-01`–`07`), `PyMuPDF` AGPLv3 vs. BSD `pypdf` license review flag, and `OQ-02` auth adapter options.
 - **Deferred boundary:** Free-first LLM, multimodal, grading, embedding, OCR, and HWR model choices, vector dimension, API vs. local inference routing (`PyTorch`/`Hugging Face`), and provider data-retention vs. no-training evaluation (`OQ-01`, `MVP-UNR-02`–`03`) remain **Deferred to Task 1.9**.
-- **Remaining closure action:** Commit and push `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`) and related tracking updates. Do not mark Task 1.8 **Completed** before that closure.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `f0f1c8f` (`2026-12-21`)
+  - **Commit Message:** `docs: approve Task 1.8 tech stack and package strategy and update tracking`
+  - **Committed Scope:** 6 files changed, 426 insertions, 26 deletions
 
 ---
 
@@ -22,7 +27,7 @@
 
 **Task 1.9 — Define Free-First AI Model & Inference Strategy**
 
-**Status:** **Not Started**. Task 1.9 must not begin until Task 1.8 is fully closed.
+**Status:** **Not Started**. With Task 1.8 closed (`f0f1c8f`), Task 1.9 is unblocked and ready to begin as the next task.
 
 - **Deferred scope:** Primary/fallback LLMs, multimodal Doubt Solver/vision model, short-answer rubric grading model, multilingual (`EN`/`HI`) embedding model & vector dimension, OCR & Devanagari/Latin/Hinglish handwriting recognition benchmarking, API vs. local inference routing (`PyTorch`/`Hugging Face` vs. 8 GB RAM limit), tiered routing/caching/cost caps, and separate evaluation of contractual **data-retention vs. no-training** terms (`OQ-01`, `PDR-009`, `MVP-UNR-02`–`03`).
 
@@ -76,6 +81,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `f0f1c8f` — Task 1.8 (`TECH_STACK_AND_PACKAGES.md` `v0.1.0` + project tracking updates)
 - `b83939f` — Task 1.7 (`SECURITY_PRIVACY_AND_THREAT_MODEL.md` `v0.1.0` + project tracking updates)
 - `b6d715a` — Task 1.6 (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2` + project tracking updates)
 - `a7dbeff` — Task 1.5 (`FRONTEND_BACKEND_AI_COMMUNICATION.md` `v0.1.1` + project tracking docs)
