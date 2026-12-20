@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-21
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), and approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), and approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -164,3 +164,24 @@
 ### Deferred
 - **Deferred to Task 1.9 (Free-First AI Model & Inference Strategy):** Primary/fallback LLMs, multimodal Doubt Solver/vision model, short-answer rubric grading model, multilingual (`EN`/`HI`) embedding model & vector dimension, OCR & handwriting recognition (HWR) benchmarking, API vs. local inference routing (including `PyTorch`/`Hugging Face`), tiered cost/routing caps, and contractual **data-retention vs. no-training** evaluation (`OQ-01`, `MVP-UNR-02`–`03`).
 - **Deferred to Production Hardening:** Dedicated cloud KMS / secret-manager service beyond gitignored `.env` (dev) and host encrypted env secrets (early prod).
+
+---
+
+## 11. Free-First AI Model & Inference Strategy Decisions (Task 1.9)
+
+### Approved — Pending Git Commit/Push
+- **Strategy & Evaluation-Plan Boundary:** `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`) is approved as a **planning and evaluation strategy document**—zero live benchmarks, verified API pricing, or guaranteed free-tier quotas are claimed. Covers 11 Day-One AI workloads (`WL-01`–`WL-11`) and all 5 finalized teaching modes.
+- **8 GB RAM / Base-Runtime Boundary:** Reconciles `PyTorch`/`Hugging Face` mentions with Windows 11 / 8 GB RAM / 512 GB SSD (`NFR-008`, `RSK-06`) by keeping `PyTorch` and heavy local neural weights out of the base runtime (no GPU/local LLM assumption).
+- **Separate Privacy Gates & Core Isolation:** Mandates separate evaluation of **Gate A (no-training)** vs. **Gate B (data-retention / abuse logs / caching / ZDR)** on the exact target tier (`PDR-009`), reaffirms `MEM-004` Group AI isolation (`private_memory_applied = false`), `chunk_id` citation allowlist validation, prompt-injection delimiters (`THR-AI-*`), and zero-payload `AI_USAGE_LOG` accounting.
+- **Phase 7 Exit Gates:** Establishes **8 pass/fail exit gates** (`GATE-AI-EVAL-01`–`08`) governing privacy verification, vector dimension alignment, bilingual/math fidelity, OCR/HWR calibration, citation integrity, adversarial/`MEM-004` tests, cost/fallback handling, and 8 GB dev parity.
+
+### Proposed
+- **Tiered Routing, Adapters & Evaluation Harness:** 4-tier routing (`Fast/Lightweight`, `Primary/Balanced`, `Strong/Multimodal`, `Fallback/Circuit-Breaker`), 5 swappable backend adapters (`LLMAdapter`, `VisionDoubtAdapter`, `EmbeddingAdapter`, `OCREngineAdapter`, `HandwritingAdapter`) + deterministic `MockAIAdapter`, workspace-scoped `content_sha256` reuse/caching, and **8 benchmark dataset categories** (`DS-01`–`DS-08`).
+
+### Open Question
+- **New Task 1.9 Open Questions (`AI-OQ-01`–`AI-OQ-05`):** Embedding re-index migration strategy (`AI-OQ-01`), OCR/HWR low-confidence threshold (`AI-OQ-02`), RAG `insufficient_context` similarity cutoff (`AI-OQ-03`), short-answer grading scale (`AI-OQ-04`), and optional paid-overflow budget cap policy (`AI-OQ-05`).
+- **Carried-Forward Open Questions:** Embedding vector dimension (needed before Phase 4 `pgvector` finalization), `OQ-09`/`MVP-UNR-15` fair-use quotas, `OQ-04`, `OQ-12`, `TU-OQ-06`/`09`, and `SEC-OQ-01`–`06`.
+
+### Deferred
+- **Deferred to Phase 7 (`Core AI Learning Engine`):** Actual LLM, multimodal Doubt Solver, short-answer grading, embedding, OCR, and HWR model/provider choices, live pricing/quota verification, runtime benchmarking, and Gate A/B contractual verification (`OQ-01`, `MVP-UNR-02`–`03`).
+- **Deferred Post-Launch:** Heavy local neural model execution on consumer/student hardware.
