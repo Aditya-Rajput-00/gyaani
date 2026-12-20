@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-21
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), and approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), and approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`; pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -145,7 +145,7 @@
 - **Carried-Forward Upstream Open Questions:** `OQ-01`, `OQ-02`, `OQ-04`, `OQ-09`, `OQ-12`, `OQ-14`, `MVP-UNR-02`–`05`, `MVP-UNR-09`, `MVP-UNR-11`, `MVP-UNR-15`, and `TU-OQ-06` remain explicitly unresolved without invented answers.
 
 ### Deferred
-- **Task 1.8 Technology & Vendor Selections:** Concrete relational DB/local dev DB, vector/FTS engine, queue/Pub/Sub broker, auth provider & KDF library/parameters, LLM/embedding/OCR/HWR vendors, CRDT/OT library, visual/PDF rendering engines, private object storage, KMS/key-management mechanism, email provider, WAF/rate-limiter store, structured logging/observability platform, CI/CD secret scanner, and offline storage wrapper library remain deferred to **Task 1.8**.
+- **Resolved Planning Reference (Closed in Tasks 1.8–1.9):** Engineering stack and package-strategy candidates originally deferred from Task 1.7 to Task 1.8 are now completed in `f0f1c8f` (detailed in **Section 10**), and AI model/inference strategy choices are addressed in `ffd051a` (**Section 11**) with actual model selection, live pricing/quotas, and benchmarking **Deferred to Phase 7**.
 
 ---
 
@@ -185,3 +185,15 @@
 ### Deferred
 - **Deferred to Phase 7 (`Core AI Learning Engine`):** Actual LLM, multimodal Doubt Solver, short-answer grading, embedding, OCR, and HWR model/provider choices, live pricing/quota verification, runtime benchmarking, and Gate A/B contractual verification (`OQ-01`, `MVP-UNR-02`–`03`).
 - **Deferred Post-Launch:** Heavy local neural model execution on consumer/student hardware.
+
+---
+
+## 12. Phase 1 Final Approval & Cross-Document Decisions (Task 1.10)
+
+### Approved — Pending Git Commit/Push
+- **Formal Phase 1 Blueprint Sign-Off (`2026-12-21`):** `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`) is formally approved by **Aditya Kumar Singh** on **`2026-12-21`**, closing out the Phase 1 consolidation across Tasks 1.1–1.9 (`d3fa05d` → `ffd051a` / `0d27646`) and authorizing entry to **Phase 2: UI/UX & Design System** after final Task 1.10 Git closure. *(Not proof of implementation, security certification, live pricing, or Phase 2 UI design.)*
+- **Cross-Document Conflict Resolutions Followed:**
+  - *Material Deletion Isolation:* Follows `MVP_SCOPE.md` `MVP-041` / Task 1.6 (`DB` Sec. 8.2) rather than earlier `PRD.md` `PDR-004` wording (deleting one generated material never auto-deletes separately retained originals or shared chunks).
+  - *Day-One Scope Elevations:* Follows `MVP_SCOPE.md` (`v0.1.4`) Day-One Launch Gate rather than earlier `PRD.md` Sec. 22 / `NG-05` / `OQ-05` exclusions for shared workspaces/chat, OCR/HWR, calm opt-in/hideable leaderboards, mock exams, Google Calendar, and non-PWA offline access.
+  - *API Contract Authority:* Follows standardized versioned routes in `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`) rather than simplified diagram labels in `SYSTEM_ARCHITECTURE.md` L.1/L.4.
+- **Open & Deferred Items Carried Forward Intact:** All `Proposed`, `Open Question`, `Deferred`, and `Assumption` items across Tasks 1.1–1.9 (`OQ-*`, `TU-OQ-*`, `MVP-UNR-*`, `SEC-OQ-01`–`06`, `AI-OQ-01`–`05`, `PyMuPDF` AGPLv3 vs. BSD `pypdf`, `OQ-02`, embedding vector dimension, exact package pins, prod KMS, heavy local neural models, and post-launch exclusions) remain preserved and carried forward to Phases 2–14 without invented answers.
