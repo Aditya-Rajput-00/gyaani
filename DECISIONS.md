@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-21
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), and approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`; pending commit/push).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), and approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -190,8 +190,8 @@
 
 ## 12. Phase 1 Final Approval & Cross-Document Decisions (Task 1.10)
 
-### Approved — Pending Git Commit/Push
-- **Formal Phase 1 Blueprint Sign-Off (`2026-12-21`):** `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`) is formally approved by **Aditya Kumar Singh** on **`2026-12-21`**, closing out the Phase 1 consolidation across Tasks 1.1–1.9 (`d3fa05d` → `ffd051a` / `0d27646`) and authorizing entry to **Phase 2: UI/UX & Design System** after final Task 1.10 Git closure. *(Not proof of implementation, security certification, live pricing, or Phase 2 UI design.)*
+### Approved
+- **Formal Phase 1 Blueprint Sign-Off (`2026-12-21`):** `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`) is formally approved by **Aditya Kumar Singh** on **`2026-12-21`** and committed/pushed to `origin/master` (`daa3ea8`, `2026-12-21`), closing out the Phase 1 consolidation across Tasks 1.1–1.9 (`d3fa05d` → `ffd051a` / `0d27646`) and authorizing entry to **Phase 2: UI/UX & Design System**. *(Not proof of implementation, security certification, live pricing, or Phase 2 UI design.)*
 - **Cross-Document Conflict Resolutions Followed:**
   - *Material Deletion Isolation:* Follows `MVP_SCOPE.md` `MVP-041` / Task 1.6 (`DB` Sec. 8.2) rather than earlier `PRD.md` `PDR-004` wording (deleting one generated material never auto-deletes separately retained originals or shared chunks).
   - *Day-One Scope Elevations:* Follows `MVP_SCOPE.md` (`v0.1.4`) Day-One Launch Gate rather than earlier `PRD.md` Sec. 22 / `NG-05` / `OQ-05` exclusions for shared workspaces/chat, OCR/HWR, calm opt-in/hideable leaderboards, mock exams, Google Calendar, and non-PWA offline access.
