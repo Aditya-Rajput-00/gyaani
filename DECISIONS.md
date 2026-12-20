@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-20
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), and approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, pending commit/push).
+**Last Updated:** 2026-12-21
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), and approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -135,8 +135,8 @@
 
 ## 9. Security, Privacy & Threat Model Decisions (Task 1.7)
 
-### Approved — Pending Git Commit/Push
-- **Design & Requirements Boundary:** `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`) is approved as a technology-neutral security/privacy **design and requirements document**—not proof that controls are implemented, penetration-tested, or legally certified. Covers 9 threat areas (**61 threat IDs**), 21 asset groups (`AST-01`–`AST-21`), 9 trust boundaries (`TB-01`–`TB-09`), the approved 8-step account-deletion purge sequence, and 10 downstream verification gates (`GATE-AUTH-01`–`GATE-LOG-01`).
+### Approved
+- **Design & Requirements Boundary:** `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`) is approved, committed, and pushed to `origin/master` (`b83939f`, `2026-12-21`) as a technology-neutral security/privacy **design and requirements document**—not proof that controls are implemented, penetration-tested, or legally certified. Covers 9 threat areas (**61 threat IDs**), 21 asset groups (`AST-01`–`AST-21`), 9 trust boundaries (`TB-01`–`TB-09`), the approved 8-step account-deletion purge sequence, and 10 downstream verification gates (`GATE-AUTH-01`–`GATE-LOG-01`).
 - **Technology-Neutral Boundaries:** Keeps database, vector/search, auth provider, LLM/OCR/HWR vendors, queue/broker, KMS, logging, CRDT/OT, PDF/diagram rendering, and package selections strictly deferred to Task 1.8.
 - **Cross-Document Conflict Alignment:** Aligns material-deletion isolation with `MVP-041` / Task 1.6 (`DB` Sec. 8.2) rather than earlier `PRD.md` `PDR-004` wording, aligns Day-One collaboration/OCR/HWR/offline/leaderboard scope with `MVP_SCOPE.md` (`v0.1.4`) rather than earlier `PRD.md` Sec. 22 exclusions, and aligns OAuth/Doubt Solver endpoints with the stricter `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`) contracts rather than simplified `SYSTEM_ARCHITECTURE.md` L.1/L.4 diagrams.
 

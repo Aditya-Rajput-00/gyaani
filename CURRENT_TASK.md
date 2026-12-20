@@ -1,6 +1,6 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-21
 **Current Phase:** Phase 1 — Product Planning & Architecture
 
 ---
@@ -9,12 +9,17 @@
 
 **Task 1.7 — Security, Privacy & Threat Model Design**
 
-**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+**Status:** **Completed**
 
 - **Approved deliverable:** [SECURITY_PRIVACY_AND_THREAT_MODEL.md](file:///d:/Project/gyaani/SECURITY_PRIVACY_AND_THREAT_MODEL.md) (`v0.1.0`), reviewed and approved as a security/privacy **design and requirements document** (not proof of implementation or security certification).
 - **Approved coverage:** 9 threat categories (**61 threat IDs**), **21 asset groups** (`AST-01`–`AST-21`), **9 trust boundaries** (`TB-01`–`TB-09`), the approved **8-step account-deletion purge sequence**, **10 downstream verification gates** (`GATE-AUTH-01`–`GATE-LOG-01`), and new open questions (`SEC-OQ-01`–`SEC-OQ-06`) alongside carried-forward upstream open questions.
 - **Technology boundary:** Task 1.7 remains technology-neutral. Concrete database, vector/search, auth, AI/OCR/HWR, queue/broker, KMS, logging, CRDT/OT, and PDF/diagram choices remain deferred to Task 1.8.
-- **Remaining closure action:** Commit and push `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`) and related tracking updates. Do not mark Task 1.7 **Completed** before that closure.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `b83939f` (`2026-12-21`)
+  - **Commit Message:** `docs: approve Task 1.7 security, privacy and threat model and update tracking`
+  - **Committed Scope:** 6 files changed, 643 insertions, 29 deletions
 
 ---
 
@@ -22,7 +27,7 @@
 
 **Task 1.8 — Technology Stack & Package Versions** *(pending final definition)*
 
-**Status:** **Not Started**. Task 1.8 must not begin until Task 1.7 is fully closed.
+**Status:** **Not Started**. With Task 1.7 closed (`b83939f`), Task 1.8 is unblocked and ready to begin as the next task.
 
 - **Deferred scope:** Evaluate and finalize concrete technology choices referenced across Tasks 1.4–1.7 (primary DB & local 8 GB RAM dev DB, vector/FTS engine, queue/Pub/Sub broker, auth provider/KDF, LLM/OCR/HWR vendors, CRDT/OT library, visual/PDF rendering engines, object storage, KMS, email, WAF/observability, secret scanning, and offline storage wrapper).
 
@@ -60,6 +65,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `b83939f` — Task 1.7 (`SECURITY_PRIVACY_AND_THREAT_MODEL.md` `v0.1.0` + project tracking updates)
 - `b6d715a` — Task 1.6 (`DATABASE_SCHEMA_AND_RELATIONSHIPS.md` `v0.1.2` + project tracking updates)
 - `a7dbeff` — Task 1.5 (`FRONTEND_BACKEND_AI_COMMUNICATION.md` `v0.1.1` + project tracking docs)
 - `75be863` — Task 1.4 (`SYSTEM_ARCHITECTURE.md` `v0.1.2`)
