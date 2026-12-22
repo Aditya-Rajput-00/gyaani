@@ -1,19 +1,22 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.2 Approved — Awaiting Git Commit/Push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.2 Completed; Task 2.3 ready to begin)
 
 ---
 
-## Task 2.2 Closure
+## Closed Task (Task 2.2)
 
-**Phase 2 — Task 2.2: Define typography, spacing, color and responsive rules**
-
-**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+**Phase 2 — Task 2.2: Define typography, spacing, color and responsive rules** is **Completed**.
 
 - **Approved deliverable:** [DESIGN_SYSTEM_TOKENS_AND_RULES.md](file:///d:/Project/gyaani/DESIGN_SYSTEM_TOKENS_AND_RULES.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`DS-AC-01`–`08` passed).
 - **Approved coverage:** Typography (`Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` + KaTeX math fonts, `display`–`code` scale, Devanagari/LaTeX line heights, `0.90×`–`1.30×` text scaling), `4px`/`8px` spacing & 4/8/12-col grid, verified WCAG 2.1 tokens across Light/Dark/Light HC/Dark HC (`#AD320B`, `#C8C1AE`, `#FF7E52`, AAA-targeted HC pairs; `MVP-UNR-14` baseline), breakpoints (`bp.xs`–`bp.2xl`), `44×44px` touch targets, density tiers, calm reduced motion, focus visibility, and Light-safe PDF parity.
-- **Remaining closure action:** Commit and push `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`) and related tracking updates. Do not mark Task 2.2 **Completed** or start Task 2.3 before that closure.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `731fc46` (`2026-12-22`)
+  - **Commit Message:** `docs: approve Task 2.2 design system tokens and rules`
+  - **Committed Scope:** 6 files changed, 442 insertions, 21 deletions
 
 ---
 
@@ -21,7 +24,7 @@
 
 **Phase 2 — Task 2.3: Design reusable UI components and interaction patterns**
 
-**Status:** **Not Started**. Task 2.3 must not begin until Task 2.2 is fully closed.
+**Status:** **Not Started** (unblocked and ready to begin).
 
 - **Task 2.3 inputs ready:** Approved brand direction (`0739a00`), Task 2.2 tokens & responsive rules (`v0.1.0`), provenance/AI-context badge separation, 5 teaching modes, 9 visual formats, and open items `TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, and `OQ-06`/`MVP-UNR-13`.
 
@@ -138,6 +141,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `731fc46` — Phase 2, Task 2.2 (`DESIGN_SYSTEM_TOKENS_AND_RULES.md` `v0.1.0` + project tracking updates)
 - `0739a00` — Phase 2, Task 2.1 (`BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` `v0.1.0` + project tracking updates)
 - `daa3ea8` — Task 1.10 (`PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` `v0.1.0` + project tracking updates; Phase 1 Completed)
 - `ffd051a` — Task 1.9 (`AI_MODEL_AND_INFERENCE_STRATEGY.md` `v0.1.0` + project tracking updates)
