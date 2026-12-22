@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 approved and awaiting commit/push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 Completed; Task 2.2 ready to begin)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -23,7 +23,7 @@
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
-| **Phase 2** | UI/UX & Design System | **In Progress** | 0/11 Completed; 1/11 approved and awaiting commit/push (Task 2.1); 10/11 Not Started |
+| **Phase 2** | UI/UX & Design System | **In Progress** | 1/11 Completed; 10/11 Not Started |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
@@ -122,7 +122,7 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 
 | Task | Description | Deliverable & Version | Commit | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Task 2.1** | Finalize Gyaani brand guidelines and visual direction | [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`) | — | **Approved — Awaiting Commit/Push** |
+| **Task 2.1** | Finalize Gyaani brand guidelines and visual direction | [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`) | `0739a00` | **Completed** |
 | **Task 2.2** | Define typography, spacing, color and responsive rules | — | — | **Not Started** |
 | **Tasks 2.3–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
 
@@ -133,7 +133,7 @@ The brand guidelines and visual direction deliverable ([BRAND_GUIDELINES_AND_VIS
 - Defines **Light**, **Dark**, and **High-Contrast** mode directions, bilingual **`Gyaani` / `ज्ञानी`** wordmark and stroke iconography direction (no SVG assets yet), academic visual hierarchy across all **5 teaching modes** and **9 visual formats**, and calm opt-in/hideable gamification styling.
 - Preserves all Phase 2 open questions verbatim without invented answers (**`TU-OQ-07`**, **`TU-OQ-09`**, **`OQ-10`**, **`MVP-UNR-08`**, **`MVP-UNR-14`**, plus related cross-phase items).
 
-The task remains **Approved — Awaiting Commit/Push** (not yet **Completed**). **Task 2.2 — Define typography, spacing, color and responsive rules** remains **Not Started** until Task 2.1 Git closure completes.
+The task and its tracking updates were committed and pushed to `origin/master` (`0739a00`, `2026-12-22`). Task 2.1 is **Completed**, and **Task 2.2 — Define typography, spacing, color and responsive rules** is now unblocked and ready to begin (currently **Not Started**).
 
 ---
 

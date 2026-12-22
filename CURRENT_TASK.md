@@ -1,19 +1,22 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 Approved — Awaiting Git Commit/Push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 Completed; Task 2.2 ready to begin)
 
 ---
 
-## Task 2.1 Closure
+## Closed Task (Task 2.1)
 
-**Phase 2 — Task 2.1: Finalize Gyaani brand guidelines and visual direction**
-
-**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+**Phase 2 — Task 2.1: Finalize Gyaani brand guidelines and visual direction** is **Completed**.
 
 - **Approved deliverable:** [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`BG-AC-01`–`09` passed).
 - **Approved coverage:** Core palette (`#F3EDDA`, `#171717`, `#F25623`, `#4D4D4D`), verified WCAG 2.1 contrast guardrails (`#F25623` on `#F3EDDA` = `2.93:1`, `#FFFFFF` on `#F25623` = `3.43:1`, `#171717` on `#F25623` = `5.23:1`, `#4D4D4D` on `#171717` = `2.12:1`), Light/Dark/High-Contrast directions, bilingual `Gyaani` / `ज्ञानी` wordmark & iconography direction (no SVG assets yet), all 5 teaching modes, all 9 visual formats, calm opt-in/hideable gamification, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`, `MVP-UNR-08`, `MVP-UNR-14`).
-- **Remaining closure action:** Commit and push `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`) and related tracking updates. Do not mark Task 2.1 **Completed** or start Task 2.2 before that closure.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `0739a00` (`2026-12-22`)
+  - **Commit Message:** `docs: approve Task 2.1 brand guidelines and visual direction`
+  - **Committed Scope:** 6 files changed, 390 insertions, 26 deletions
 
 ---
 
@@ -21,7 +24,7 @@
 
 **Phase 2 — Task 2.2: Define typography, spacing, color and responsive rules**
 
-**Status:** **Not Started**. Task 2.2 must not begin until Task 2.1 is fully closed.
+**Status:** **Not Started** (unblocked and ready to begin).
 
 - **Task 2.2 inputs ready:** Open-source Latin + Devanagari font pairing, type ramp, line heights, spacing/grid system, derived Light/Dark/High-Contrast CSS custom properties (including darkened `#F25623` text/UI variant and lighter Dark-mode secondary neutral replacing `#4D4D4D`), and semantic state tokens (`OQ-10` / `MVP-UNR-14`).
 
@@ -123,6 +126,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `0739a00` — Phase 2, Task 2.1 (`BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` `v0.1.0` + project tracking updates)
 - `daa3ea8` — Task 1.10 (`PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` `v0.1.0` + project tracking updates; Phase 1 Completed)
 - `ffd051a` — Task 1.9 (`AI_MODEL_AND_INFERENCE_STRATEGY.md` `v0.1.0` + project tracking updates)
 - `f0f1c8f` — Task 1.8 (`TECH_STACK_AND_PACKAGES.md` `v0.1.0` + project tracking updates)

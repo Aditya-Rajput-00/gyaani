@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), and approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`; pending commit/push).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), and approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -202,8 +202,8 @@
 
 ## 13. Brand Guidelines & Visual Direction Decisions (Phase 2, Task 2.1)
 
-### Approved — Pending Git Commit/Push
-- **Brand Identity & Core Palette:** **Gyaani (ज्ञानी)** (*"Learn Smarter. Remember Better."*), calm retro-modern minimal aesthetic rejecting coaching-institute clutter, paywalls, and exam guarantees; exact core hex palette **`#F3EDDA`**, **`#171717`**, **`#F25623`**, **`#4D4D4D`** (`BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` `v0.1.0`, approved `2026-12-22`; pending commit/push).
+### Approved
+- **Brand Identity & Core Palette:** **Gyaani (ज्ञानी)** (*"Learn Smarter. Remember Better."*), calm retro-modern minimal aesthetic rejecting coaching-institute clutter, paywalls, and exam guarantees; exact core hex palette **`#F3EDDA`**, **`#171717`**, **`#F25623`**, **`#4D4D4D`** (`BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` `v0.1.0`, approved `2026-12-22`, committed in `0739a00`).
 - **Verified WCAG 2.1 Contrast Guardrails:** Mathematically calculated reference checks establish `#171717` on `#F3EDDA` (`15.31:1`), `#4D4D4D` on `#F3EDDA` (`7.22:1`), `#171717` on `#F25623` (`5.23:1`), `#F25623` on `#171717` (`5.23:1`), `#000000` on `#F25623` (`6.13:1`), and ban relying on `#F25623` on `#F3EDDA` (`2.93:1`), `#F3EDDA` on `#F25623` (`2.93:1`), `#FFFFFF` on `#F25623` for normal text (`3.43:1`), or `#4D4D4D` on `#171717` (`2.12:1`).
 - **Themes, Accessibility & Honest UI Separation:** **Light**, **Dark** (manual/device, persisted), and **High-Contrast** mode direction targeting **WCAG 2.1 Level AA**; mandatory non-color cues (color + icon/shape + label) for semantic states; strict visual separation of **`verified_pyq`** vs. **`ai_generated`** vs. **`student_created`** badges; unmistakable **Private Individual AI** vs. **Shared Group AI** context pills; and calm opt-in/hideable gamification without panic/hype mechanics.
 
