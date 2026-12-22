@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-21
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), and approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`).
+**Last Updated:** 2026-12-22
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), and approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`; pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -197,3 +197,23 @@
   - *Day-One Scope Elevations:* Follows `MVP_SCOPE.md` (`v0.1.4`) Day-One Launch Gate rather than earlier `PRD.md` Sec. 22 / `NG-05` / `OQ-05` exclusions for shared workspaces/chat, OCR/HWR, calm opt-in/hideable leaderboards, mock exams, Google Calendar, and non-PWA offline access.
   - *API Contract Authority:* Follows standardized versioned routes in `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`) rather than simplified diagram labels in `SYSTEM_ARCHITECTURE.md` L.1/L.4.
 - **Open & Deferred Items Carried Forward Intact:** All `Proposed`, `Open Question`, `Deferred`, and `Assumption` items across Tasks 1.1–1.9 (`OQ-*`, `TU-OQ-*`, `MVP-UNR-*`, `SEC-OQ-01`–`06`, `AI-OQ-01`–`05`, `PyMuPDF` AGPLv3 vs. BSD `pypdf`, `OQ-02`, embedding vector dimension, exact package pins, prod KMS, heavy local neural models, and post-launch exclusions) remain preserved and carried forward to Phases 2–14 without invented answers.
+
+---
+
+## 13. Brand Guidelines & Visual Direction Decisions (Phase 2, Task 2.1)
+
+### Approved — Pending Git Commit/Push
+- **Brand Identity & Core Palette:** **Gyaani (ज्ञानी)** (*"Learn Smarter. Remember Better."*), calm retro-modern minimal aesthetic rejecting coaching-institute clutter, paywalls, and exam guarantees; exact core hex palette **`#F3EDDA`**, **`#171717`**, **`#F25623`**, **`#4D4D4D`** (`BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` `v0.1.0`, approved `2026-12-22`; pending commit/push).
+- **Verified WCAG 2.1 Contrast Guardrails:** Mathematically calculated reference checks establish `#171717` on `#F3EDDA` (`15.31:1`), `#4D4D4D` on `#F3EDDA` (`7.22:1`), `#171717` on `#F25623` (`5.23:1`), `#F25623` on `#171717` (`5.23:1`), `#000000` on `#F25623` (`6.13:1`), and ban relying on `#F25623` on `#F3EDDA` (`2.93:1`), `#F3EDDA` on `#F25623` (`2.93:1`), `#FFFFFF` on `#F25623` for normal text (`3.43:1`), or `#4D4D4D` on `#171717` (`2.12:1`).
+- **Themes, Accessibility & Honest UI Separation:** **Light**, **Dark** (manual/device, persisted), and **High-Contrast** mode direction targeting **WCAG 2.1 Level AA**; mandatory non-color cues (color + icon/shape + label) for semantic states; strict visual separation of **`verified_pyq`** vs. **`ai_generated`** vs. **`student_created`** badges; unmistakable **Private Individual AI** vs. **Shared Group AI** context pills; and calm opt-in/hideable gamification without panic/hype mechanics.
+
+### Proposed
+- **Visual Direction & Identity Details:** Four aesthetic pillars (Paper-Warm Calm, Editorial Precision, Purposeful Warm Accent, Trustworthy Transparency), calm voice/tone do/avoid examples, proposed semantic state color families (success, warning, error, info, low-confidence OCR/HWR/AI, insufficient-data, offline/pending-sync), bilingual `Gyaani` / `ज्ञानी` wordmark lockup options & `1×` cap-height/*shirorekha* clear-space rule, compact app-mark concept direction, uniform-stroke dual-script iconography, visual styling cues for the **5 teaching modes**, and native palette/accessibility styling rules for the **9 visual learning formats**.
+
+### Open Question
+- **Phase 2 Open Items Preserved Intact:** `TU-OQ-07` (notes vs. summaries UX distinction), `TU-OQ-09` (Hindi output terminology style), `OQ-10` / `MVP-UNR-08` (full Day-One Hindi UI chrome localization), `OQ-10` / `MVP-UNR-14` (Latin + Devanagari font pairing and Light/Dark/High-Contrast CSS tokens — queued for Task 2.2), plus related cross-phase items `OQ-06`/`MVP-UNR-13`, `TU-OQ-06`, `TU-OQ-03`/`OQ-07`/`MVP-UNR-09`, `AI-OQ-02`, and `TU-OQ-10`.
+
+### Deferred
+- **Deferred to Phase 2, Task 2.2:** Concrete Latin + Devanagari font pairing, type ramp, line heights, spacing/grid system, elevation, and derived Light/Dark/High-Contrast CSS custom properties (including darkened `#F25623` Light-mode accent and lightened Dark-mode secondary neutral).
+- **Deferred to Later Phase 2 / Phase 3:** SVG logo/wordmark artwork, favicons, icon packs, screen wireframes, component specs, and Tailwind/CSS code.
+- **Deferred to Phases 3–12:** Rendered browser and PDF visual/contrast QA (`@axe-core/playwright`, bilingual Devanagari+math export checks).

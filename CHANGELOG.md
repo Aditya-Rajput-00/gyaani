@@ -4,6 +4,15 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 22 December 2026 (`2026-12-22`)
+
+- **Phase 2 — Task 2.1: Brand Guidelines & Visual Direction (`v0.1.0`):** Reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`BG-AC-01`–`09` passed). Preserves the core palette (`#F3EDDA`, `#171717`, `#F25623`, `#4D4D4D`) with verified WCAG 2.1 contrast guardrails, Light/Dark/High-Contrast mode directions, bilingual `Gyaani` / `ज्ञानी` wordmark & iconography direction (no SVGs yet), academic hierarchy across the 5 teaching modes & 9 visual formats, calm opt-in/hideable gamification, and carried-forward open questions (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`, `MVP-UNR-08`, `MVP-UNR-14`). **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
+- **Phase 2 — Task 2.2 (Define typography, spacing, color and responsive rules):** Remains **Not Started** until Task 2.1 Git closure completes.
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -19,7 +28,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.9** | `AI_MODEL_AND_INFERENCE_STRATEGY.md` — Free-First AI Model & Inference Strategy | `v0.1.0` | `ffd051a` | Pushed (`origin/master`, `2026-12-21`) |
 | **1.10** | `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` — Phase 1 Technical Decisions & Approval Package | `v0.1.0` | `daa3ea8` | Pushed (`origin/master`, `2026-12-21`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.1: Finalize Gyaani brand guidelines and visual direction** is **Not Started** (unblocked and ready to begin).
+> **Next Planned Task:** **Phase 2 — Task 2.2: Define typography, spacing, color and responsive rules** is **Not Started** (deferred until Task 2.1 Git closure completes).
 
 ---
 

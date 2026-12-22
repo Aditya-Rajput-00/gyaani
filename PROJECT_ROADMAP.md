@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-21
-**Current Phase:** Phase 1 Completed — Ready for Phase 2: UI/UX & Design System
+**Last Updated:** 2026-12-22
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 approved and awaiting commit/push)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -23,7 +23,7 @@
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
-| **Phase 2** | UI/UX & Design System | **Not Started** | Unblocked — Ready to begin (Task 2.1 Not Started) |
+| **Phase 2** | UI/UX & Design System | **In Progress** | 0/11 Completed; 1/11 approved and awaiting commit/push (Task 2.1); 10/11 Not Started |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
@@ -118,6 +118,25 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 
 ---
 
-## Phases 2–14: Upcoming Phases (Pending Task Planning)
+## Phase 2: UI/UX & Design System (Detailed Status)
 
-Detailed task breakdowns for Phases 2 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.
+| Task | Description | Deliverable & Version | Commit | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Task 2.1** | Finalize Gyaani brand guidelines and visual direction | [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`) | — | **Approved — Awaiting Commit/Push** |
+| **Task 2.2** | Define typography, spacing, color and responsive rules | — | — | **Not Started** |
+| **Tasks 2.3–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+
+### Task 2.1 Approval and Closure Status
+
+The brand guidelines and visual direction deliverable ([BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md), `v0.1.0`) was reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`BG-AC-01`–`09` passed):
+- Preserves the approved core palette (**`#F3EDDA`**, **`#171717`**, **`#F25623`**, **`#4D4D4D`**) with mathematically verified **WCAG 2.1 contrast guardrails** (`#F25623` on `#F3EDDA` = `2.93:1`, `#FFFFFF` on `#F25623` = `3.43:1`, `#171717` on `#F25623` = `5.23:1`, `#4D4D4D` on `#171717` = `2.12:1`).
+- Defines **Light**, **Dark**, and **High-Contrast** mode directions, bilingual **`Gyaani` / `ज्ञानी`** wordmark and stroke iconography direction (no SVG assets yet), academic visual hierarchy across all **5 teaching modes** and **9 visual formats**, and calm opt-in/hideable gamification styling.
+- Preserves all Phase 2 open questions verbatim without invented answers (**`TU-OQ-07`**, **`TU-OQ-09`**, **`OQ-10`**, **`MVP-UNR-08`**, **`MVP-UNR-14`**, plus related cross-phase items).
+
+The task remains **Approved — Awaiting Commit/Push** (not yet **Completed**). **Task 2.2 — Define typography, spacing, color and responsive rules** remains **Not Started** until Task 2.1 Git closure completes.
+
+---
+
+## Phases 3–14: Upcoming Phases (Pending Task Planning)
+
+Detailed task breakdowns for Phases 3 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.

@@ -1,7 +1,29 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-21
-**Current Phase:** Phase 1 Completed (Tasks 1.1–1.10) — Ready for Phase 2: UI/UX & Design System
+**Last Updated:** 2026-12-22
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 Approved — Awaiting Git Commit/Push)
+
+---
+
+## Task 2.1 Closure
+
+**Phase 2 — Task 2.1: Finalize Gyaani brand guidelines and visual direction**
+
+**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+
+- **Approved deliverable:** [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`BG-AC-01`–`09` passed).
+- **Approved coverage:** Core palette (`#F3EDDA`, `#171717`, `#F25623`, `#4D4D4D`), verified WCAG 2.1 contrast guardrails (`#F25623` on `#F3EDDA` = `2.93:1`, `#FFFFFF` on `#F25623` = `3.43:1`, `#171717` on `#F25623` = `5.23:1`, `#4D4D4D` on `#171717` = `2.12:1`), Light/Dark/High-Contrast directions, bilingual `Gyaani` / `ज्ञानी` wordmark & iconography direction (no SVG assets yet), all 5 teaching modes, all 9 visual formats, calm opt-in/hideable gamification, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`, `MVP-UNR-08`, `MVP-UNR-14`).
+- **Remaining closure action:** Commit and push `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`) and related tracking updates. Do not mark Task 2.1 **Completed** or start Task 2.2 before that closure.
+
+---
+
+## Next Task (Not Started)
+
+**Phase 2 — Task 2.2: Define typography, spacing, color and responsive rules**
+
+**Status:** **Not Started**. Task 2.2 must not begin until Task 2.1 is fully closed.
+
+- **Task 2.2 inputs ready:** Open-source Latin + Devanagari font pairing, type ramp, line heights, spacing/grid system, derived Light/Dark/High-Contrast CSS custom properties (including darkened `#F25623` text/UI variant and lighter Dark-mode secondary neutral replacing `#4D4D4D`), and semantic state tokens (`OQ-10` / `MVP-UNR-14`).
 
 ---
 
@@ -11,23 +33,13 @@
 
 - **Approved deliverable:** [PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md](file:///d:/Project/gyaani/PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md) (`v0.1.0`), formally approved by **Aditya Kumar Singh** on **`2026-12-21`** as the Phase 1 exit gate (*Approved Product and Technical Blueprint*).
 - **Approved coverage:** Consolidates **Tasks 1.1–1.9** across all **14 Phase 1 documents**, preserves every `Proposed`, `Open Question`, `Deferred`, and `Assumption` item intact, documents the cross-document consistency audit, and passes `P1-EXIT-01`–`12` (`P1-EXIT-12`: **Pass — Approved 2026-12-21**).
-- **Phase 2 authorization:** Entry to **Phase 2: UI/UX & Design System** is now unblocked and ready to begin. All carried-forward open questions and spikes continue into Phases 2–13.
+- **Phase 2 authorization:** Entry to **Phase 2: UI/UX & Design System** is authorized. All carried-forward open questions and spikes continue into Phases 2–13.
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `daa3ea8` (`2026-12-21`)
+  - **Commit:** `daa3ea8` (`2026-12-21`; tracking closure `1d27d42`)
   - **Commit Message:** `docs: approve Task 1.10 Phase 1 decisions and sign-off package`
   - **Committed Scope:** 6 files changed, 359 insertions, 24 deletions
-
----
-
-## Next Task (Not Started)
-
-**Phase 2 — Task 2.1: Finalize Gyaani brand guidelines and visual direction**
-
-**Status:** **Not Started** (unblocked and ready to begin).
-
-- **Phase 2 inputs ready:** Official brand palette (`#F3EDDA`, `#171717`, `#F25623`, `#4D4D4D`), retro-modern minimal direction, Light/Dark/High-Contrast modes, WCAG 2.1 Level AA, School/College/Competitive Exam dashboard profiles, 5 teaching modes, 9 visual formats, plus open UX items `TU-OQ-07`/`09`, `OQ-10`/`MVP-UNR-08`/`14`, and `SPK-01`.
 
 ---
 
