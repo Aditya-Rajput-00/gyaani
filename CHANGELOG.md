@@ -4,15 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 22 December 2026 (`2026-12-22`)
-
-- **Phase 2 — Task 2.3: UI Components & Interaction Patterns (`v0.1.0`):** Reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`UC-AC-01`–`08` passed). Specifies reusable form/action controls, max 2-level Study Card, overlays & Global App Shell primitives, provenance & Private/Shared AI badges, validated `chunk_id` citation chips, 5-mode selector, 9-format visual container, canonical job tracker, Low-Confidence/Insufficient-Context Banner, quiz/flashcard/timer/prep-score/calm-gamification patterns, and keyboard/ARIA/4-theme/reflow rules using Task 2.2 tokens only. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
-- **Phase 2 — Task 2.4 (Design landing page):** Remains **Not Started** until Task 2.3 Git closure completes.
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -29,14 +20,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.10** | `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` — Phase 1 Technical Decisions & Approval Package | `v0.1.0` | `daa3ea8` | Pushed (`origin/master`, `2026-12-21`) |
 | **2.1** | `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` — Brand Guidelines & Visual Direction | `v0.1.0` | `0739a00` | Pushed (`origin/master`, `2026-12-22`) |
 | **2.2** | `DESIGN_SYSTEM_TOKENS_AND_RULES.md` — Design System Tokens & Rules | `v0.1.0` | `731fc46` | Pushed (`origin/master`, `2026-12-22`) |
+| **2.3** | `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` — UI Components & Interaction Patterns | `v0.1.0` | `49c31e7` | Pushed (`origin/master`, `2026-12-22`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.4: Design landing page** is **Not Started** (deferred until Task 2.3 Git closure completes).
+> **Next Planned Task:** **Phase 2 — Task 2.4: Design landing page** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 22 December 2026 (`2026-12-22`)
+
+- **`49c31e7` — Phase 2, Task 2.3 Completed (`UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 2.3 UI components and interaction patterns` (6 files changed, 364 insertions(+), 21 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [UI_COMPONENTS_AND_INTERACTION_PATTERNS.md](file:///d:/Project/gyaani/UI_COMPONENTS_AND_INTERACTION_PATTERNS.md) (`v0.1.0`) approved by **Aditya Kumar Singh** on **`2026-12-22`** (`UC-AC-01`–`08` passed), specifying reusable form/action controls, max 2-level Study Card, overlays & Global App Shell primitives, provenance & Private/Shared AI badges, validated `chunk_id` citation chips, 5-mode selector, 9-format visual container, canonical job tracker, Low-Confidence/Insufficient-Context Banner, quiz/flashcard/timer/prep-score/calm-gamification patterns, and keyboard/ARIA/4-theme/reflow rules using Task 2.2 tokens only. **Task 2.3 is Completed.**
+  - **Task 2.4 Status:** **Phase 2 — Task 2.4: Design landing page** is **Not Started** (unblocked and ready to begin).
 
 - **`731fc46` — Phase 2, Task 2.2 Completed (`DESIGN_SYSTEM_TOKENS_AND_RULES.md` `v0.1.0` & Tracking Updates):**
   - **Commit Message:** `docs: approve Task 2.2 design system tokens and rules` (6 files changed, 442 insertions(+), 21 deletions(-); pushed to `origin/master`).

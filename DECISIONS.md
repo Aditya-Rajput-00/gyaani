@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), and approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`; pending commit/push).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), and approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -242,8 +242,8 @@
 
 ## 15. UI Components & Interaction Patterns Decisions (Phase 2, Task 2.3)
 
-### Approved — Pending Git Commit/Push
-- **Component & Interaction Contracts (`v0.1.0`, approved `2026-12-22`; pending commit/push):** `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` establishes token-referenced specifications (zero duplicated hex tables, zero code/SVG/wireframes) for:
+### Approved
+- **Component & Interaction Contracts (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`):** `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` establishes token-referenced specifications (zero duplicated hex tables, zero code/SVG/wireframes) for:
   - Core form/action controls (5 button variants, inputs, password reveal toggle, auto-grow textarea, select/combobox, file dropzone w/ audio-video/error handling & original-file retention toggle, checkboxes/radios/toggles/segmented/tabs) with bilingual `EN`/`HI` expansion tolerance.
   - Containers & Global App Shell primitives (max 2-level Study Card, modals, destructive confirmation dialogs, drawers, mobile bottom sheets, popovers, tooltips, header w/ theme/text-size/language stub, collapsible sidebar/rail, mobile drawer, breadcrumbs, pagination/load-more).
   - Academic, Provenance & AI patterns (`Verified PYQ` / `AI-Generated` / `Student-Created` badges, Private Individual vs. Shared Group AI pills, validated `chunk_id` citation chips + snippet preview, 5-mode selector, 9-format visual container, canonical `/api/v1/jobs/{job_id}` tracker, and Low-Confidence / Insufficient-Context Banner).
