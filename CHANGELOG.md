@@ -4,6 +4,15 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 22 December 2026 (`2026-12-22`)
+
+- **Phase 2 — Task 2.2: Design System Tokens & Rules (`v0.1.0`):** Reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`DS-AC-01`–`08` passed). Defines proposed Latin/Devanagari/mono/math typography (`Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` + KaTeX), `display`–`code` scale & `0.90×`–`1.30×` text scaling, `4px`/`8px` spacing & 4/8/12-col grid, mathematically verified WCAG 2.1 tokens across Light, Dark, Light HC & Dark HC (`#AD320B`, `#C8C1AE`, `#FF7E52`, AAA-targeted HC pairs; `MVP-UNR-14` baseline), responsive breakpoints (`bp.xs`–`bp.2xl`), `44×44px` touch targets, reduced motion, focus visibility, and Light-safe PDF parity. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
+- **Phase 2 — Task 2.3 (Design reusable UI components and interaction patterns):** Remains **Not Started** until Task 2.2 Git closure completes.
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -20,7 +29,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **1.10** | `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` — Phase 1 Technical Decisions & Approval Package | `v0.1.0` | `daa3ea8` | Pushed (`origin/master`, `2026-12-21`) |
 | **2.1** | `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` — Brand Guidelines & Visual Direction | `v0.1.0` | `0739a00` | Pushed (`origin/master`, `2026-12-22`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.2: Define typography, spacing, color and responsive rules** is **Not Started** (unblocked and ready to begin).
+> **Next Planned Task:** **Phase 2 — Task 2.3: Design reusable UI components and interaction patterns** is **Not Started** (deferred until Task 2.2 Git closure completes).
 
 ---
 

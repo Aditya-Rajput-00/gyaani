@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.1 Completed; Task 2.2 ready to begin)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.2 approved and awaiting commit/push)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -23,7 +23,7 @@
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
-| **Phase 2** | UI/UX & Design System | **In Progress** | 1/11 Completed; 10/11 Not Started |
+| **Phase 2** | UI/UX & Design System | **In Progress** | 1/11 Completed; 1/11 approved and awaiting commit/push (Task 2.2); 9/11 Not Started |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
@@ -123,8 +123,19 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | Task | Description | Deliverable & Version | Commit | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Task 2.1** | Finalize Gyaani brand guidelines and visual direction | [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`) | `0739a00` | **Completed** |
-| **Task 2.2** | Define typography, spacing, color and responsive rules | — | — | **Not Started** |
-| **Tasks 2.3–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+| **Task 2.2** | Define typography, spacing, color and responsive rules | [DESIGN_SYSTEM_TOKENS_AND_RULES.md](file:///d:/Project/gyaani/DESIGN_SYSTEM_TOKENS_AND_RULES.md) (`v0.1.0`) | — | **Approved — Awaiting Commit/Push** |
+| **Task 2.3** | Design reusable UI components and interaction patterns | — | — | **Not Started** |
+| **Tasks 2.4–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+
+### Task 2.2 Approval and Closure Status
+
+The typography, spacing, color-token, and responsive-rules specification ([DESIGN_SYSTEM_TOKENS_AND_RULES.md](file:///d:/Project/gyaani/DESIGN_SYSTEM_TOKENS_AND_RULES.md), `v0.1.0`) was reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`DS-AC-01`–`08` passed):
+- Proposed open-source typography (`Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` + KaTeX math fonts, verified in Phases 3 & 11), `display`–`code` type scale with Devanagari/LaTeX line heights, and 4 adjustable text-size tiers (`0.90×`–`1.30×`, `MVP-038`).
+- Defines `4px`/`8px` spacing scale, max 2-level card nesting, 4/8/12-column responsive grid, border radius scale, and border-first elevation rules.
+- Preserves exact core hexes (`#F3EDDA`, `#171717`, `#F25623`, `#4D4D4D`) and mathematically verifies WCAG 2.1 tokens across Light, Dark, Light HC, and Dark HC modes — including **`#AD320B`** Light accent text/focus, **`#C8C1AE`** Dark secondary neutral, **`#FF7E52`** Dark accent text/focus, and AAA-targeted HC pairs — serving as the **`MVP-UNR-14`** baseline pending commit/push.
+- Establishes mobile-first breakpoints (`bp.xs`–`bp.2xl`), `320px` reflow rule, `44×44px` touch targets, density tiers, calm reduced-motion rules, focus visibility, and Light-safe PDF parity.
+
+The task remains **Approved — Awaiting Commit/Push** (not yet **Completed**). **Task 2.3 — Design reusable UI components and interaction patterns** remains **Not Started** until Task 2.2 Git closure completes.
 
 ### Task 2.1 Approval and Closure Status
 

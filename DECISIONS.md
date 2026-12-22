@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), and approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), and approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`; pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -217,3 +217,23 @@
 - **Deferred to Phase 2, Task 2.2:** Concrete Latin + Devanagari font pairing, type ramp, line heights, spacing/grid system, elevation, and derived Light/Dark/High-Contrast CSS custom properties (including darkened `#F25623` Light-mode accent and lightened Dark-mode secondary neutral).
 - **Deferred to Later Phase 2 / Phase 3:** SVG logo/wordmark artwork, favicons, icon packs, screen wireframes, component specs, and Tailwind/CSS code.
 - **Deferred to Phases 3–12:** Rendered browser and PDF visual/contrast QA (`@axe-core/playwright`, bilingual Devanagari+math export checks).
+
+---
+
+## 14. Design System Tokens & Rules Decisions (Phase 2, Task 2.2)
+
+### Approved — Pending Git Commit/Push
+- **Typography Scale, Spacing & Layout Rules:** `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`; pending commit/push) establishes the `display`–`code` type scale (`16px` root, generous Devanagari/mixed-script line heights, anti-tracking/anti-clipping guardrails, `0.90×`–`1.30×` adjustable text-size tiers per `MVP-038`), `4px`/`8px` spacing scale, max 2-level card nesting, 4/8/12-column responsive grid, border radius scale (`0px`–`9999px`), and flat border-first elevation rules.
+- **Verified Light, Dark & High-Contrast Color Tokens (`MVP-UNR-14` Baseline):** Preserves exact core hexes (`#F3EDDA`, `#171717`, `#F25623`, `#4D4D4D`) and adopts mathematically verified semantic token tables across Light, Dark, Light HC, and Dark HC modes — including darkened Light accent text/link/focus **`#AD320B`** (`5.01:1`–`6.49:1`), Light CTA hover/active **`#F56E42`** / **`#E85120`** with `#171717` ink (`6.14:1` / `4.81:1`), Dark lightened secondary neutral **`#C8C1AE`** (`8.00:1`–`9.98:1`), Dark accent text/focus **`#FF7E52`** (`5.72:1`–`7.14:1`), and AAA-targeted HC pairs (`>= 7.0:1`, `#000000` on `#F25623` = `6.13:1`, `#000000` on `#FF7043` = `7.65:1`).
+- **Responsive, Touch, Motion & Print Parity Rules:** Mobile-first breakpoints (`bp.xs`–`bp.2xl`) with `320px` / `400%` zoom reflow rule, `44×44px` minimum touch targets, profile/workflow density rules, calm reduced-motion (`prefers-reduced-motion: reduce`), visible `:focus-visible` outlines, and Light-safe print/PDF token mapping.
+
+### Proposed
+- **Font Package Choices (Pending Phase 3 & Phase 11 Verification):** `Inter` / `Noto Sans` (Latin) + `Noto Sans Devanagari` + `JetBrains Mono` + KaTeX math fonts (optional `Plus Jakarta Sans` display accent).
+
+### Open Question
+- **Preserved Open Items:** `TU-OQ-07` (notes vs. summaries UX distinction), `TU-OQ-09` (Hindi output terminology style), `OQ-10` / `MVP-UNR-08` (full Day-One Hindi UI chrome localization), `OQ-06` / `MVP-UNR-13` (PDF export & 9-format visual diagram engines), and `TU-OQ-06` / `TU-OQ-10` (minor readability & segment behavior validation).
+
+### Deferred
+- **Deferred to Phase 3:** Executable CSS custom properties, Tailwind config, JSON token exports, and font package installation/pinning.
+- **Deferred to Tasks 2.3–2.11:** Reusable component specs, screen wireframes, interactive prototypes, and SVG logo/icon assets.
+- **Deferred to Phases 3–12:** Rendered browser contrast audits (`@axe-core/playwright`), live `200%`/`400%` zoom tests, OS `forced-colors` checks, and bilingual Devanagari+LaTeX PDF export rendering tests.
