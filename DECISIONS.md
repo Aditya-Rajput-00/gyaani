@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), and approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), and approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`; pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -237,3 +237,23 @@
 - **Deferred to Phase 3:** Executable CSS custom properties, Tailwind config, JSON token exports, and font package installation/pinning.
 - **Deferred to Tasks 2.3–2.11:** Reusable component specs, screen wireframes, interactive prototypes, and SVG logo/icon assets.
 - **Deferred to Phases 3–12:** Rendered browser contrast audits (`@axe-core/playwright`), live `200%`/`400%` zoom tests, OS `forced-colors` checks, and bilingual Devanagari+LaTeX PDF export rendering tests.
+
+---
+
+## 15. UI Components & Interaction Patterns Decisions (Phase 2, Task 2.3)
+
+### Approved — Pending Git Commit/Push
+- **Component & Interaction Contracts (`v0.1.0`, approved `2026-12-22`; pending commit/push):** `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` establishes token-referenced specifications (zero duplicated hex tables, zero code/SVG/wireframes) for:
+  - Core form/action controls (5 button variants, inputs, password reveal toggle, auto-grow textarea, select/combobox, file dropzone w/ audio-video/error handling & original-file retention toggle, checkboxes/radios/toggles/segmented/tabs) with bilingual `EN`/`HI` expansion tolerance.
+  - Containers & Global App Shell primitives (max 2-level Study Card, modals, destructive confirmation dialogs, drawers, mobile bottom sheets, popovers, tooltips, header w/ theme/text-size/language stub, collapsible sidebar/rail, mobile drawer, breadcrumbs, pagination/load-more).
+  - Academic, Provenance & AI patterns (`Verified PYQ` / `AI-Generated` / `Student-Created` badges, Private Individual vs. Shared Group AI pills, validated `chunk_id` citation chips + snippet preview, 5-mode selector, 9-format visual container, canonical `/api/v1/jobs/{job_id}` tracker, and Low-Confidence / Insufficient-Context Banner).
+  - Learning, feedback & calm-gamification patterns (toasts, alerts, skeletons, empty/error states, offline/pending-sync indicator, quiz card/options/rubric/palette/5-part explanation, flashcard w/ reduced-motion flip & `44–48px` rating bar, `tabular-nums` hideable timer, Preparation Score neutral insufficient-data state + explainer + disclaimer, and opt-in/hideable leaderboard).
+  - Keyboard navigation, focus trapping/restoration, skip-to-content link, essential ARIA roles/live regions, 4-theme parity, `prefers-reduced-motion: reduce`, and `320px` reflow handling.
+
+### Open Question
+- **Preserved Open Items:** `TU-OQ-07` (notes vs. summaries UX distinction), `TU-OQ-09` (Hindi output terminology style), `OQ-10` / `MVP-UNR-08` (full Day-One Hindi UI chrome localization), `OQ-06` / `MVP-UNR-13` (PDF export & 9-format visual diagram engines), `TU-OQ-06` / `TU-OQ-10` (minor readability & segment validation), `OQ-08` / `TU-OQ-03` / `MVP-UNR-09` (SM-2 vs. FSRS labels & Prep Score min threshold), `AI-OQ-02` (OCR low-confidence threshold), and `SEC-OQ-03` (password policy rules).
+
+### Deferred
+- **Deferred to Tasks 2.4–2.10:** Full screen wireframes, information architecture, and page layouts.
+- **Deferred to Phase 3:** SVG logo/wordmark/icon assets, React/TSX components, Radix wiring, and Tailwind/CSS implementation.
+- **Deferred to Phases 3–12:** Live `@axe-core/playwright` audits, NVDA/VoiceOver screen-reader passes, `320px`/`400%` zoom QA, and bilingual Devanagari+LaTeX visual checks.

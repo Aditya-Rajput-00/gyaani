@@ -1,7 +1,29 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.2 Completed; Task 2.3 ready to begin)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.3 Approved — Awaiting Git Commit/Push)
+
+---
+
+## Task 2.3 Closure
+
+**Phase 2 — Task 2.3: Design reusable UI components and interaction patterns**
+
+**Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed)
+
+- **Approved deliverable:** [UI_COMPONENTS_AND_INTERACTION_PATTERNS.md](file:///d:/Project/gyaani/UI_COMPONENTS_AND_INTERACTION_PATTERNS.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`UC-AC-01`–`08` passed).
+- **Approved coverage:** Core form/action controls, max 2-level Study Card, overlays & Global App Shell primitives, provenance & Private/Shared AI badges, `chunk_id` citation chips, 5-mode selector, 9-format visual container, canonical job tracker, Low-Confidence/Insufficient-Context Banner, quiz/flashcard/timer/prep-score/calm-gamification patterns, and keyboard/ARIA/4-theme/reflow rules (referencing Task 2.2 semantic tokens only).
+- **Remaining closure action:** Commit and push `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`) and related tracking updates. Do not mark Task 2.3 **Completed** or start Task 2.4 before that closure.
+
+---
+
+## Next Task (Not Started)
+
+**Phase 2 — Task 2.4: Design landing page**
+
+**Status:** **Not Started**. Task 2.4 must not begin until Task 2.3 is fully closed.
+
+- **Task 2.4 inputs ready:** Approved brand direction (`0739a00`), Task 2.2 tokens & responsive rules (`731fc46`), Task 2.3 reusable components & patterns (`v0.1.0`), free-for-students positioning, and no-exam-guarantee framing.
 
 ---
 
@@ -14,19 +36,9 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `731fc46` (`2026-12-22`)
+  - **Commit:** `731fc46` (`2026-12-22`; tracking closure `41013ad`)
   - **Commit Message:** `docs: approve Task 2.2 design system tokens and rules`
   - **Committed Scope:** 6 files changed, 442 insertions, 21 deletions
-
----
-
-## Next Task (Not Started)
-
-**Phase 2 — Task 2.3: Design reusable UI components and interaction patterns**
-
-**Status:** **Not Started** (unblocked and ready to begin).
-
-- **Task 2.3 inputs ready:** Approved brand direction (`0739a00`), Task 2.2 tokens & responsive rules (`v0.1.0`), provenance/AI-context badge separation, 5 teaching modes, 9 visual formats, and open items `TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, and `OQ-06`/`MVP-UNR-13`.
 
 ---
 

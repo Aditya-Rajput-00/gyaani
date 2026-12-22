@@ -4,6 +4,15 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 22 December 2026 (`2026-12-22`)
+
+- **Phase 2 — Task 2.3: UI Components & Interaction Patterns (`v0.1.0`):** Reviewed and approved by **Aditya Kumar Singh** on **`2026-12-22`** (`UC-AC-01`–`08` passed). Specifies reusable form/action controls, max 2-level Study Card, overlays & Global App Shell primitives, provenance & Private/Shared AI badges, validated `chunk_id` citation chips, 5-mode selector, 9-format visual container, canonical job tracker, Low-Confidence/Insufficient-Context Banner, quiz/flashcard/timer/prep-score/calm-gamification patterns, and keyboard/ARIA/4-theme/reflow rules using Task 2.2 tokens only. **Task status: Approved — Awaiting Git Commit/Push; not Completed.**
+- **Phase 2 — Task 2.4 (Design landing page):** Remains **Not Started** until Task 2.3 Git closure completes.
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -21,7 +30,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.1** | `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` — Brand Guidelines & Visual Direction | `v0.1.0` | `0739a00` | Pushed (`origin/master`, `2026-12-22`) |
 | **2.2** | `DESIGN_SYSTEM_TOKENS_AND_RULES.md` — Design System Tokens & Rules | `v0.1.0` | `731fc46` | Pushed (`origin/master`, `2026-12-22`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.3: Design reusable UI components and interaction patterns** is **Not Started** (unblocked and ready to begin).
+> **Next Planned Task:** **Phase 2 — Task 2.4: Design landing page** is **Not Started** (deferred until Task 2.3 Git closure completes).
 
 ---
 
