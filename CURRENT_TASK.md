@@ -1,17 +1,22 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.6 approved and awaiting commit/push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.6 Completed; Task 2.7 ready to begin)
 
 ---
 
-## Active Task — Task 2.6 Closure
+## Closed Task (Task 2.6)
 
-**Phase 2 — Task 2.6: Dashboard & Navigation Shell** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+**Phase 2 — Task 2.6: Dashboard & Navigation Shell** is **Completed**.
 
 - **Approved deliverable:** [DASHBOARD_AND_NAVIGATION_DESIGN.md](file:///d:/Project/gyaani/DASHBOARD_AND_NAVIGATION_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`DB-AC-01`–`08` passed).
 - **Approved coverage:** Global App Navigation Shell (collapsible desktop sidebar/rail, top header, focus-trapped mobile drawer), desktop 12-col & mobile `/dashboard` wireframes, all 8 widgets `(a)`–`(h)` incl. keyboard Customize mode, neutral `"Not enough data yet"` Preparation Score, hideable `25/5` Study Timer, calm opt-in/hideable Streak/Goal/Leaderboard (`leaderboard_opt_in = false` default), 3 cohort profiles (`MVP-042`, `TU-OQ-10` assumptions), 4 key states (Empty, Skeleton, Offline, Error `request_id`), Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `TU-OQ-03`/`OQ-07`/`MVP-UNR-09`, `TU-OQ-10`, `OQ-09`/`MVP-UNR-15`).
-- **Pending action:** Git commit and push of `DASHBOARD_AND_NAVIGATION_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.6 **Completed** or start Task 2.7 until Git closure completes.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `3392a98` (`2026-12-23`)
+  - **Commit Message:** `docs: approve Task 2.6 dashboard and navigation design`
+  - **Committed Scope:** 6 files changed, 519 insertions, 21 deletions
 
 ---
 
@@ -19,9 +24,9 @@
 
 **Phase 2 — Task 2.7: Learning workspace and material library**
 
-**Status:** **Not Started** (remains pending until Task 2.6 is fully closed).
+**Status:** **Not Started** (unblocked and ready to begin).
 
-- **Task 2.7 inputs queued:** Persistent navigation shell (`DASHBOARD_AND_NAVIGATION_DESIGN.md` `v0.1.0`, awaiting commit/push), reusable components (`49c31e7`), tokens (`731fc46`), brand direction (`0739a00`), multi-workspace/nested-folder rules (`MVP-050`), upload/OCR/HWR/1-YT rules (`MVP-004`–`008`), RBAC (`Owner`/`Editor`/`Viewer` + `can_comment`), and `TU-OQ-07` (notes vs. summaries).
+- **Task 2.7 inputs queued:** Persistent navigation shell (`3392a98`), reusable components (`49c31e7`), tokens (`731fc46`), brand direction (`0739a00`), multi-workspace/nested-folder rules (`MVP-050`), upload/OCR/HWR/1-YT rules (`MVP-004`–`008`), RBAC (`Owner`/`Editor`/`Viewer` + `can_comment`), and `TU-OQ-07` (notes vs. summaries).
 
 ---
 
@@ -196,6 +201,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `3392a98` — Phase 2, Task 2.6 (`DASHBOARD_AND_NAVIGATION_DESIGN.md` `v0.1.0` + project tracking updates)
 - `1f1d580` — Phase 2, Task 2.5 (`AUTH_AND_ONBOARDING_DESIGN.md` `v0.1.0` + project tracking updates)
 - `72c17f0` — Phase 2, Task 2.4 (`LANDING_PAGE_DESIGN.md` `v0.1.0` + project tracking updates)
 - `49c31e7` — Phase 2, Task 2.3 (`UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` `v0.1.0` + project tracking updates)

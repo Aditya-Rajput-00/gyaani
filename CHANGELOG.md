@@ -4,17 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 23 December 2026 (`2026-12-23`)
-
-- **Phase 2, Task 2.6 — Dashboard & Navigation Shell Design (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
-  - **Deliverable:** [DASHBOARD_AND_NAVIGATION_DESIGN.md](file:///d:/Project/gyaani/DASHBOARD_AND_NAVIGATION_DESIGN.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`DB-AC-01`–`08` passed).
-  - **Scope:** Documentation-only persistent Global App Navigation Shell (collapsible desktop sidebar/rail, top header, focus-trapped mobile drawer), desktop 12-col & mobile `/dashboard` wireframes, all 8 widgets `(a)`–`(h)` incl. keyboard Customize mode, neutral `"Not enough data yet"` Preparation Score, hideable `25/5` Study Timer, calm opt-in/hideable Streak/Goal/Leaderboard (`leaderboard_opt_in = false` default), 3 cohort profiles (`MVP-042`, `TU-OQ-10` assumptions), 4 key states (Empty, Skeleton, Offline, Error `request_id`), Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `TU-OQ-03`/`OQ-07`/`MVP-UNR-09`, `TU-OQ-10`, `OQ-09`/`MVP-UNR-15`).
-  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -34,14 +23,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.3** | `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` — UI Components & Interaction Patterns | `v0.1.0` | `49c31e7` | Pushed (`origin/master`, `2026-12-22`) |
 | **2.4** | `LANDING_PAGE_DESIGN.md` — Landing Page Design | `v0.1.0` | `72c17f0` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.5** | `AUTH_AND_ONBOARDING_DESIGN.md` — Authentication & Onboarding Design | `v0.1.0` | `1f1d580` | Pushed (`origin/master`, `2026-12-23`) |
+| **2.6** | `DASHBOARD_AND_NAVIGATION_DESIGN.md` — Dashboard & Navigation Shell Design | `v0.1.0` | `3392a98` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.7: Learning workspace and material library** is **Not Started** (remains pending until Task 2.6 Git closure completes).
+> **Next Planned Task:** **Phase 2 — Task 2.7: Learning workspace and material library** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 23 December 2026 (`2026-12-23`)
+
+- **`3392a98` — Phase 2, Task 2.6 Completed (`DASHBOARD_AND_NAVIGATION_DESIGN.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 2.6 dashboard and navigation design` (6 files changed, 519 insertions(+), 21 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [DASHBOARD_AND_NAVIGATION_DESIGN.md](file:///d:/Project/gyaani/DASHBOARD_AND_NAVIGATION_DESIGN.md) (`v0.1.0`) approved by **Aditya Kumar Singh** on **`2026-12-23`** (`DB-AC-01`–`08` passed), defining the persistent Global App Navigation Shell (collapsible desktop sidebar/rail, top header, focus-trapped mobile drawer), desktop 12-col & mobile `/dashboard` wireframes, all 8 widgets `(a)`–`(h)` incl. keyboard Customize mode, neutral `"Not enough data yet"` Preparation Score, hideable `25/5` Study Timer, calm opt-in/hideable Streak/Goal/Leaderboard (`leaderboard_opt_in = false` default), 3 cohort profiles (`MVP-042`, `TU-OQ-10` assumptions), 4 key states (Empty, Skeleton, Offline, Error `request_id`), Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `TU-OQ-03`/`OQ-07`/`MVP-UNR-09`, `TU-OQ-10`, `OQ-09`/`MVP-UNR-15`). **Task 2.6 is Completed.**
+  - **Task 2.7 Status:** **Phase 2 — Task 2.7: Learning workspace and material library** is **Not Started** (unblocked and ready to begin).
 
 - **`1f1d580` — Phase 2, Task 2.5 Completed (`AUTH_AND_ONBOARDING_DESIGN.md` `v0.1.0` & Tracking Updates):**
   - **Commit Message:** `docs: approve Task 2.5 auth and onboarding design` (6 files changed, 632 insertions(+), 21 deletions(-); pushed to `origin/master`).
