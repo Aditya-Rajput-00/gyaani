@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`), and approved `LANDING_PAGE_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `72c17f0`).
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`), approved `LANDING_PAGE_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `72c17f0`), and approved `AUTH_AND_ONBOARDING_DESIGN.md` (`v0.1.0`, approved `2026-12-23`; pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -280,3 +280,26 @@
 - **Deferred to Phase 3:** Vector logo/wordmark SVG artwork, favicons, icon packs, React/TSX components, Tailwind/CSS implementation, and font bundling.
 - **Deferred to Pre-Launch Review:** Final legal review of Privacy Policy, Terms of Service, Fair-Use Policy, Accessibility Statement, and localized Hindi landing copy.
 - **Deferred to Phases 3–12:** Live `@axe-core/playwright` audits, NVDA/VoiceOver screen-reader passes, `320px`/`400%` zoom QA, 4-theme screenshot diffing, and print-CSS checks.
+
+---
+
+## 17. Authentication & Onboarding Design Decisions (Phase 2, Task 2.5)
+
+### Approved — Pending Git Commit/Push
+- **Documentation-Only Auth & Onboarding Spec (`v0.1.0`, approved `2026-12-23`; pending commit/push):** `AUTH_AND_ONBOARDING_DESIGN.md` establishes wireframe, flow, security-UX, and Task 2.2 semantic token / Task 2.3 component mapping contracts (zero code, SVGs, or duplicated raw hex tables).
+- **Provider-Neutral Auth & Security-UX Guardrails:** Supports **Google OAuth 2.0 / OIDC** (PKCE `S256`, anti-CSRF `state`, OIDC `nonce`, allowlisted `redirect_uri`) and **Email/Password** without locking `OQ-02`; enforces generic non-enumerating errors on login/password-reset/duplicate flows, inline validation on blur/submit, password show/hide toggles, rate-limit cooldowns (`429`), expandable `request_id` on unexpected errors, session-revocation notice on password reset (`THR-AUTH-08`), offline honesty, no fake urgency, and strictly unchecked consent defaults (`Terms`/`Privacy`, `ai_training_opt_in = false`, `leaderboard_opt_in = false`).
+- **Accessibility, Reflow & Theme Parity:** `WCAG 3.3.8` paste-friendly inputs with `autocomplete`/`inputmode` contracts, `44×44px` minimum touch floor, `320px` / `400%` zoom reflow with zero horizontal scrolling, `aria-invalid`/`aria-describedby`/`aria-live` announcements, focus move on onboarding step change, `:focus-visible`, `prefers-reduced-motion: reduce`, Devanagari expansion tolerance, and **Light / Dark / Light HC / Dark HC** parity via Task 2.2 tokens only.
+
+### Proposed
+- **Shell & 5-Screen Wireframe Hierarchy:** Calm centered editorial Auth Card shell (`max-w 440px–480px`) with bilingual `Gyaani | ज्ञानी` lockup, `← Back to Home`, and theme/text-size/language-stub header controls; desktop & mobile wireframes across `/signup`, `/login`, `/verify-email` (masked email + `tabular-nums` resend cooldown + verified/expired states), `/forgot-password` + `/reset-password` (neutral confirmation + dual toggles), and skippable 3-step `/onboarding` stepper (study profile/language/density, theme/text-size live bilingual+math preview, plain-language privacy/memory/Group AI summary).
+
+### Open Question
+- **Preserved Phase 2 & Cross-Phase Open Items:** `OQ-02` (direct FastAPI auth vs. Supabase Auth candidate), `SEC-OQ-03` (password complexity/min length, email-verification hard- vs. soft-gate, reset/invite TTLs, session/refresh `Max-Age`), `TU-OQ-06` (minor/younger-student age-gating, guardian consent, plain-language privacy notice readability), `OQ-10` / `MVP-UNR-08` (full Day-One Hindi UI chrome localization), `TU-OQ-09` (Hindi output terminology style), and `TU-OQ-10` (empirical V1–V3 cohort validation; segment/density assumptions unvalidated), plus `SEC-OQ-06` (CORS/CSP/`SameSite` profile), `OQ-09`/`OQ-12`/`MVP-UNR-15` (auth/resend rate limits & log/backup retention TTLs), and `MVP-UNR-11`/`SEC-OQ-02` (offline IndexedDB wipe & optional encryption on logout).
+
+### Deferred
+- **Deferred to Phase 2, Task 2.6:** Main Dashboard & Navigation Shell (empty first-run dashboard, collapsible sidebar, mobile drawer, customizable widgets, School/College/Competitive layouts).
+- **Deferred to Phase 2, Tasks 2.7–2.10:** Remaining core app screen wireframes (Workspaces, Study Kit, Ask AI/Doubt Solver, Quizzes, Exam Simulation, Planner, Settings).
+- **Deferred to Phase 3:** SVG wordmark/Google icon/uniform-stroke assets, React/TSX components, Tailwind/CSS, React Hook Form + Zod wiring, and font bundling.
+- **Deferred to Phase 5:** Live auth backend, PKCE/`state`/`nonce` validation, refresh-token rotation + reuse detection, password KDF (`argon2-cffi`), email delivery, and `GATE-AUTH-01` tests.
+- **Deferred to Pre-Launch Review:** Final legal review of Privacy Policy, Terms of Service, Fair-Use Policy, and minor/guardian-consent disclosures.
+- **Deferred to Phases 3–12:** Live `@axe-core/playwright` audits, NVDA/VoiceOver screen-reader passes, `320px`/`400%` zoom QA, and 4-theme screenshot diffing.

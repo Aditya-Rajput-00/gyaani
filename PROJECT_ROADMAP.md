@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.4 Completed; Task 2.5 ready to begin)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.5 approved and awaiting commit/push)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -23,7 +23,7 @@
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
-| **Phase 2** | UI/UX & Design System | **In Progress** | 4/11 Completed; 7/11 Not Started |
+| **Phase 2** | UI/UX & Design System | **In Progress** | 4/11 Completed; 1/11 approved and awaiting commit/push (Task 2.5); 6/11 Not Started |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
@@ -126,8 +126,19 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 2.2** | Define typography, spacing, color and responsive rules | [DESIGN_SYSTEM_TOKENS_AND_RULES.md](file:///d:/Project/gyaani/DESIGN_SYSTEM_TOKENS_AND_RULES.md) (`v0.1.0`) | `731fc46` | **Completed** |
 | **Task 2.3** | Design reusable UI components and interaction patterns | [UI_COMPONENTS_AND_INTERACTION_PATTERNS.md](file:///d:/Project/gyaani/UI_COMPONENTS_AND_INTERACTION_PATTERNS.md) (`v0.1.0`) | `49c31e7` | **Completed** |
 | **Task 2.4** | Design landing page | [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`) | `72c17f0` | **Completed** |
-| **Task 2.5** | Authentication & Onboarding screens | — | — | **Not Started** |
-| **Tasks 2.6–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+| **Task 2.5** | Authentication & Onboarding screens | [AUTH_AND_ONBOARDING_DESIGN.md](file:///d:/Project/gyaani/AUTH_AND_ONBOARDING_DESIGN.md) (`v0.1.0`) | — | **Approved — Awaiting Commit/Push** |
+| **Task 2.6** | Dashboard & Navigation Shell | — | — | **Not Started** |
+| **Tasks 2.7–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+
+### Task 2.5 Approval and Closure Status
+
+The authentication and first-run onboarding wireframe, flow, and token/component mapping spec ([AUTH_AND_ONBOARDING_DESIGN.md](file:///d:/Project/gyaani/AUTH_AND_ONBOARDING_DESIGN.md), `v0.1.0`) was reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`AO-AC-01`–`08` passed):
+- Defines a calm shared Auth Shell (bilingual `Gyaani | ज्ञानी` lockup, `← Back to Home`, theme/text-size/language-stub utilities), provider-neutral Google OAuth (PKCE/`state`/`nonce`/CSRF) + Email/Password flows (`OQ-02` open), and desktop & mobile ASCII wireframes across all **5 screens**: `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, and skippable 3-step `/onboarding`.
+- Enforces security-UX guardrails: generic non-enumerating errors, rate-limit cooldowns (`429`), expandable `request_id` on unexpected errors, password show/hide toggles, unchecked consent defaults (`Terms`/`Privacy`, `ai_training_opt_in = false`, `leaderboard_opt_in = false`), no fake urgency, and offline honesty.
+- Maps every screen strictly to Task 2.2 semantic tokens and Task 2.3 reusable components, with `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, `WCAG 3.3.8` paste-friendly inputs (`autocomplete`/`inputmode`), ARIA/focus/reduced-motion rules, and 4-theme parity (`Light`, `Dark`, `Light HC`, `Dark HC`).
+- Preserves all unresolved open questions intact (`OQ-02`, `SEC-OQ-03`, `TU-OQ-06`, `OQ-10`/`MVP-UNR-08`, `TU-OQ-09`, `TU-OQ-10`, plus `SEC-OQ-06`, `OQ-09`/`OQ-12`/`MVP-UNR-15`, `MVP-UNR-11`/`SEC-OQ-02`).
+
+**Status:** **Approved — Awaiting Commit/Push** (not yet Completed). **Task 2.6 — Dashboard & Navigation Shell** remains **Not Started** until Task 2.5 Git closure completes.
 
 ### Task 2.4 Approval and Closure Status
 

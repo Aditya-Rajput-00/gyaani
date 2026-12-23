@@ -1,7 +1,27 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.4 Completed; Task 2.5 ready to begin)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.5 approved and awaiting commit/push)
+
+---
+
+## Active Task — Task 2.5 Closure
+
+**Phase 2 — Task 2.5: Authentication & Onboarding screens** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+
+- **Approved deliverable:** [AUTH_AND_ONBOARDING_DESIGN.md](file:///d:/Project/gyaani/AUTH_AND_ONBOARDING_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`AO-AC-01`–`08` passed).
+- **Approved coverage:** Shared calm Auth Shell, provider-neutral Google OAuth + Email/Password flows, desktop & mobile ASCII wireframes for all 5 screens (`/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`), non-enumerating errors, unchecked consent defaults (`ai_training_opt_in = false`, `leaderboard_opt_in = false`), Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, `WCAG 3.3.8` paste-friendly inputs, 4-theme parity, and preserved open items (`OQ-02`, `SEC-OQ-03`, `TU-OQ-06`, `OQ-10`/`MVP-UNR-08`, `TU-OQ-09`, `TU-OQ-10`).
+- **Pending action:** Git commit and push of `AUTH_AND_ONBOARDING_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.5 **Completed** or start Task 2.6 until Git closure completes.
+
+---
+
+## Next Task (Not Started)
+
+**Phase 2 — Task 2.6: Dashboard & Navigation Shell**
+
+**Status:** **Not Started** (remains pending until Task 2.5 is fully closed).
+
+- **Task 2.6 inputs queued:** Brand guidelines (`0739a00`), tokens & responsive rules (`731fc46`), reusable components & Global App Shell primitives (`49c31e7`), landing page (`72c17f0`), onboarding/auth destination (`AUTH_AND_ONBOARDING_DESIGN.md` `v0.1.0`, awaiting commit/push), and School/College/Competitive dashboard profiles (`MVP-039`, `MVP-042`).
 
 ---
 
@@ -14,19 +34,9 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `72c17f0` (`2026-12-23`)
+  - **Commit:** `72c17f0` (`2026-12-23`; tracking closure `8def64a`)
   - **Commit Message:** `docs: approve Task 2.4 landing page design`
   - **Committed Scope:** 6 files changed, 721 insertions, 25 deletions
-
----
-
-## Next Task (Not Started)
-
-**Phase 2 — Task 2.5: Authentication & Onboarding screens**
-
-**Status:** **Not Started** (unblocked and ready to begin).
-
-- **Task 2.5 inputs queued:** Brand guidelines (`0739a00`), design-system tokens & rules (`731fc46`), reusable components & interaction patterns (`49c31e7`), landing page CTA targets (`72c17f0`), and approved auth/privacy contracts (`PRD` `AAR-001`–`005`, `MVP-040`, `SEC-OQ-03`, `TU-OQ-06`).
 
 ---
 

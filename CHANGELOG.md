@@ -4,6 +4,17 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 23 December 2026 (`2026-12-23`)
+
+- **Phase 2, Task 2.5 — Authentication & Onboarding Design (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
+  - **Deliverable:** [AUTH_AND_ONBOARDING_DESIGN.md](file:///d:/Project/gyaani/AUTH_AND_ONBOARDING_DESIGN.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`AO-AC-01`–`08` passed).
+  - **Scope:** Documentation-only shared calm Auth Shell, provider-neutral Google OAuth + Email/Password flows, desktop & mobile ASCII wireframes for all 5 screens (`/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`), non-enumerating errors, unchecked consent defaults (`ai_training_opt_in = false`, `leaderboard_opt_in = false`), Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, `WCAG 3.3.8` paste-friendly inputs, 4-theme parity, and preserved open items (`OQ-02`, `SEC-OQ-03`, `TU-OQ-06`, `OQ-10`/`MVP-UNR-08`, `TU-OQ-09`, `TU-OQ-10`).
+  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -23,7 +34,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.3** | `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` — UI Components & Interaction Patterns | `v0.1.0` | `49c31e7` | Pushed (`origin/master`, `2026-12-22`) |
 | **2.4** | `LANDING_PAGE_DESIGN.md` — Landing Page Design | `v0.1.0` | `72c17f0` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.5: Authentication & Onboarding screens** is **Not Started** (unblocked and ready to begin).
+> **Next Planned Task:** **Phase 2 — Task 2.6: Dashboard & Navigation Shell** is **Not Started** (remains pending until Task 2.5 Git closure completes).
 
 ---
 
