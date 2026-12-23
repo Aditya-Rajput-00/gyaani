@@ -1,17 +1,22 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.4 approved and awaiting commit/push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.4 Completed; Task 2.5 ready to begin)
 
 ---
 
-## Active Task — Task 2.4 Closure
+## Closed Task (Task 2.4)
 
-**Phase 2 — Task 2.4: Design landing page** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+**Phase 2 — Task 2.4: Design landing page** is **Completed**.
 
 - **Approved deliverable:** [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`LP-AC-01`–`08` passed).
 - **Approved coverage:** Documentation-only desktop & mobile ASCII wireframes and content specs for all 6 sections (Sticky Top Nav Bar, Hero, Problem → Solution & How It Works, Core Feature Highlights, Trust/Privacy/Free-First/Accessibility band, FAQ Accordion & Footer), honest anti-hype positioning guardrails, Task 2.2 semantic token & Task 2.3 reusable component mapping, `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-06`, `TU-OQ-10`).
-- **Pending action:** Git commit and push of `LANDING_PAGE_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.4 **Completed** or start Task 2.5 until Git closure completes.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `72c17f0` (`2026-12-23`)
+  - **Commit Message:** `docs: approve Task 2.4 landing page design`
+  - **Committed Scope:** 6 files changed, 721 insertions, 25 deletions
 
 ---
 
@@ -19,9 +24,9 @@
 
 **Phase 2 — Task 2.5: Authentication & Onboarding screens**
 
-**Status:** **Not Started** (remains pending until Task 2.4 is fully closed).
+**Status:** **Not Started** (unblocked and ready to begin).
 
-- **Task 2.5 inputs queued:** Brand guidelines (`0739a00`), design-system tokens & rules (`731fc46`), reusable components & interaction patterns (`49c31e7`), landing page CTA targets (`LANDING_PAGE_DESIGN.md` `v0.1.0`, awaiting commit/push), and approved auth/privacy contracts (`PRD` `AAR-001`–`005`, `MVP-040`, `SEC-OQ-03`, `TU-OQ-06`).
+- **Task 2.5 inputs queued:** Brand guidelines (`0739a00`), design-system tokens & rules (`731fc46`), reusable components & interaction patterns (`49c31e7`), landing page CTA targets (`72c17f0`), and approved auth/privacy contracts (`PRD` `AAR-001`–`005`, `MVP-040`, `SEC-OQ-03`, `TU-OQ-06`).
 
 ---
 
@@ -166,6 +171,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `72c17f0` — Phase 2, Task 2.4 (`LANDING_PAGE_DESIGN.md` `v0.1.0` + project tracking updates)
 - `49c31e7` — Phase 2, Task 2.3 (`UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` `v0.1.0` + project tracking updates)
 - `731fc46` — Phase 2, Task 2.2 (`DESIGN_SYSTEM_TOKENS_AND_RULES.md` `v0.1.0` + project tracking updates)
 - `0739a00` — Phase 2, Task 2.1 (`BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` `v0.1.0` + project tracking updates)

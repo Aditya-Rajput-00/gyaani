@@ -4,17 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 23 December 2026 (`2026-12-23`)
-
-- **Phase 2, Task 2.4 — Landing Page Design (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
-  - **Deliverable:** [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`LP-AC-01`–`08` passed).
-  - **Scope:** Documentation-only desktop & mobile ASCII wireframes for all 6 sections (Sticky Top Nav Bar, Hero, Problem → Solution & How It Works, Core Feature Highlights, Trust/Privacy/Free-First/Accessibility band, FAQ Accordion & Footer), honest anti-hype positioning guardrails, Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-06`, `TU-OQ-10`).
-  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -32,12 +21,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.1** | `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` — Brand Guidelines & Visual Direction | `v0.1.0` | `0739a00` | Pushed (`origin/master`, `2026-12-22`) |
 | **2.2** | `DESIGN_SYSTEM_TOKENS_AND_RULES.md` — Design System Tokens & Rules | `v0.1.0` | `731fc46` | Pushed (`origin/master`, `2026-12-22`) |
 | **2.3** | `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` — UI Components & Interaction Patterns | `v0.1.0` | `49c31e7` | Pushed (`origin/master`, `2026-12-22`) |
+| **2.4** | `LANDING_PAGE_DESIGN.md` — Landing Page Design | `v0.1.0` | `72c17f0` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.5: Authentication & Onboarding screens** is **Not Started** (remains pending until Task 2.4 Git closure completes).
+> **Next Planned Task:** **Phase 2 — Task 2.5: Authentication & Onboarding screens** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
+
+### 23 December 2026 (`2026-12-23`)
+
+- **`72c17f0` — Phase 2, Task 2.4 Completed (`LANDING_PAGE_DESIGN.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 2.4 landing page design` (6 files changed, 721 insertions(+), 25 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`) approved by **Aditya Kumar Singh** on **`2026-12-23`** (`LP-AC-01`–`08` passed), defining documentation-only desktop & mobile ASCII wireframes for all 6 sections (Sticky Top Nav Bar, Hero, Problem → Solution & How It Works, Core Feature Highlights, Trust/Privacy/Free-First/Accessibility band, FAQ Accordion & Footer), honest anti-hype positioning guardrails, Task 2.2 semantic token & Task 2.3 component mapping, `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-06`, `TU-OQ-10`). **Task 2.4 is Completed.**
+  - **Task 2.5 Status:** **Phase 2 — Task 2.5: Authentication & Onboarding screens** is **Not Started** (unblocked and ready to begin).
 
 ### 22 December 2026 (`2026-12-22`)
 
