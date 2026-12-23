@@ -4,17 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 23 December 2026 (`2026-12-23`)
-
-- **Phase 2, Task 2.9 — Analytics, Goals & Revision Design (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
-  - **Deliverable:** [ANALYTICS_GOALS_AND_REVISION_DESIGN.md](file:///d:/Project/gyaani/ANALYTICS_GOALS_AND_REVISION_DESIGN.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`AG-AC-01`–`08` passed).
-  - **Scope:** Documentation-only `/analytics` (strictly private `Self` Preparation Score w/ neutral `"Not enough data yet"`, no-guarantee disclaimer `APR-002`, `"How calculated?"`, private cross-workspace `CANONICAL_TOPIC_MASTERY`, quiz history provenance filters `MVP-052`, study-time trends w/ `TU-OQ-02` open, color-blind-safe charts + accessible data-table fallback), `/planner` (multi-goal tracking `MVP-026` w/ `TU-OQ-08` open, Conflict Detection & User Approval `MVP-043` w/ `Reject / Keep Mine` default focus, two-way Google Calendar sync panel w/ `(calendar_connection_id, idempotency_key)`, `Disconnect` `Cancel`-default confirm, offline honesty), `/revision` queue overview & calm gamification (due-today/upcoming/overdue queue linking to Task 2.8 Flip-Card player, `Manual` vs. `AI-Recommended` `MVP-023` + *"Why recommended"*, reminder prefs w/ `OQ-08` open, opt-in/hideable Streak/Goal/Leaderboard `leaderboard_opt_in = false` default, zero panic copy, `MVP-UNR-09` open), 4 key states (Empty, Skeleton, Offline/Pending Sync `client_event_id`, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-02`, `TU-OQ-03`, `TU-OQ-07`, `TU-OQ-08`, `TU-OQ-09`, `TU-OQ-10`, `OQ-07`, `OQ-08`, `OQ-10`, `OQ-14`, `MVP-UNR-08`, `MVP-UNR-09`).
-  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -37,14 +26,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.6** | `DASHBOARD_AND_NAVIGATION_DESIGN.md` — Dashboard & Navigation Shell Design | `v0.1.0` | `3392a98` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.7** | `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` — Workspace & Material Library Design | `v0.1.0` | `c25d5b0` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.8** | `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` — Quiz, Flashcard & Ask AI Interface Design | `v0.1.0` | `879ecca` | Pushed (`origin/master`, `2026-12-23`) |
+| **2.9** | `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` — Analytics, Goals & Revision Design | `v0.1.0` | `340f60b` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.10: Responsive tablet and mobile layouts** is **Not Started** (remains pending until Task 2.9 Git closure completes).
+> **Next Planned Task:** **Phase 2 — Task 2.10: Responsive tablet and mobile layouts** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 23 December 2026 (`2026-12-23`)
+
+- **`340f60b` — Phase 2, Task 2.9 Completed (`ANALYTICS_GOALS_AND_REVISION_DESIGN.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 2.9 analytics, goals and revision design` (6 files changed, 490 insertions(+), 21 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [ANALYTICS_GOALS_AND_REVISION_DESIGN.md](file:///d:/Project/gyaani/ANALYTICS_GOALS_AND_REVISION_DESIGN.md) (`v0.1.0`) approved by **Aditya Kumar Singh** on **`2026-12-23`** (`AG-AC-01`–`08` passed), specifying `/analytics` (strictly private `Self` Preparation Score w/ neutral `"Not enough data yet"`, no-guarantee disclaimer `APR-002`, `"How calculated?"`, private cross-workspace `CANONICAL_TOPIC_MASTERY`, quiz history provenance filters `MVP-052`, study-time trends w/ `TU-OQ-02` open, color-blind-safe charts + accessible data-table fallback), `/planner` (multi-goal tracking `MVP-026` w/ `TU-OQ-08` open, Conflict Detection & User Approval `MVP-043` w/ `Reject / Keep Mine` default focus, two-way Google Calendar sync panel w/ `(calendar_connection_id, idempotency_key)`, `Disconnect` `Cancel`-default confirm, offline honesty), `/revision` queue overview & calm gamification (due-today/upcoming/overdue queue linking to Task 2.8 Flip-Card player, `Manual` vs. `AI-Recommended` `MVP-023` + *"Why recommended"*, reminder prefs w/ `OQ-08` open, opt-in/hideable Streak/Goal/Leaderboard `leaderboard_opt_in = false` default, zero panic copy, `MVP-UNR-09` open), 4 key states (Empty, Skeleton, Offline/Pending Sync `client_event_id`, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-02`, `TU-OQ-03`, `TU-OQ-07`, `TU-OQ-08`, `TU-OQ-09`, `TU-OQ-10`, `OQ-07`, `OQ-08`, `OQ-10`, `OQ-14`, `MVP-UNR-08`, `MVP-UNR-09`). **Task 2.9 is Completed.**
+  - **Task 2.10 Status:** **Phase 2 — Task 2.10: Responsive tablet and mobile layouts** is **Not Started** (unblocked and ready to begin).
 
 - **`879ecca` — Phase 2, Task 2.8 Completed (`QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` `v0.1.0` & Tracking Updates):**
   - **Commit Message:** `docs: approve Task 2.8 quiz, flashcard and Ask AI design` (6 files changed, 554 insertions(+), 21 deletions(-); pushed to `origin/master`).

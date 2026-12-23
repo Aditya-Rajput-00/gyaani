@@ -1,17 +1,22 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.9 approved and awaiting commit/push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.9 Completed; Task 2.10 ready to begin)
 
 ---
 
-## Active Task — Task 2.9 Closure
+## Closed Task (Task 2.9)
 
-**Phase 2 — Task 2.9: Analytics, goals and revision screens** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+**Phase 2 — Task 2.9: Analytics, goals and revision screens** is **Completed**.
 
 - **Approved deliverable:** [ANALYTICS_GOALS_AND_REVISION_DESIGN.md](file:///d:/Project/gyaani/ANALYTICS_GOALS_AND_REVISION_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`AG-AC-01`–`08` passed).
 - **Approved coverage:** `/analytics` (strictly private `Self` Preparation Score w/ neutral `"Not enough data yet"`, no-guarantee disclaimer `APR-002`, `"How calculated?"`, private cross-workspace `CANONICAL_TOPIC_MASTERY`, quiz history provenance filters `MVP-052`, study-time trends w/ `TU-OQ-02` open, color-blind-safe charts + accessible data-table fallback), `/planner` (multi-goal tracking `MVP-026` w/ `TU-OQ-08` open, Conflict Detection & User Approval `MVP-043` w/ `Reject / Keep Mine` default focus, two-way Google Calendar sync panel w/ `(calendar_connection_id, idempotency_key)`, `Disconnect` `Cancel`-default confirm, offline honesty), `/revision` queue overview & calm gamification (due-today/upcoming/overdue queue linking to Task 2.8 Flip-Card player, `Manual` vs. `AI-Recommended` `MVP-023` + *"Why recommended"*, reminder prefs w/ `OQ-08` open, opt-in/hideable Streak/Goal/Leaderboard `leaderboard_opt_in = false` default, zero panic copy, `MVP-UNR-09` open), 4 key states (Empty, Skeleton, Offline/Pending Sync `client_event_id`, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-02`, `TU-OQ-03`, `TU-OQ-07`, `TU-OQ-08`, `TU-OQ-09`, `TU-OQ-10`, `OQ-07`, `OQ-08`, `OQ-10`, `OQ-14`, `MVP-UNR-08`, `MVP-UNR-09`).
-- **Pending action:** Git commit and push of `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.9 **Completed** or start Task 2.10 until Git closure completes.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `340f60b` (`2026-12-23`)
+  - **Commit Message:** `docs: approve Task 2.9 analytics, goals and revision design`
+  - **Committed Scope:** 6 files changed, 490 insertions, 21 deletions
 
 ---
 
@@ -19,9 +24,9 @@
 
 **Phase 2 — Task 2.10: Responsive tablet and mobile layouts**
 
-**Status:** **Not Started** (remains pending until Task 2.9 is fully closed).
+**Status:** **Not Started** (unblocked and ready to begin).
 
-- **Task 2.10 inputs queued:** All approved Phase 2 screen specs (`LANDING_PAGE_DESIGN.md` `72c17f0`, `AUTH_AND_ONBOARDING_DESIGN.md` `1f1d580`, `DASHBOARD_AND_NAVIGATION_DESIGN.md` `3392a98`, `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `c25d5b0`, `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` `879ecca`/`f42ee22`, `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` `v0.1.0` awaiting commit/push), breakpoints (`bp.xs`–`bp.2xl`), `320px`/`400%` zoom reflow, and `44×44px` touch floor rules (`731fc46`, `49c31e7`).
+- **Task 2.10 inputs queued:** All approved Phase 2 screen specs (`LANDING_PAGE_DESIGN.md` `72c17f0`, `AUTH_AND_ONBOARDING_DESIGN.md` `1f1d580`, `DASHBOARD_AND_NAVIGATION_DESIGN.md` `3392a98`, `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `c25d5b0`, `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` `879ecca`/`f42ee22`, `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` `340f60b`), breakpoints (`bp.xs`–`bp.2xl`), `320px`/`400%` zoom reflow, and `44×44px` touch floor rules (`731fc46`, `49c31e7`).
 
 ---
 
@@ -241,6 +246,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `340f60b` — Phase 2, Task 2.9 (`ANALYTICS_GOALS_AND_REVISION_DESIGN.md` `v0.1.0` + project tracking updates)
 - `879ecca` — Phase 2, Task 2.8 (`QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` `v0.1.0` + project tracking updates)
 - `c25d5b0` — Phase 2, Task 2.7 (`WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `v0.1.0` + project tracking updates)
 - `3392a98` — Phase 2, Task 2.6 (`DASHBOARD_AND_NAVIGATION_DESIGN.md` `v0.1.0` + project tracking updates)
