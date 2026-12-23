@@ -1,7 +1,27 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.7 Completed; Task 2.8 ready to begin)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.8 approved and awaiting commit/push)
+
+---
+
+## Active Task — Task 2.8 Closure
+
+**Phase 2 — Task 2.8: Quiz, flashcard and Ask AI interfaces** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+
+- **Approved deliverable:** [QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md](file:///d:/Project/gyaani/QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`QF-AC-01`–`08` passed).
+- **Approved coverage:** `/practice` (generator/picker, Question Bank filters `MVP-034`, strict `Verified PYQ` / `AI-Generated` / `Student-Created` separation `MVP-052`, active quiz + Question Palette, 5-part wrong-answer feedback `MVP-033`, calm Exam Simulation `MVP-053`), `/revision` (deck browser w/ `Manual` vs. `AI-Recommended` `MVP-023` & offline badge, reduced-motion Flip-Card w/ LaTeX/Devanagari/`chunk_id`/`"Deleted User"`, `44–48px` recall rating bar w/ `OQ-08` open), Ask AI & Doubt Solver (desktop side drawer / mobile sheet, `MEM-004` Private vs. Shared Group AI pill, 5 teaching modes + `EN`/`HI`, validated `chunk_id` citations, honest `"Not enough information in your materials"` fallback `AI-OQ-03`, max 1 YT/chat, image/HWR Doubt Solver strip w/ `AI-OQ-02`), 4 key states (Empty, Job Tracker, Offline/Cached `client_event_id`, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, input-safe keyboard shortcuts, 4-theme parity, and preserved open items (`TU-OQ-03`, `TU-OQ-04`, `TU-OQ-05`, `TU-OQ-07`, `TU-OQ-09`, `TU-OQ-10`, `OQ-07`, `OQ-08`, `OQ-10`, `MVP-UNR-08`, `MVP-UNR-09`, `AI-OQ-02`, `AI-OQ-03`, `AI-OQ-04`).
+- **Pending action:** Git commit and push of `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.8 **Completed** or start Task 2.9 until Git closure completes.
+
+---
+
+## Next Task (Not Started)
+
+**Phase 2 — Task 2.9: Analytics, goals and revision screens**
+
+**Status:** **Not Started** (remains pending until Task 2.8 is fully closed).
+
+- **Task 2.9 inputs queued:** Persistent shell (`3392a98`), workspace/study-kit reader (`c25d5b0`, closure `f97240a`), quiz/flashcard/Ask AI interfaces (`QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` `v0.1.0`, awaiting commit/push), deterministic Preparation Score guardrails (`APR-001`–`003`), adaptive planner conflict review (`MVP-043`), multi-goal tracking (`MVP-026`), and calm opt-in gamification (`MVP-031`, `046`).
 
 ---
 
@@ -14,19 +34,9 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `c25d5b0` (`2026-12-23`)
+  - **Commit:** `c25d5b0` (`2026-12-23`; tracking closure `f97240a`)
   - **Commit Message:** `docs: approve Task 2.7 workspace and material library design`
   - **Committed Scope:** 6 files changed, 490 insertions, 21 deletions
-
----
-
-## Next Task (Not Started)
-
-**Phase 2 — Task 2.8: Quiz, flashcard and Ask AI interfaces**
-
-**Status:** **Not Started** (unblocked and ready to begin).
-
-- **Task 2.8 inputs queued:** Persistent shell (`3392a98`), workspace/study-kit reader (`c25d5b0`), reusable components (`49c31e7`), tokens (`731fc46`), 5 teaching modes, 5-part wrong-answer feedback (`MVP-033`), provenance separation (`MVP-052`), and `MEM-004` Individual vs. Group AI isolation.
 
 ---
 
