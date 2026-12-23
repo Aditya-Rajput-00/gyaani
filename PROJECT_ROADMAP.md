@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.3 Completed; Task 2.4 ready to begin)
+**Last Updated:** 2026-12-23
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.4 approved and awaiting commit/push)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -23,7 +23,7 @@
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
-| **Phase 2** | UI/UX & Design System | **In Progress** | 3/11 Completed; 8/11 Not Started |
+| **Phase 2** | UI/UX & Design System | **In Progress** | 3/11 Completed; 1/11 approved and awaiting commit/push (Task 2.4); 7/11 Not Started |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
@@ -125,8 +125,19 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 2.1** | Finalize Gyaani brand guidelines and visual direction | [BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md](file:///d:/Project/gyaani/BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md) (`v0.1.0`) | `0739a00` | **Completed** |
 | **Task 2.2** | Define typography, spacing, color and responsive rules | [DESIGN_SYSTEM_TOKENS_AND_RULES.md](file:///d:/Project/gyaani/DESIGN_SYSTEM_TOKENS_AND_RULES.md) (`v0.1.0`) | `731fc46` | **Completed** |
 | **Task 2.3** | Design reusable UI components and interaction patterns | [UI_COMPONENTS_AND_INTERACTION_PATTERNS.md](file:///d:/Project/gyaani/UI_COMPONENTS_AND_INTERACTION_PATTERNS.md) (`v0.1.0`) | `49c31e7` | **Completed** |
-| **Task 2.4** | Design landing page | — | — | **Not Started** |
-| **Tasks 2.5–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+| **Task 2.4** | Design landing page | [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`) | — | **Approved — Awaiting Commit/Push** |
+| **Task 2.5** | Authentication & Onboarding screens | — | — | **Not Started** |
+| **Tasks 2.6–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+
+### Task 2.4 Approval and Closure Status
+
+The landing page wireframe, content spec, and token/component mapping ([LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md), `v0.1.0`) was reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`LP-AC-01`–`08` passed):
+- Specifies desktop & mobile ASCII wireframes and content specs across all **6 sections**: (a) Sticky Top Nav Bar (bilingual `Gyaani / ज्ञानी` lockup, anchors, theme toggle, text-size stub, language stub, CTAs, mobile drawer), (b) Hero (tagline, value prop, CTAs, conceptual HTML/CSS preview placeholder — no SVG/PNG assets), (c) Problem → Solution (4 core learning problems) + 4-step workflow + 3-segment switcher, (d) Core Feature Highlights (5 teaching modes, 9 visual formats, 3 provenance badges, citations/uncertainty, Private Individual vs. Shared Group AI), (e) Trust, Privacy, Free-First & Accessibility band, and (f) 7-item FAQ Accordion & Footer.
+- Enforces honest anti-hype positioning guardrails (100% free with fair-use limits, zero coaching hype, no panic countdowns, no exam rank/cutoff guarantees, no fake testimonials or fabricated user counts, accurate `.pdf`/`.pptx`/`.docx`/notes/OCR/HWR/1 YouTube URL w/ transcript scope and audio/video upload exclusion).
+- Maps every section strictly to Task 2.2 semantic tokens and Task 2.3 reusable components, with `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, keyboard/ARIA/`focus-visible`/reduced-motion rules, and 4-theme parity (`Light`, `Dark`, `Light HC`, `Dark HC`).
+- Preserves all unresolved open questions intact (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-06`, `TU-OQ-10`, plus referenced cross-phase items).
+
+**Status:** **Approved — Awaiting Commit/Push** (not yet Completed). **Task 2.5 — Authentication & Onboarding screens** remains **Not Started** until Task 2.4 Git closure completes.
 
 ### Task 2.3 Approval and Closure Status
 

@@ -1,7 +1,7 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-22
-**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), and approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`).
+**Last Updated:** 2026-12-23
+**Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`), and approved `LANDING_PAGE_DESIGN.md` (`v0.1.0`, approved `2026-12-23`; pending commit/push).
 
 > [!NOTE]
 > **Classification Rule:** **Approved** entries reflect decisions explicitly finalized in approved project documents. Candidate technologies, proposed frameworks, and unresolved items remain strictly under **Pending** until formally evaluated and approved (such as in Task 1.8 or dedicated design/research tasks).
@@ -257,3 +257,26 @@
 - **Deferred to Tasks 2.4–2.10:** Full screen wireframes, information architecture, and page layouts.
 - **Deferred to Phase 3:** SVG logo/wordmark/icon assets, React/TSX components, Radix wiring, and Tailwind/CSS implementation.
 - **Deferred to Phases 3–12:** Live `@axe-core/playwright` audits, NVDA/VoiceOver screen-reader passes, `320px`/`400%` zoom QA, and bilingual Devanagari+LaTeX visual checks.
+
+---
+
+## 16. Landing Page Design Decisions (Phase 2, Task 2.4)
+
+### Approved — Pending Git Commit/Push
+- **Documentation-Only Landing Page Spec (`v0.1.0`, approved `2026-12-23`; pending commit/push):** `LANDING_PAGE_DESIGN.md` establishes wireframe, messaging, and Task 2.2 semantic token / Task 2.3 component mapping contracts (zero code, SVGs, or duplicated raw hex tables).
+- **Honest Positioning & Anti-Hype Guardrails:** 100% free for students with transparent fair-use limits (no paywall/upsell framing), zero coaching-institute hype, no panic countdowns, no exam rank/cutoff guarantees, no fake testimonials or fabricated user counts, accurate upload scope (`.pdf`, `.pptx`, `.docx`, notes, OCR/HWR, max 1 YouTube URL/chat with accessible transcript; audio/video file uploads excluded; no universal YouTube guarantee), and clear **Private Individual AI** vs. **Shared Group AI** separation (`MEM-004`).
+- **Accessibility, Reflow & Theme Parity:** `44×44px` minimum touch floor, `320px` / `400%` zoom reflow with zero horizontal page scrolling, skip-to-content link/landmarks/keyboard/`:focus-visible`/ARIA rules, `prefers-reduced-motion: reduce`, bilingual Devanagari expansion tolerance, and **Light / Dark / Light HC / Dark HC** parity via Task 2.2 tokens only.
+
+### Proposed
+- **Section Wireframe Hierarchy & Draft Copy:** 6-section landing page flow — (a) sticky bilingual top nav bar with theme toggle, text-size control stub, language stub, and mobile drawer; (b) Hero with calm headline/tagline (*"Learn Smarter. Remember Better."*), primary/secondary CTAs, and illustrative HTML/CSS preview placeholder; (c) Problem → Solution (4 core learning problems), 4-step workflow, and 3-segment switcher (`School` / `College` / `Competitive Exams`); (d) Core Feature Highlights (5 teaching modes, 9 visual formats, 3 provenance badges, citations/uncertainty, Private vs. Shared AI, calm Day-One essentials); (e) Trust, Privacy, Free-First & Accessibility band; and (f) 7-item FAQ accordion with 4-column desktop / stacked mobile footer.
+
+### Open Question
+- **Preserved Phase 2 & Cross-Phase Open Items:** `TU-OQ-07` (notes vs. summaries UX distinction), `TU-OQ-09` (Hindi output terminology style), `OQ-10` / `MVP-UNR-08` (full Day-One Hindi UI chrome localization), `OQ-06` / `MVP-UNR-13` (PDF export & 9-format visual diagram engines), `TU-OQ-06` (minor/younger-student age-gating, guardian consent, and plain-language privacy readability), and `TU-OQ-10` (empirical V1–V3 cohort validation; segment specifics remain unvalidated hypotheses), plus referenced cross-phase items `OQ-09`/`OQ-12`/`MVP-UNR-15` (exact fair-use quotas & log/backup retention windows), `MVP-UNR-04` (legacy `.ppt`/`.doc` & `.txt`/`.md`), `OQ-04` (YouTube transcript method), `AI-OQ-02` (OCR low-confidence threshold), `TU-OQ-03`/`OQ-07`/`MVP-UNR-09` (Preparation Score threshold & SM-2 vs. FSRS), and `MVP-UNR-07` (PYQ/syllabus catalog scope).
+
+### Deferred
+- **Deferred to Phase 2, Task 2.5:** Sign-Up, Log-In, Forgot/Reset Password, and Onboarding/Profile-Setup screen wireframes.
+- **Deferred to Phase 2, Tasks 2.6–2.10:** Core app screen wireframes (Dashboard, Workspaces, Study Kit, Ask AI/Doubt Solver, Quizzes, Exam Simulation, Planner, Settings).
+- **Deferred to Later Phase 2 / Phase 3:** Optional static, non-AI interactive *"Sample Kit Preview"* prototype.
+- **Deferred to Phase 3:** Vector logo/wordmark SVG artwork, favicons, icon packs, React/TSX components, Tailwind/CSS implementation, and font bundling.
+- **Deferred to Pre-Launch Review:** Final legal review of Privacy Policy, Terms of Service, Fair-Use Policy, Accessibility Statement, and localized Hindi landing copy.
+- **Deferred to Phases 3–12:** Live `@axe-core/playwright` audits, NVDA/VoiceOver screen-reader passes, `320px`/`400%` zoom QA, 4-theme screenshot diffing, and print-CSS checks.

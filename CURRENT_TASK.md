@@ -1,7 +1,27 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-22
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.3 Completed; Task 2.4 ready to begin)
+**Last Updated:** 2026-12-23
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.4 approved and awaiting commit/push)
+
+---
+
+## Active Task — Task 2.4 Closure
+
+**Phase 2 — Task 2.4: Design landing page** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+
+- **Approved deliverable:** [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`LP-AC-01`–`08` passed).
+- **Approved coverage:** Documentation-only desktop & mobile ASCII wireframes and content specs for all 6 sections (Sticky Top Nav Bar, Hero, Problem → Solution & How It Works, Core Feature Highlights, Trust/Privacy/Free-First/Accessibility band, FAQ Accordion & Footer), honest anti-hype positioning guardrails, Task 2.2 semantic token & Task 2.3 reusable component mapping, `320px`/`400%` zoom reflow, `44×44px` minimum touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-06`, `TU-OQ-10`).
+- **Pending action:** Git commit and push of `LANDING_PAGE_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.4 **Completed** or start Task 2.5 until Git closure completes.
+
+---
+
+## Next Task (Not Started)
+
+**Phase 2 — Task 2.5: Authentication & Onboarding screens**
+
+**Status:** **Not Started** (remains pending until Task 2.4 is fully closed).
+
+- **Task 2.5 inputs queued:** Brand guidelines (`0739a00`), design-system tokens & rules (`731fc46`), reusable components & interaction patterns (`49c31e7`), landing page CTA targets (`LANDING_PAGE_DESIGN.md` `v0.1.0`, awaiting commit/push), and approved auth/privacy contracts (`PRD` `AAR-001`–`005`, `MVP-040`, `SEC-OQ-03`, `TU-OQ-06`).
 
 ---
 
@@ -14,19 +34,9 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `49c31e7` (`2026-12-22`)
+  - **Commit:** `49c31e7` (`2026-12-22`; tracking closure `a896b1b`)
   - **Commit Message:** `docs: approve Task 2.3 UI components and interaction patterns`
   - **Committed Scope:** 6 files changed, 364 insertions, 21 deletions
-
----
-
-## Next Task (Not Started)
-
-**Phase 2 — Task 2.4: Design landing page**
-
-**Status:** **Not Started** (unblocked and ready to begin).
-
-- **Task 2.4 inputs ready:** Approved brand direction (`0739a00`), Task 2.2 tokens & responsive rules (`731fc46`), Task 2.3 reusable components & patterns (`v0.1.0`), free-for-students positioning, and no-exam-guarantee framing.
 
 ---
 
