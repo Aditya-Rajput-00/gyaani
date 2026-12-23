@@ -1,17 +1,22 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.7 approved and awaiting commit/push)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.7 Completed; Task 2.8 ready to begin)
 
 ---
 
-## Active Task — Task 2.7 Closure
+## Closed Task (Task 2.7)
 
-**Phase 2 — Task 2.7: Learning workspace and material library** is **Approved — Awaiting Git Commit/Push** (not yet Completed).
+**Phase 2 — Task 2.7: Learning workspace and material library** is **Completed**.
 
 - **Approved deliverable:** [WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md](file:///d:/Project/gyaani/WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md) (`v0.1.0`), reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`WL-AC-01`–`08` passed).
 - **Approved coverage:** `/workspaces` library (Personal vs. Shared Group, nested folders `MVP-050`, search/filter/sort, `Grid | List`, explicit pagination, RBAC + separate `can_comment`, `"Deleted User"`, `MVP-041` non-cascade delete), Upload & Ingestion Modal (`.pdf`/`.pptx`/`.docx`/notes/OCR/HWR, max 1 YT/chat, audio/video rejection `MVP-008`, mandatory retain-vs-delete radio `PDR-002`), Split-Pane Material Reader & Editable Study-Kit View (5 modes, 9 visuals, `chunk_id` citations, OCR caution banner, Version History drawer, Private vs. Shared AI `MEM-004`), 4 key states (Empty, Job Tracker, Offline, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-13`/`MVP-UNR-04`, `AI-OQ-02`, `MVP-UNR-05`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-10`).
-- **Pending action:** Git commit and push of `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` and the 5 updated tracking documents to `origin/master`. Do not mark Task 2.7 **Completed** or start Task 2.8 until Git closure completes.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `c25d5b0` (`2026-12-23`)
+  - **Commit Message:** `docs: approve Task 2.7 workspace and material library design`
+  - **Committed Scope:** 6 files changed, 490 insertions, 21 deletions
 
 ---
 
@@ -19,9 +24,9 @@
 
 **Phase 2 — Task 2.8: Quiz, flashcard and Ask AI interfaces**
 
-**Status:** **Not Started** (remains pending until Task 2.7 is fully closed).
+**Status:** **Not Started** (unblocked and ready to begin).
 
-- **Task 2.8 inputs queued:** Persistent shell (`3392a98`), workspace/study-kit reader (`WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `v0.1.0`, awaiting commit/push), reusable components (`49c31e7`), tokens (`731fc46`), 5 teaching modes, 5-part wrong-answer feedback (`MVP-033`), provenance separation (`MVP-052`), and `MEM-004` Individual vs. Group AI isolation.
+- **Task 2.8 inputs queued:** Persistent shell (`3392a98`), workspace/study-kit reader (`c25d5b0`), reusable components (`49c31e7`), tokens (`731fc46`), 5 teaching modes, 5-part wrong-answer feedback (`MVP-033`), provenance separation (`MVP-052`), and `MEM-004` Individual vs. Group AI isolation.
 
 ---
 
@@ -211,6 +216,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `c25d5b0` — Phase 2, Task 2.7 (`WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `v0.1.0` + project tracking updates)
 - `3392a98` — Phase 2, Task 2.6 (`DASHBOARD_AND_NAVIGATION_DESIGN.md` `v0.1.0` + project tracking updates)
 - `1f1d580` — Phase 2, Task 2.5 (`AUTH_AND_ONBOARDING_DESIGN.md` `v0.1.0` + project tracking updates)
 - `72c17f0` — Phase 2, Task 2.4 (`LANDING_PAGE_DESIGN.md` `v0.1.0` + project tracking updates)

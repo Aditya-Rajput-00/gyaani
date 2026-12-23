@@ -4,17 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 23 December 2026 (`2026-12-23`)
-
-- **Phase 2, Task 2.7 — Workspace & Material Library Design (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
-  - **Deliverable:** [WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md](file:///d:/Project/gyaani/WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`WL-AC-01`–`08` passed).
-  - **Scope:** Documentation-only `/workspaces` library (Personal vs. Shared Group, nested folders `MVP-050`, search/filter/sort, `Grid | List`, explicit pagination, RBAC + separate `can_comment`, `"Deleted User"`, `MVP-041` non-cascade delete), Upload & Ingestion Modal (`.pdf`/`.pptx`/`.docx`/notes/OCR/HWR, max 1 YT/chat, audio/video rejection `MVP-008`, mandatory retain-vs-delete radio `PDR-002`), Split-Pane Material Reader & Editable Study-Kit View (mobile `Study Kit | Source` toggle, 5 teaching modes, 9 visual formats, validated `chunk_id` citations, dashed OCR caution banner, Version History drawer, Private vs. Shared AI pill `MEM-004`), 4 key states (Empty, canonical Job Tracker, Offline, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-13`/`MVP-UNR-04`, `AI-OQ-02`, `MVP-UNR-05`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-10`).
-  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -35,14 +24,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.4** | `LANDING_PAGE_DESIGN.md` — Landing Page Design | `v0.1.0` | `72c17f0` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.5** | `AUTH_AND_ONBOARDING_DESIGN.md` — Authentication & Onboarding Design | `v0.1.0` | `1f1d580` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.6** | `DASHBOARD_AND_NAVIGATION_DESIGN.md` — Dashboard & Navigation Shell Design | `v0.1.0` | `3392a98` | Pushed (`origin/master`, `2026-12-23`) |
+| **2.7** | `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` — Workspace & Material Library Design | `v0.1.0` | `c25d5b0` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.8: Quiz, flashcard and Ask AI interfaces** is **Not Started** (remains pending until Task 2.7 Git closure completes).
+> **Next Planned Task:** **Phase 2 — Task 2.8: Quiz, flashcard and Ask AI interfaces** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 23 December 2026 (`2026-12-23`)
+
+- **`c25d5b0` — Phase 2, Task 2.7 Completed (`WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 2.7 workspace and material library design` (6 files changed, 490 insertions(+), 21 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md](file:///d:/Project/gyaani/WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md) (`v0.1.0`) approved by **Aditya Kumar Singh** on **`2026-12-23`** (`WL-AC-01`–`08` passed), specifying `/workspaces` (Personal vs. Shared Group, nested folders `MVP-050`, search/filter/sort, `Grid | List`, explicit pagination, RBAC + separate `can_comment`, `"Deleted User"`, `MVP-041` non-cascade delete), Upload & Ingestion Modal (`.pdf`/`.pptx`/`.docx`/notes/OCR/HWR, max 1 YT/chat, audio/video rejection `MVP-008`, mandatory retain-vs-delete radio `PDR-002`), Split-Pane Material Reader & Editable Study-Kit View (mobile `Study Kit | Source` toggle, 5 teaching modes, 9 visual formats, validated `chunk_id` citations, dashed OCR caution banner, Version History drawer, Private vs. Shared AI pill `MEM-004`), 4 key states (Empty, canonical Job Tracker, Offline, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-13`/`MVP-UNR-04`, `AI-OQ-02`, `MVP-UNR-05`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-10`). **Task 2.7 is Completed.**
+  - **Task 2.8 Status:** **Phase 2 — Task 2.8: Quiz, flashcard and Ask AI interfaces** is **Not Started** (unblocked and ready to begin).
 
 - **`3392a98` — Phase 2, Task 2.6 Completed (`DASHBOARD_AND_NAVIGATION_DESIGN.md` `v0.1.0` & Tracking Updates):**
   - **Commit Message:** `docs: approve Task 2.6 dashboard and navigation design` (6 files changed, 519 insertions(+), 21 deletions(-); pushed to `origin/master`).
