@@ -4,6 +4,17 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
+## Approved, Awaiting Git Commit/Push
+
+### 23 December 2026 (`2026-12-23`)
+
+- **Phase 2, Task 2.10 — Responsive Tablet & Mobile Layouts (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
+  - **Deliverable:** [RESPONSIVE_TABLET_AND_MOBILE_LAYOUTS.md](file:///d:/Project/gyaani/RESPONSIVE_TABLET_AND_MOBILE_LAYOUTS.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`RM-AC-01`–`08` passed).
+  - **Scope:** Documentation-only unified `bp.xs`–`bp.2xl` breakpoint & Task 2.6 shell matrix (mobile focus-trapped Drawer, tablet collapsible Icon Rail `64px–72px`, desktop expanded Sidebar `240px–264px`, Exam Sim exception `MVP-053`), Cross-Screen Responsive Matrix across Tasks 2.4–2.9, 4 high-complexity ASCII transition wireframes (Split-Pane Reader `Study Kit | Source`, Ask AI `max 92vh` sheet → `420px` drawer → docked panel, Quiz Palette Bottom Sheet / inline strip, Analytics `Chart | Table` & Planner `Goals | Schedule | Sync` mobile tabs w/ contained scroll wrappers), touch/zoom/orientation/virtual-keyboard/bilingual reflow rules (`44×44px`, `320px`/`400%` reflow `WCAG 1.4.10`, `16px` mobile input font, `1.65–1.75` Devanagari + LaTeX LH), slim mobile offline sub-banner (`client_event_id`), `prefers-reduced-motion: reduce`, 4-theme parity via Task 2.2 tokens only, and preserved open items (`TU-OQ-02`–`10`, `OQ-07`, `OQ-08`, `OQ-10`, `OQ-14`, `MVP-UNR-08`, `MVP-UNR-09`, `AI-OQ-02`–`04`).
+  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
+
+---
+
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -28,7 +39,7 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.8** | `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` — Quiz, Flashcard & Ask AI Interface Design | `v0.1.0` | `879ecca` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.9** | `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` — Analytics, Goals & Revision Design | `v0.1.0` | `340f60b` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.10: Responsive tablet and mobile layouts** is **Not Started** (unblocked and ready to begin).
+> **Next Planned Task:** **Phase 2 — Task 2.11: Review and approve key screens** is **Not Started** (remains pending until Task 2.10 Git closure completes).
 
 ---
 
