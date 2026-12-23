@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.6 Completed; Task 2.7 ready to begin)
+**Current Phase:** Phase 2 — UI/UX & Design System (Task 2.7 approved and awaiting commit/push)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -23,7 +23,7 @@
 | Phase | Phase Name | Status | Progress |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
-| **Phase 2** | UI/UX & Design System | **In Progress** | 6/11 Completed; 5/11 Not Started |
+| **Phase 2** | UI/UX & Design System | **In Progress** | 6/11 Completed; 1/11 approved and awaiting commit/push (Task 2.7); 4/11 Not Started |
 | **Phase 3** | Project Foundation & Frontend | **Not Started** | Pending Phase 1 & Phase 2 |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
@@ -128,8 +128,19 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 2.4** | Design landing page | [LANDING_PAGE_DESIGN.md](file:///d:/Project/gyaani/LANDING_PAGE_DESIGN.md) (`v0.1.0`) | `72c17f0` | **Completed** |
 | **Task 2.5** | Authentication & Onboarding screens | [AUTH_AND_ONBOARDING_DESIGN.md](file:///d:/Project/gyaani/AUTH_AND_ONBOARDING_DESIGN.md) (`v0.1.0`) | `1f1d580` | **Completed** |
 | **Task 2.6** | Dashboard & Navigation Shell | [DASHBOARD_AND_NAVIGATION_DESIGN.md](file:///d:/Project/gyaani/DASHBOARD_AND_NAVIGATION_DESIGN.md) (`v0.1.0`) | `3392a98` | **Completed** |
-| **Task 2.7** | Learning workspace and material library | — | — | **Not Started** |
-| **Tasks 2.8–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+| **Task 2.7** | Learning workspace and material library | [WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md](file:///d:/Project/gyaani/WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md) (`v0.1.0`) | — | **Approved — Awaiting Commit/Push** |
+| **Task 2.8** | Quiz, flashcard and Ask AI interfaces | — | — | **Not Started** |
+| **Tasks 2.9–2.11** | Remaining Phase 2 UI/UX & Design System tasks (pending task planning) | — | — | **Not Started** |
+
+### Task 2.7 Approval and Closure Status
+
+The learning workspace, material library, upload/ingestion, and editable study-kit design specification ([WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md](file:///d:/Project/gyaani/WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md), `v0.1.0`) was reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`WL-AC-01`–`08` passed):
+- Specifies desktop & mobile ASCII wireframes for **`/workspaces`** (reusing Task 2.6 shell): Personal vs. Shared Group switcher, nested folder tree (`MVP-050`), search/filter/sort (`PDF`/`PPTX`/`DOCX`/`Notes`/`OCR/HWR`/`YT`), `Grid | List`, explicit pagination, `Owner`/`Editor`/`Viewer` + separate `can_comment`, `"Deleted User"` attribution (`ON DELETE SET NULL`), and `MVP-041` non-cascade delete safeguard.
+- Covers **Upload & Ingestion Modal / Drawer**: `.pdf`/`.pptx`/`.docx`/notes/OCR/HWR dropzone, max **1 YouTube URL/chat** (accessible transcript), inline rejection of audio/video files (`.mp3`/`.mp4`/`.wav`, `MVP-008`), mandatory per-upload retain-vs-delete original radio (`PDR-002`), unavailable transcript recovery, and encrypted/corrupt/oversized errors.
+- Covers **Split-Pane Material Reader & Editable Study-Kit View** (mobile `Study Kit | Source` toggle): Summaries/Notes/Key Concepts/Formulas (LaTeX)/Definitions/Visuals tabs (`TU-OQ-07` neutral), 5 teaching modes, 9 visual formats, validated `chunk_id` citations, dashed OCR caution banner (`AI-OQ-02` open), editable content + lightweight Version History drawer (`MVP-010`, `011`), Private vs. Shared AI pill (`MEM-004`), and **4 key states** (Empty, canonical Job Tracker, Offline, Error `request_id`).
+- Maps strictly to Task 2.2 semantic tokens and Task 2.3 components, with `320px`/`400%` zoom reflow, `44×44px` touch floor, keyboard folder tree/divider/tabs/drawers, 4-theme parity, and preserved open items (`TU-OQ-07`, `TU-OQ-09`, `OQ-10`/`MVP-UNR-08`, `OQ-13`/`MVP-UNR-04`, `AI-OQ-02`, `MVP-UNR-05`, `OQ-06`/`MVP-UNR-13`, `TU-OQ-10`).
+
+**Status:** **Approved — Awaiting Commit/Push** (not yet Completed). **Task 2.8 — Quiz, flashcard and Ask AI interfaces** remains **Not Started** until Task 2.7 Git closure completes.
 
 ### Task 2.6 Approval and Closure Status
 
