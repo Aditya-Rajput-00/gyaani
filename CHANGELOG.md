@@ -4,17 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Approved, Awaiting Git Commit/Push
-
-### 23 December 2026 (`2026-12-23`)
-
-- **Phase 2, Task 2.8 — Quiz, Flashcard & Ask AI Interface Design (`v0.1.0`, `Approved — Awaiting Git Commit/Push; not Completed`):**
-  - **Deliverable:** [QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md](file:///d:/Project/gyaani/QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md) (`v0.1.0`) reviewed and approved by **Aditya Kumar Singh** on **`2026-12-23`** (`QF-AC-01`–`08` passed).
-  - **Scope:** Documentation-only `/practice` (generator/picker, Question Bank filters `MVP-034`, strict `Verified PYQ` / `AI-Generated` / `Student-Created` separation `MVP-052`, active quiz + Question Palette, 5-part wrong-answer feedback `MVP-033`, calm distraction-free Exam Simulation `MVP-053`), `/revision` (deck browser w/ `Manual` vs. `AI-Recommended` `MVP-023` & offline badge, reduced-motion Flip-Card w/ LaTeX/Devanagari/`chunk_id`/`"Deleted User"`, `44–48px` recall rating bar w/ `OQ-08` open), Ask AI & Doubt Solver (desktop side drawer / mobile sheet, `MEM-004` Private vs. Shared Group AI pill, 5 teaching modes + `EN`/`HI`, validated `chunk_id` citations, honest `"Not enough information in your materials"` fallback `AI-OQ-03`, max 1 YT/chat, image/HWR Doubt Solver strip w/ `AI-OQ-02`), 4 key states (Empty, canonical Job Tracker, Offline/Cached `client_event_id`, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, input-safe keyboard shortcuts, 4-theme parity, and preserved open items (`TU-OQ-03`, `TU-OQ-04`, `TU-OQ-05`, `TU-OQ-07`, `TU-OQ-09`, `TU-OQ-10`, `OQ-07`, `OQ-08`, `OQ-10`, `MVP-UNR-08`, `MVP-UNR-09`, `AI-OQ-02`, `AI-OQ-03`, `AI-OQ-04`).
-  - **Status:** **Approved — Awaiting Git Commit/Push** (not yet Completed).
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -36,14 +25,20 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.5** | `AUTH_AND_ONBOARDING_DESIGN.md` — Authentication & Onboarding Design | `v0.1.0` | `1f1d580` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.6** | `DASHBOARD_AND_NAVIGATION_DESIGN.md` — Dashboard & Navigation Shell Design | `v0.1.0` | `3392a98` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.7** | `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` — Workspace & Material Library Design | `v0.1.0` | `c25d5b0` | Pushed (`origin/master`, `2026-12-23`) |
+| **2.8** | `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` — Quiz, Flashcard & Ask AI Interface Design | `v0.1.0` | `879ecca` | Pushed (`origin/master`, `2026-12-23`) |
 
-> **Next Planned Task:** **Phase 2 — Task 2.9: Analytics, goals and revision screens** is **Not Started** (remains pending until Task 2.8 Git closure completes).
+> **Next Planned Task:** **Phase 2 — Task 2.9: Analytics, goals and revision screens** is **Not Started** (unblocked and ready to begin).
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 23 December 2026 (`2026-12-23`)
+
+- **`879ecca` — Phase 2, Task 2.8 Completed (`QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` `v0.1.0` & Tracking Updates):**
+  - **Commit Message:** `docs: approve Task 2.8 quiz, flashcard and Ask AI design` (6 files changed, 554 insertions(+), 21 deletions(-); pushed to `origin/master`).
+  - **Approved Deliverable:** [QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md](file:///d:/Project/gyaani/QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md) (`v0.1.0`) approved by **Aditya Kumar Singh** on **`2026-12-23`** (`QF-AC-01`–`08` passed), specifying `/practice` (generator/picker, Question Bank filters `MVP-034`, strict `Verified PYQ` / `AI-Generated` / `Student-Created` separation `MVP-052`, active quiz + Question Palette, 5-part wrong-answer feedback `MVP-033`, calm distraction-free Exam Simulation `MVP-053`), `/revision` (deck browser w/ `Manual` vs. `AI-Recommended` `MVP-023` & offline badge, reduced-motion Flip-Card w/ LaTeX/Devanagari/`chunk_id`/`"Deleted User"`, `44–48px` recall rating bar w/ `OQ-08` open), Ask AI & Doubt Solver (desktop side drawer / mobile sheet, `MEM-004` Private vs. Shared Group AI pill, 5 teaching modes + `EN`/`HI`, validated `chunk_id` citations, honest `"Not enough information in your materials"` fallback `AI-OQ-03`, max 1 YT/chat, image/HWR Doubt Solver strip w/ `AI-OQ-02`), 4 key states (Empty, canonical Job Tracker, Offline/Cached `client_event_id`, Error `request_id`), Task 2.2 tokens & Task 2.3 components, `320px`/`400%` reflow, `44×44px` touch floor, input-safe keyboard shortcuts, 4-theme parity, and preserved open items (`TU-OQ-03`, `TU-OQ-04`, `TU-OQ-05`, `TU-OQ-07`, `TU-OQ-09`, `TU-OQ-10`, `OQ-07`, `OQ-08`, `OQ-10`, `MVP-UNR-08`, `MVP-UNR-09`, `AI-OQ-02`, `AI-OQ-03`, `AI-OQ-04`). **Task 2.8 is Completed.**
+  - **Task 2.9 Status:** **Phase 2 — Task 2.9: Analytics, goals and revision screens** is **Not Started** (unblocked and ready to begin).
 
 - **`c25d5b0` — Phase 2, Task 2.7 Completed (`WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` `v0.1.0` & Tracking Updates):**
   - **Commit Message:** `docs: approve Task 2.7 workspace and material library design` (6 files changed, 490 insertions(+), 21 deletions(-); pushed to `origin/master`).
