@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.4 Completed; Task 3.5 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.5 Completed; Task 3.6 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
-| **Phase 3** | Project Foundation & Frontend | **In Progress** | 4/8 Completed; 4/8 Not Started (Task 3.5 next) |
+| **Phase 3** | Project Foundation & Frontend | **In Progress** | 5/8 Completed; 3/8 Not Started (Task 3.6 next) |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
@@ -253,10 +253,15 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 3.2** | Design Tokens, Fonts & 4-Theme CSS | Light, Dark, Light HC, Dark HC, `bp.xs`–`bp.2xl`, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono`, `0.90×`–`1.30×` text scaling (`MVP-038`), `dvh`/safe-area, dedicated **`accent.onBg`** (`#171717` Light/Dark, `#000000` HC) | `728f7d0` | **Completed** |
 | **Task 3.3** | Routing, Placeholder API Client & App State | Routes, typed mock API with canonical `request_id` error shape, offline detection (`MVP-047`), persisted theme/text-size context | `8259b86` | **Completed** |
 | **Task 3.4** | Reusable UI Components | Task 2.3 components, `16px+` mobile inputs, modal/confirm **`Cancel` default**, provenance badges (`Verified PYQ`/`AI-Generated`/`Student-Created`), Private/Shared AI pill (`MEM-004`), `chunk_id` citations, Job Tracker, Low-Confidence Banner, sheet caps `85vh` (standard) / `92vh` (Ask AI) | `50caf9c` | **Completed** |
-| **Task 3.5** | App Shell & Responsive Navigation | Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, distraction-free Exam Sim header (`MVP-053`) | — | **Not Started** |
+| **Task 3.5** | App Shell & Responsive Navigation | Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, distraction-free Exam Sim header (`MVP-053`) | `9fd80a5` | **Completed** |
 | **Task 3.6** | Landing, Auth & Onboarding Screens | Public landing, `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`; unchecked consent defaults (**`ai_training_opt_in = false`**, **`leaderboard_opt_in = false`**) | — | **Not Started** |
 | **Task 3.7** | Core App Screens w/ Mock Data | `/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, `/history` *(using typed mock data only; zero live backend/AI calls)* | — | **Not Started** |
 | **Task 3.8** | Phase 3 Build Check, Responsive QA & Exit Gate | Production build check, `320px`/`400%` zoom reflow, 4-theme check, keyboard/ARIA sanity pass, and formal Phase 3 exit sign-off package | — | **Not Started** |
+
+### Task 3.5 Closure & Follow-Up Notes
+- **Task 3.5 (`9fd80a5`, `2026-12-24`, pushed to `origin/master`):** Added `frontend/src/layouts/AppShell.tsx` & `layouts.css`, scoped `base.css` (removed temporary global `main` rule), and wrapped authenticated routes in `AppRoutes.tsx` incl. `/practice` `variant="exam"` preview (`4 files changed, 773 insertions(+), 33 deletions(-)`; zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.5 is Completed.**
+- **Carried-Forward Notes:** Visual browser checks across `320px`/`768px`/`1024px`/`400%` zoom, 4 themes, `Drawer` focus return, and `components.css` HC focus/active-bar checks queued for Task 3.8 QA; tablet Icon Rail uses `title` + `aria-label`; header bell/language stub/account menu/`Ctrl+K` deferred; `.gy-standalone-main` relies on `AppShell` importing `layouts.css`.
+- **Next Task:** **Task 3.6 — Landing, Auth & Onboarding Screens** (**Not Started**).
 
 ### Task 3.4 Closure & Follow-Up Notes
 - **Task 3.4 (`50caf9c`, `2026-12-24`, pushed to `origin/master`):** Added 12 modular files under `frontend/src/components/` (`Button`, `Input`/`TextArea`, `StudyCard`, `Modal`/`ConfirmDialog`, `Drawer`/`BottomSheet`, `ProvenanceBadge`, `AiContextPill`, `CitationChip`, `JobTracker`, `LowConfidenceBanner`, `components.css`, `index.ts`) using Task 3.2 semantic tokens only (zero new npm packages; `12 files changed, 1364 insertions(+)`; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.4 is Completed.**

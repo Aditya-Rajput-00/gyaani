@@ -33,8 +33,9 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.2** | `frontend/src/styles/` — Design Tokens, Fonts & 4-Theme CSS | `0.1.0` | `728f7d0` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.3** | `frontend/src/` — Routing, Placeholder API Client & App State | `0.1.0` | `8259b86` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.4** | `frontend/src/components/` — Reusable UI Components | `0.1.0` | `50caf9c` | Pushed (`origin/master`, `2026-12-24`) |
+| **3.5** | `frontend/src/layouts/` — App Shell & Responsive Navigation | `0.1.0` | `9fd80a5` | Pushed (`origin/master`, `2026-12-24`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.5: App Shell & Responsive Navigation** is **Not Started**.
+> **Next Planned Task:** **Phase 3 — Task 3.6: Landing, Auth & Onboarding Screens** is **Not Started**.
 
 ---
 
@@ -42,6 +43,11 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ### 24 December 2026 (`2026-12-24`)
 
+- **`9fd80a5` — Phase 3, Task 3.5 Completed (App Shell & Responsive Navigation):**
+  - **Commit Message:** `feat(frontend): add app shell and responsive navigation (Task 3.5)` (`4 files changed, 773 insertions(+), 33 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Added `AppShell.tsx` & `layouts.css` (skip link, sticky header w/ `44×44px` hit targets, search modal stub, Theme/Text-Size controls, conditional offline sub-banner, `bp.md` `64px` Icon Rail, `bp.lg+` `240px` collapsible Sidebar, focus-trapped mobile `Drawer`, and `variant="exam"` per `MVP-053`); scoped `base.css`; wired authenticated routes in `AppRoutes.tsx` (zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.5 is Completed (`5/8`).**
+  - **Carried-Forward Notes:** Visual browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, `Drawer` focus return, `components.css` HC focus/active-bar) queued for Task 3.8 QA; tablet Icon Rail uses `title` + `aria-label`; header bell/language stub/account menu/`Ctrl+K` deferred; `.gy-standalone-main` relies on `AppShell` importing `layouts.css`.
+- **`9bd37d3` — Task 3.4 Tracking Closure (`50caf9c`):** `docs: close Phase 3 Task 3.4 tracking (50caf9c)` (`5 files changed, 42 insertions(+), 15 deletions(-)`; pushed to `origin/master`).
 - **`50caf9c` — Phase 3, Task 3.4 Completed (Reusable UI Component Library):**
   - **Commit Message:** `feat(frontend): add reusable UI component library (Task 3.4)` (`12 files changed, 1364 insertions(+)`; pushed to `origin/master`).
   - **Scope:** Added 12 modular files under `frontend/src/components/` (`Button`, `Input`/`TextArea`, `StudyCard`, `Modal`/`ConfirmDialog` w/ `Cancel` default focus, `Drawer`/`BottomSheet` w/ `85vh`/`92vh` caps, `ProvenanceBadge`, `AiContextPill`, `CitationChip`, `JobTracker`, `LowConfidenceBanner`, `components.css`, `index.ts`) using Task 3.2 semantic tokens only (zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.4 is Completed (`4/8`).**

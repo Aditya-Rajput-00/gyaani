@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.4 Completed; Task 3.5 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.5 Completed; Task 3.6 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.5: App Shell & Responsive Navigation**
+**Phase 3 — Task 3.6: Landing, Auth & Onboarding Screens**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 3.5 Scope (`Approved` plan):** Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, and distraction-free Exam Sim header (`MVP-053`).
-- **Remaining Phase 3 Sequence:** `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
-- **Carried-Forward Notes (Tasks 3.2–3.4):** Task 3.4 components not yet imported by routes; no unit/component tests yet; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify during QA/Task 3.8; no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling; `dark-hc` hover (`#ff8760`) contrast check; temporary `main` rule in `base.css` (scope/remove in Tasks 3.5–3.6); unused `frontend/src/index.css`.
+- **Task 3.6 Scope (`Approved` plan):** Public landing (`/`), `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, and skippable 3-step `/onboarding` with unchecked consent defaults (**`ai_training_opt_in = false`**, **`leaderboard_opt_in = false`**), non-enumerating errors, and `WCAG 3.3.8` paste-friendly inputs.
+- **Remaining Phase 3 Sequence:** `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Carried-Forward Notes (Tasks 3.2–3.5):** Visual browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, `Drawer` focus return, `components.css` HC focus/active-bar) queued for Task 3.8 QA; tablet Icon Rail uses `title` + `aria-label`; header bell/language stub/account menu/`Ctrl+K` deferred; `.gy-standalone-main` relies on `AppShell` importing `layouts.css`; no unit/component tests yet; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify in QA; no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling; `dark-hc` hover (`#ff8760`) contrast check; unused `frontend/src/index.css`.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.5)
+
+**Phase 3 — Task 3.5: App Shell & Responsive Navigation** is **Completed**.
+
+- **Delivered scope:** Created `frontend/src/layouts/AppShell.tsx` & `layouts.css` (skip-to-main link, sticky header w/ `44×44px` hit targets, search modal stub, Theme/Text-Size controls, conditional offline sub-banner, `bp.md` `64px` Icon Rail, `bp.lg+` `240px` collapsible Sidebar, focus-trapped mobile `Drawer`, and distraction-free `variant="exam"` per `MVP-053`); removed temporary global `main` rule in `base.css`; wired authenticated routes in `AppRoutes.tsx` (zero new npm packages). `prettier --check`, `eslint`, and `tsc -b && vite build` passed.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `9fd80a5` (`2026-12-24`)
+  - **Commit Message:** `feat(frontend): add app shell and responsive navigation (Task 3.5)`
+  - **Committed Scope:** 4 files changed, 773 insertions(+), 33 deletions(-)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `50caf9c` (`2026-12-24`)
+  - **Commit:** `50caf9c` (`2026-12-24`; tracking closure `9bd37d3`)
   - **Commit Message:** `feat(frontend): add reusable UI component library (Task 3.4)`
   - **Committed Scope:** 12 files changed, 1364 insertions(+)
 
@@ -335,6 +349,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `9fd80a5` — Phase 3, Task 3.5 (`AppShell.tsx`, `layouts.css`, scoped `base.css`, wired `AppRoutes.tsx`)
 - `50caf9c` — Phase 3, Task 3.4 (`frontend/src/components/` — reusable UI component library, zero new packages)
 - `8259b86` — Phase 3, Task 3.3 (`react-router-dom ^7.18.8`, routes, mock API client w/ `request_id`, offline hook, `PreferencesContext`)
 - `728f7d0` — Phase 3, Task 3.2 (`tokens.css`, `base.css`, `main.tsx` — 4-theme CSS & `accent.onBg`)
