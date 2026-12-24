@@ -1,10 +1,7 @@
+import { AppRoutes } from './routes/AppRoutes';
+
 function App() {
-  return (
-    <main>
-      <h1>Gyaani (ज्ञानी)</h1>
-      <p>Learn Smarter. Remember Better.</p>
-    </main>
-  );
+  return <AppRoutes />;
 }
 
 export default App;
