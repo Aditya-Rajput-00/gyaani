@@ -1,19 +1,33 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.1 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.1 Completed; Task 3.2 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.1: Frontend Scaffolding & Tooling**
+**Phase 3 — Task 3.2: Design Tokens, Fonts & 4-Theme CSS**
 
-**Status:** **Not Started** *(approved plan recorded `2026-12-24`; do not start coding until instructed)*.
+**Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Approved 8-task Phase 3 sequence:** `3.1` Frontend Scaffolding & Tooling → `3.2` Design Tokens, Fonts & 4-Theme CSS (incl. dedicated `accent.onBg`) → `3.3` Routing, Placeholder API Client & App State → `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
-- **Task 3.1 Scope (`Approved` plan):** React + Vite + TypeScript scaffolding, lint/format config, `.gitignore`, `.env.example`, and dev/build verification check *(exact library versions remain `Proposed` / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` `v0.1.0`)*.
-- **Phase 3 Inputs Queued:** Approved Phase 1 blueprint (`daa3ea8`/`1d27d42`), complete Phase 2 design package (`Tasks 2.1–2.11` through `4b4dfad`/closure `b10b8eb`), dedicated `accent.onBg` CSS token requirement (`#171717` Light/Dark, `#000000` HC), and carried-forward open/deferred items.
+- **Task 3.2 Scope (`Approved` plan):** Light, Dark, Light HC, and Dark HC semantic CSS tokens, `bp.xs`–`bp.2xl` breakpoints, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` font setup, `0.90×`–`1.30×` text scaling (`MVP-038`), `dvh`/safe-area utilities, and dedicated **`accent.onBg`** (`#171717` Light/Dark, `#000000` HC — preventing `dark.text.primary` `#F3EDDA` on `#F25623`, which fails WCAG at `2.93:1`).
+- **Remaining Phase 3 Sequence:** `3.3` Routing, Placeholder API Client & App State → `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.1)
+
+**Phase 3 — Task 3.1: Frontend Scaffolding & Tooling** is **Completed**.
+
+- **Delivered scope:** Lightweight React (`^19.3.1`) + Vite (`^8.4.6`) + TypeScript (`^6.0.3`) app in `frontend/` with ESLint (`^10.17.0`), Prettier (`^3.10.3`), `frontend/.gitignore`, `frontend/.env.example`, and minimal `Gyaani (ज्ञानी)` `<main>` view (`eslint`, `prettier --check`, `tsc -b && vite build` passed; `0` vulnerabilities).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `766b194` (`2026-12-24`)
+  - **Commit Message:** `feat(frontend): scaffold React, Vite, and TypeScript tooling (Task 3.1)`
+  - **Committed Scope:** 16 files changed, 3059 insertions(+)
 
 ---
 
@@ -278,6 +292,9 @@
 
 ## Git History Summary (`origin/master`)
 
+- `766b194` — Phase 3, Task 3.1 (`frontend/` React + Vite + TypeScript scaffold, ESLint, Prettier, `.gitignore`, `.env.example`)
+- `32ef893` — Dev guardrails (workspace `ponytail` skills + `AGENTS.md`)
+- `e0cf677` — Phase 3 approved 8-task breakdown (`Tasks 3.1–3.8`)
 - `4b4dfad` — Phase 2, Task 2.11 (`PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` `v0.1.0` + project tracking updates; Phase 2 Completed)
 - `43aab9a` — Phase 2, Task 2.10 (`RESPONSIVE_TABLET_AND_MOBILE_LAYOUTS.md` `v0.1.0` + project tracking updates)
 - `340f60b` — Phase 2, Task 2.9 (`ANALYTICS_GOALS_AND_REVISION_DESIGN.md` `v0.1.0` + project tracking updates)

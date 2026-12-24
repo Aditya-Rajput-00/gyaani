@@ -426,7 +426,7 @@
 ## 24. Phase 3 Task Breakdown & Foundation Planning Decisions (`2026-12-24`)
 
 ### Approved
-- **8-Task Phase 3 Execution Breakdown (`Tasks 3.1–3.8`, approved `2026-12-24`):**
+- **8-Task Phase 3 Execution Breakdown (`Tasks 3.1–3.8`, approved `2026-12-24`, committed in `e0cf677`):**
   - **3.1:** Frontend Scaffolding & Tooling (React + Vite + TypeScript, lint/format, `.gitignore`, `.env.example`, dev/build check).
   - **3.2:** Design Tokens, Fonts & 4-Theme CSS (Light, Dark, Light HC, Dark HC, `bp.xs`–`bp.2xl`, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono`, `0.90×`–`1.30×` text scaling, `dvh`/safe-area, dedicated **`accent.onBg`**: `#171717` Light/Dark, `#000000` HC).
   - **3.3:** Routing, Placeholder API Client & App State (routes, typed mock API w/ `request_id` error shape, offline detection, theme/text-size context).
@@ -435,10 +435,12 @@
   - **3.6:** Landing, Auth & Onboarding Screens (unchecked consent defaults: `ai_training_opt_in = false`, `leaderboard_opt_in = false`).
   - **3.7:** Core App Screens w/ Mock Data (`/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, `/history`).
   - **3.8:** Phase 3 Build Check, Responsive QA & Exit Gate.
-- **No Code Started Yet:** `Task 3.1` is queued as **Not Started**; no `src/`, `package.json`, or frontend assets are created by this planning update.
+- **Task 3.1 Frontend Scaffold (`766b194`, `2026-12-24`):** `frontend/` scaffolded with React (`^19.3.1`), Vite (`^8.4.6`), TypeScript (`^6.0.3`), ESLint (`^10.17.0`), Prettier (`^3.10.3`), `.gitignore`, and `.env.example` (`16 files changed, 3059 insertions(+)`; `0` vulnerabilities; `eslint`, `prettier --check`, and `tsc -b && vite build` passed).
+- **Dev Guardrails (`32ef893`, `2026-12-24`):** Workspace-only `ponytail` skills (`.agents/skills/ponytail*`) and `AGENTS.md` guardrails (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts) committed as dev tooling only (excluded from app dependencies).
+- **Task 3.2 Pending:** `Task 3.2` (`Design Tokens, Fonts & 4-Theme CSS`, incl. dedicated `accent.onBg`) is queued as **Not Started**.
 
 ### Proposed
-- **Exact Package Pins & Library Selections:** Concrete npm versions, icon/chart/math rendering libraries (`KaTeX`, `Recharts`/`Mermaid`/`React Flow` candidates), and font bundling/subsetting remain **`Proposed`** / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`).
+- **Remaining Package Pins & Library Selections:** Remaining npm libraries for Tasks 3.2–3.7 (font packages, router, Radix, icons, `KaTeX`, chart/diagram libraries) stay **`Proposed`** / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`).
 
 ### Open Question
 - **Carried-Forward Open Items (Unchanged):** `TU-OQ-02`–`10`, `OQ-02`, `OQ-04`, `OQ-06`–`10`, `OQ-12`–`14`, `MVP-UNR-04`–`09`, `MVP-UNR-11`, `MVP-UNR-13`, `MVP-UNR-15`, `AI-OQ-01`–`05`, `SEC-OQ-01`–`06`, `PyMuPDF` AGPLv3 vs. BSD `pypdf`, and embedding vector dimension.

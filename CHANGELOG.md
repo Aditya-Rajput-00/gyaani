@@ -4,16 +4,6 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ---
 
-## Pending Review (Uncommitted Tracking Updates)
-
-### 24 December 2026 (`2026-12-24`)
-
-- **Phase 3 Approved Task Breakdown (`Tasks 3.1–3.8`, `Approved` plan — `Not Started`):**
-  - Recorded the approved 8-task **Phase 3: Project Foundation & Frontend** breakdown in [PROJECT_ROADMAP.md](file:///d:/Project/gyaani/PROJECT_ROADMAP.md), [CURRENT_TASK.md](file:///d:/Project/gyaani/CURRENT_TASK.md), [PROJECT_CONTEXT.md](file:///d:/Project/gyaani/PROJECT_CONTEXT.md), and [DECISIONS.md](file:///d:/Project/gyaani/DECISIONS.md) Sec. 24: `3.1` Frontend Scaffolding & Tooling → `3.2` Design Tokens, Fonts & 4-Theme CSS (incl. dedicated `accent.onBg`) → `3.3` Routing, Placeholder API Client & App State → `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
-  - **Status:** **Task 3.1** is queued as **Not Started** (no application code created; uncommitted tracking update pending review).
-
----
-
 ## Verified Project History
 
 | Task | Deliverable | Version | Commit | Remote Status |
@@ -39,12 +29,23 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.9** | `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` — Analytics, Goals & Revision Design | `v0.1.0` | `340f60b` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.10** | `RESPONSIVE_TABLET_AND_MOBILE_LAYOUTS.md` — Responsive Tablet & Mobile Layouts | `v0.1.0` | `43aab9a` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.11** | `PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` — Phase 2 UI/UX Review & Approval Package | `v0.1.0` | `4b4dfad` | Pushed (`origin/master`, `2026-12-23`) |
+| **3.1** | `frontend/` — React + Vite + TypeScript Scaffold & Tooling | `0.1.0` | `766b194` | Pushed (`origin/master`, `2026-12-24`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.1: Frontend Scaffolding & Tooling** is **Not Started** (approved 8-task Phase 3 breakdown recorded `2026-12-24`).
+> **Next Planned Task:** **Phase 3 — Task 3.2: Design Tokens, Fonts & 4-Theme CSS** is **Not Started** (carrying forward dedicated `accent.onBg`).
 
 ---
 
 ## Committed History (`origin/master`)
+
+### 24 December 2026 (`2026-12-24`)
+
+- **`766b194` — Phase 3, Task 3.1 Completed (`frontend/` Scaffold & Tooling):**
+  - **Commit Message:** `feat(frontend): scaffold React, Vite, and TypeScript tooling (Task 3.1)` (`16 files changed, 3059 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Lightweight React (`^19.3.1`), Vite (`^8.4.6`), and TypeScript (`^6.0.3`) scaffold inside `frontend/` with ESLint, Prettier, `.gitignore`, `.env.example`, and minimal `Gyaani (ज्ञानी)` view (`eslint`, `prettier --check`, `tsc -b && vite build` passed; `0` vulnerabilities). **Task 3.1 is Completed (`1/8`).**
+- **`32ef893` — Dev Guardrails (`ponytail` Skills & `AGENTS.md`):**
+  - **Commit Message:** `chore: add ponytail dev skills and AGENTS.md guardrails` (`8 files changed, 616 insertions(+)`; pushed to `origin/master`). Added workspace-only `.agents/skills/ponytail*` and `AGENTS.md` guardrails (excluded from app dependencies).
+- **`e0cf677` — Phase 3 Approved Task Breakdown (`Tasks 3.1–3.8`):**
+  - **Commit Message:** `docs: record Phase 3 task breakdown (Tasks 3.1-3.8)` (`5 files changed, 85 insertions(+), 26 deletions(-)`; pushed to `origin/master`).
 
 ### 23 December 2026 (`2026-12-23`)
 
