@@ -1,0 +1,351 @@
+/* Gyaani App Shell & Responsive Navigation (Task 3.5 — semantic tokens only) */
+
+.gy-skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--accent-bg);
+  color: var(--accent-on-bg);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--type-label);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.gy-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.gy-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100dvh;
+  background-color: var(--surface-canvas);
+}
+
+.gy-shell__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+/* --- Sidebar (hidden mobile, rail tablet bp.md, expanded desktop bp.lg+) --- */
+.gy-sidebar {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: var(--space-3) var(--space-2);
+  background-color: var(--surface-card);
+  border-right: var(--border-width) solid var(--border-subtle);
+  overflow-y: auto;
+}
+
+:root[data-theme='light-hc'] .gy-sidebar,
+:root[data-theme='dark-hc'] .gy-sidebar {
+  border-right-color: var(--border-strong);
+}
+
+.gy-sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+}
+
+.gy-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: var(--type-h3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gy-brand__hi {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.gy-sidebar__collapse {
+  display: none;
+}
+
+.gy-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gy-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.gy-nav__link:hover {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+/* Active state: left accent bar + bold label + pill (never color alone). */
+.gy-nav__link--active {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--accent-text);
+}
+
+:root[data-theme='light-hc'] .gy-nav__link--active,
+:root[data-theme='dark-hc'] .gy-nav__link--active {
+  border: var(--border-width) solid var(--border-strong);
+  box-shadow: inset 4px 0 0 var(--border-strong);
+}
+
+.gy-nav__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Sticky Header --- */
+.gy-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-1) var(--space-3);
+  padding-top: max(var(--space-1), env(safe-area-inset-top));
+  background-color: var(--surface-card);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+:root[data-theme='light-hc'] .gy-header,
+:root[data-theme='dark-hc'] .gy-header {
+  border-bottom-color: var(--border-strong);
+}
+
+.gy-header__left,
+.gy-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gy-header__menu {
+  display: inline-flex;
+}
+
+.gy-header__brand {
+  display: inline-flex;
+}
+
+.gy-header__utilities {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gy-header__select {
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--surface-elevated);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--type-body-sm);
+  cursor: pointer;
+}
+
+/* --- Conditional Offline Sub-Banner --- */
+.gy-offline-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--state-offline-bg);
+  border-bottom: var(--border-width) solid var(--state-offline-border);
+  color: var(--state-offline-text);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+/* --- Main Content --- */
+.gy-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  min-width: 0;
+  margin: 0 auto;
+  padding: var(--space-4);
+  padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
+}
+
+.gy-main h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--type-h1);
+}
+
+.gy-drawer-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gy-drawer-controls__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+
+/* --- Standalone layout for public, auth & onboarding views --- */
+.gy-standalone-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.gy-standalone-main > h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--type-display);
+}
+
+.gy-standalone-main > p {
+  color: var(--text-secondary);
+  font-size: var(--type-body-lg);
+}
+
+/* --- Exam Simulation Variant (MVP-053) --- */
+.gy-shell--exam {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.gy-exam-tag {
+  font-size: var(--type-caption);
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* --- Tablet (bp.md: 768px–1023px): Collapsed Icon Rail (64px) --- */
+@media (min-width: 768px) {
+  .gy-shell {
+    grid-template-columns: var(--sidebar-rail) 1fr;
+  }
+
+  .gy-sidebar {
+    display: flex;
+  }
+
+  .gy-header__menu,
+  .gy-header__brand {
+    display: none;
+  }
+
+  .gy-header__utilities {
+    display: flex;
+  }
+
+  .gy-sidebar__brand-text,
+  .gy-nav__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .gy-sidebar__top,
+  .gy-nav__link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .gy-main {
+    padding: var(--space-5);
+  }
+}
+
+/* --- Desktop (bp.lg+: >= 1024px): Expanded Sidebar (240px), collapsible --- */
+@media (min-width: 1024px) {
+  .gy-shell {
+    grid-template-columns: var(--sidebar-expanded) 1fr;
+  }
+
+  .gy-shell[data-sidebar='collapsed'] {
+    grid-template-columns: var(--sidebar-rail) 1fr;
+  }
+
+  .gy-header {
+    min-height: 64px;
+    padding: var(--space-2) var(--space-6);
+  }
+
+  .gy-sidebar__collapse {
+    display: inline-flex;
+  }
+
+  .gy-shell:not([data-sidebar='collapsed']) .gy-sidebar__brand-text,
+  .gy-shell:not([data-sidebar='collapsed']) .gy-nav__label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .gy-shell:not([data-sidebar='collapsed']) .gy-sidebar__top {
+    justify-content: space-between;
+    padding-inline: var(--space-2);
+  }
+
+  .gy-shell:not([data-sidebar='collapsed']) .gy-nav__link {
+    justify-content: flex-start;
+    padding-inline: var(--space-3);
+  }
+
+  .gy-main {
+    padding: var(--space-6);
+  }
+}
