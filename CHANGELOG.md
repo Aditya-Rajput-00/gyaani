@@ -31,8 +31,9 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.11** | `PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` — Phase 2 UI/UX Review & Approval Package | `v0.1.0` | `4b4dfad` | Pushed (`origin/master`, `2026-12-23`) |
 | **3.1** | `frontend/` — React + Vite + TypeScript Scaffold & Tooling | `0.1.0` | `766b194` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.2** | `frontend/src/styles/` — Design Tokens, Fonts & 4-Theme CSS | `0.1.0` | `728f7d0` | Pushed (`origin/master`, `2026-12-24`) |
+| **3.3** | `frontend/src/` — Routing, Placeholder API Client & App State | `0.1.0` | `8259b86` | Pushed (`origin/master`, `2026-12-24`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.3: Routing, Placeholder API Client & App State** is **Not Started**.
+> **Next Planned Task:** **Phase 3 — Task 3.4: Reusable UI Components** is **Not Started**.
 
 ---
 
@@ -40,6 +41,11 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ### 24 December 2026 (`2026-12-24`)
 
+- **`8259b86` — Phase 3, Task 3.3 Completed (Routing, Mock API Client & App State):**
+  - **Commit Message:** `feat(frontend): add routing, mock API client, and app state (Task 3.3)` (`9 files changed, 401 insertions(+), 11 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Installed `react-router-dom` (`^7.18.8`, `0` vulnerabilities); added `PreferencesContext.tsx`, `useOnlineStatus.ts`, `api/types.ts`, `api/client.ts` (canonical `request_id` error shape), and `routes/AppRoutes.tsx` (15 approved routes + `*` fallback); updated `main.tsx` and `App.tsx` (`prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.3 is Completed (`3/8`).**
+  - **Carried-Forward Notes:** No unit/browser tests yet (Task 3.8 / QA); no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5.
+- **`d8ae040` — Task 3.2 Tracking Closure (`728f7d0`):** `docs: close Phase 3 Task 3.2 tracking (728f7d0)` (`5 files changed, 42 insertions(+), 14 deletions(-)`; pushed to `origin/master`).
 - **`728f7d0` — Phase 3, Task 3.2 Completed (`tokens.css`, `base.css` & `main.tsx`):**
   - **Commit Message:** `feat(frontend): add design tokens, fonts, and 4-theme CSS (Task 3.2)` (`3 files changed, 508 insertions(+), 1 deletion(-)`; pushed to `origin/master`).
   - **Scope:** Implemented `light`/`dark`/`light-hc`/`dark-hc` semantic tokens incl. dedicated **`--accent-on-bg`** (`#171717` Light/Dark, `#000000` HC), `0.90×`–`1.30×` text scaling, `bp.xs`–`bp.2xl` reference vars, system-fallback font stacks, `100dvh`/safe-area, `16px+` mobile inputs, `:lang(hi)`, `:focus-visible`, and `prefers-reduced-motion: reduce` (`prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.2 is Completed (`2/8`).**

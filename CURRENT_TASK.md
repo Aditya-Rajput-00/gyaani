@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.2 Completed; Task 3.3 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.3 Completed; Task 3.4 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.3: Routing, Placeholder API Client & App State**
+**Phase 3 — Task 3.4: Reusable UI Components**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 3.3 Scope (`Approved` plan):** Routes, typed mock API client with canonical `request_id` error shape, offline detection (`MVP-047`), and persisted theme/text-size context (`data-theme`, `data-text-scale`).
-- **Remaining Phase 3 Sequence:** `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
-- **Carried-Forward Notes from Task 3.2:** Dedicated `--accent-on-bg` (`#171717` Light/Dark, `#000000` HC) is active; fonts use system fallbacks pending bundling/verification; verify `dark-hc` hover (`#ff8760`) contrast in QA; scope/remove temporary `main` rule in `base.css` in Tasks 3.5–3.6; unused `frontend/src/index.css` remains in place.
+- **Task 3.4 Scope (`Approved` plan):** Task 2.3 reusable components using semantic tokens (incl. `--accent-on-bg`), `16px+` mobile inputs, modal/confirm **`Cancel` default**, provenance badges (`Verified PYQ`/`AI-Generated`/`Student-Created`), Private/Shared AI pill (`MEM-004`), `chunk_id` citations, Job Tracker, Low-Confidence Banner, and sheet caps (`85vh` standard / `92vh` Ask AI).
+- **Remaining Phase 3 Sequence:** `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Carried-Forward Notes (Tasks 3.2–3.3):** No unit/browser tests run yet (Task 3.8 / QA); no OS `prefers-color-scheme` auto-sync yet; single-line `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling/verification; `dark-hc` hover (`#ff8760`) contrast check; temporary `main` rule in `base.css` (scope/remove in Tasks 3.5–3.6); unused `frontend/src/index.css`.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.3)
+
+**Phase 3 — Task 3.3: Routing, Placeholder API Client & App State** is **Completed**.
+
+- **Delivered scope:** Installed `react-router-dom` (`^7.18.8`, `0` vulnerabilities); added `PreferencesContext.tsx`, `useOnlineStatus.ts`, `api/types.ts`, `api/client.ts` (`request_id` error normalization), and `routes/AppRoutes.tsx` (15 approved routes + `*` fallback); updated `main.tsx` and `App.tsx`. `prettier --check`, `eslint`, and `tsc -b && vite build` passed.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `8259b86` (`2026-12-24`)
+  - **Commit Message:** `feat(frontend): add routing, mock API client, and app state (Task 3.3)`
+  - **Committed Scope:** 9 files changed, 401 insertions(+), 11 deletions(-)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `728f7d0` (`2026-12-24`)
+  - **Commit:** `728f7d0` (`2026-12-24`; tracking closure `d8ae040`)
   - **Commit Message:** `feat(frontend): add design tokens, fonts, and 4-theme CSS (Task 3.2)`
   - **Committed Scope:** 3 files changed, 508 insertions(+), 1 deletion(-)
 
@@ -307,6 +321,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `8259b86` — Phase 3, Task 3.3 (`react-router-dom ^7.18.8`, routes, mock API client w/ `request_id`, offline hook, `PreferencesContext`)
 - `728f7d0` — Phase 3, Task 3.2 (`tokens.css`, `base.css`, `main.tsx` — 4-theme CSS & `accent.onBg`)
 - `766b194` — Phase 3, Task 3.1 (`frontend/` React + Vite + TypeScript scaffold, ESLint, Prettier, `.gitignore`, `.env.example`)
 - `32ef893` — Dev guardrails (workspace `ponytail` skills + `AGENTS.md`)
