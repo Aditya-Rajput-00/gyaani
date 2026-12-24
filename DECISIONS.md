@@ -1,6 +1,6 @@
 # Project Decisions Register: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-23
+**Last Updated:** 2026-12-24
 **Source Basis:** `PRD.md` (`v0.2.0`), `TARGET_USERS_AND_PROBLEMS.md`, `MVP_SCOPE.md` (`v0.1.4`), `SYSTEM_ARCHITECTURE.md` (`v0.1.2`), `FRONTEND_BACKEND_AI_COMMUNICATION.md` (`v0.1.1`), approved `DATABASE_SCHEMA_AND_RELATIONSHIPS.md` (`v0.1.2`, committed in `b6d715a`), approved `SECURITY_PRIVACY_AND_THREAT_MODEL.md` (`v0.1.0`, committed in `b83939f`), approved `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`, committed in `f0f1c8f`), approved `AI_MODEL_AND_INFERENCE_STRATEGY.md` (`v0.1.0`, committed in `ffd051a`), approved `PHASE_1_TECHNICAL_DECISIONS_AND_APPROVAL.md` (`v0.1.0`, signed off `2026-12-21`, committed in `daa3ea8`), approved `BRAND_GUIDELINES_AND_VISUAL_DIRECTION.md` (`v0.1.0`, approved `2026-12-22`, committed in `0739a00`), approved `DESIGN_SYSTEM_TOKENS_AND_RULES.md` (`v0.1.0`, approved `2026-12-22`, committed in `731fc46`), approved `UI_COMPONENTS_AND_INTERACTION_PATTERNS.md` (`v0.1.0`, approved `2026-12-22`, committed in `49c31e7`), approved `LANDING_PAGE_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `72c17f0`), approved `AUTH_AND_ONBOARDING_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `1f1d580`), approved `DASHBOARD_AND_NAVIGATION_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `3392a98`), approved `WORKSPACE_AND_MATERIAL_LIBRARY_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `c25d5b0`), approved `QUIZ_FLASHCARD_AND_ASK_AI_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `879ecca`), approved `ANALYTICS_GOALS_AND_REVISION_DESIGN.md` (`v0.1.0`, approved `2026-12-23`, committed in `340f60b`), approved `RESPONSIVE_TABLET_AND_MOBILE_LAYOUTS.md` (`v0.1.0`, approved `2026-12-23`, committed in `43aab9a`), and approved `PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` (`v0.1.0`, approved `2026-12-23`, committed in `4b4dfad`).
 
 > [!NOTE]
@@ -408,7 +408,7 @@
 ## 23. Phase 2 Exit Gate & Approval Decisions (Phase 2, Task 2.11)
 
 ### Approved
-- **Phase 2 UI/UX Review & Approval Package (`v0.1.0`, approved `2026-12-23`, committed in `4b4dfad`):** `PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` consolidates **Tasks 2.1–2.10** (`0739a00`/`9db06eb` through `43aab9a`/closure `e4988e7`), completes the Key Screens Cross-Audit Matrix and consistency/gap check (`P2-EXIT-01`–`12` passed), closes **Phase 2 (`11/11`)**, and authorizes entry to **Phase 3: Project Foundation & Frontend**. *(Not frontend code, SVG artwork, or live accessibility certification.)*
+- **Phase 2 UI/UX Review & Approval Package (`v0.1.0`, approved `2026-12-23`, committed in `4b4dfad`):** `PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` consolidates **Tasks 2.1–2.10** (`0739a00`/`9db06eb` through `43aab9a`/closure `e4988e7`), completes the Key Screens Cross-Audit Matrix and consistency/gap check (`P2-EXIT-01`–`12` passed), closes **Phase 2 (`11/11`, closure `b10b8eb`)**, and authorizes entry to **Phase 3: Project Foundation & Frontend**. *(Not frontend code, SVG artwork, or live accessibility certification.)*
 
 ### Proposed
 - **Phase 3 Implementation Standardizations:** Define dedicated semantic token **`accent.onBg`** (`#171717` in Light & Dark, `#000000` in Light HC & Dark HC) for all `accent.bg` button/pill ink (preventing `dark.text.primary` `#F3EDDA` on `#F25623`, which fails at `2.93:1`); standardize one canonical slot order for 5-part wrong-answer feedback slots 3 & 4 across Tasks 2.3/2.8; retain `max 85vh` standard picker sheets vs. `max 92vh` Ask AI chat sheet caps; adopt Task 2.10's **`bp.md` Collapsed Icon Rail (`64px–72px`)** default; and optionally run a non-blocking bulk header-sync pass for stale pre-closure headers on Tasks 2.1–2.10.
@@ -420,3 +420,31 @@
 - **Deferred to Phase 3 (`Project Foundation & Frontend`):** React/Vite/TypeScript setup, Tailwind breakpoints & CSS custom properties (incl. `accent.onBg` token wiring), JSON token exports, SVG logo/wordmark/icon artwork, KaTeX & chart library wiring, font bundling, `dvh`/safe-area utilities, and implementation-time secondary routes (`/settings`, `/history`).
 - **Deferred to Phases 4–11:** Backend database, auth (`OQ-02`, `SEC-OQ-03`), ingestion/PDF (`OQ-06`, `OQ-13`), AI routing/benchmarks (`OQ-01`, Gate A/B), real-time collaboration/modals (`MVP-UNR-05`/`06`, Phase 8), revision (`OQ-08`), analytics (`TU-OQ-02`/`03`), standalone `/timer` correction modal (`MVP-044`), goals/reminders/Calendar sync, and legal policy review.
 - **Deferred to Phases 3–12:** Live browser & mobile/tablet device QA, virtual-keyboard checks, `@axe-core/playwright`, NVDA/VoiceOver, `320px`/`200%`–`400%` zoom checks, OS `forced-colors` checks, bilingual PDF visual QA, and 4-theme screenshot diffing.
+
+---
+
+## 24. Phase 3 Task Breakdown & Foundation Planning Decisions (`2026-12-24`)
+
+### Approved
+- **8-Task Phase 3 Execution Breakdown (`Tasks 3.1–3.8`, approved `2026-12-24`):**
+  - **3.1:** Frontend Scaffolding & Tooling (React + Vite + TypeScript, lint/format, `.gitignore`, `.env.example`, dev/build check).
+  - **3.2:** Design Tokens, Fonts & 4-Theme CSS (Light, Dark, Light HC, Dark HC, `bp.xs`–`bp.2xl`, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono`, `0.90×`–`1.30×` text scaling, `dvh`/safe-area, dedicated **`accent.onBg`**: `#171717` Light/Dark, `#000000` HC).
+  - **3.3:** Routing, Placeholder API Client & App State (routes, typed mock API w/ `request_id` error shape, offline detection, theme/text-size context).
+  - **3.4:** Reusable UI Components (Task 2.3 components, `16px+` mobile inputs, modal/confirm `Cancel` default, provenance badges, Private/Shared AI pill, `chunk_id` citations, Job Tracker, Low-Confidence Banner, sheet caps `85vh` / `92vh`).
+  - **3.5:** App Shell & Responsive Navigation (sticky header, `44×44px` hit targets, desktop sidebar, tablet `bp.md` collapsed Icon Rail, mobile drawer, Exam Sim header).
+  - **3.6:** Landing, Auth & Onboarding Screens (unchecked consent defaults: `ai_training_opt_in = false`, `leaderboard_opt_in = false`).
+  - **3.7:** Core App Screens w/ Mock Data (`/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, `/history`).
+  - **3.8:** Phase 3 Build Check, Responsive QA & Exit Gate.
+- **No Code Started Yet:** `Task 3.1` is queued as **Not Started**; no `src/`, `package.json`, or frontend assets are created by this planning update.
+
+### Proposed
+- **Exact Package Pins & Library Selections:** Concrete npm versions, icon/chart/math rendering libraries (`KaTeX`, `Recharts`/`Mermaid`/`React Flow` candidates), and font bundling/subsetting remain **`Proposed`** / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`).
+
+### Open Question
+- **Carried-Forward Open Items (Unchanged):** `TU-OQ-02`–`10`, `OQ-02`, `OQ-04`, `OQ-06`–`10`, `OQ-12`–`14`, `MVP-UNR-04`–`09`, `MVP-UNR-11`, `MVP-UNR-13`, `MVP-UNR-15`, `AI-OQ-01`–`05`, `SEC-OQ-01`–`06`, `PyMuPDF` AGPLv3 vs. BSD `pypdf`, and embedding vector dimension.
+
+### Deferred
+- **Backend, Auth, Ingestion, AI & Post-Phase 3 Implementation:** Live FastAPI/DB/storage, auth (`OQ-02`, `SEC-OQ-03`), ingestion/PDF, AI routing & Gate A/B evaluation (`OQ-01`), real-time collaboration (`MVP-UNR-05`/`06`), analytics/SR engines, and Phases 3–12 full browser/device/screen-reader QA remain **`Deferred`** to their assigned phases.
+
+### Assumption
+- **Mock-Data Frontend First:** Developing Tasks 3.1–3.7 against typed mock API contracts keeps Phase 3 aligned with Windows 11 / 8 GB RAM dev constraints and unblocked from Phase 4–7 backend/AI decisions; empirical segment behaviors remain unvalidated (`TU-OQ-10`).

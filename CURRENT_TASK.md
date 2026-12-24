@@ -1,7 +1,19 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-23
-**Current Phase:** Phase 2 Completed (11/11) — Ready for Phase 3: Project Foundation & Frontend
+**Last Updated:** 2026-12-24
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.1 Not Started)
+
+---
+
+## Active / Next Task (Not Started)
+
+**Phase 3 — Task 3.1: Frontend Scaffolding & Tooling**
+
+**Status:** **Not Started** *(approved plan recorded `2026-12-24`; do not start coding until instructed)*.
+
+- **Approved 8-task Phase 3 sequence:** `3.1` Frontend Scaffolding & Tooling → `3.2` Design Tokens, Fonts & 4-Theme CSS (incl. dedicated `accent.onBg`) → `3.3` Routing, Placeholder API Client & App State → `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Task 3.1 Scope (`Approved` plan):** React + Vite + TypeScript scaffolding, lint/format config, `.gitignore`, `.env.example`, and dev/build verification check *(exact library versions remain `Proposed` / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` `v0.1.0`)*.
+- **Phase 3 Inputs Queued:** Approved Phase 1 blueprint (`daa3ea8`/`1d27d42`), complete Phase 2 design package (`Tasks 2.1–2.11` through `4b4dfad`/closure `b10b8eb`), dedicated `accent.onBg` CSS token requirement (`#171717` Light/Dark, `#000000` HC), and carried-forward open/deferred items.
 
 ---
 
@@ -14,19 +26,9 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `4b4dfad` (`2026-12-23`)
+  - **Commit:** `4b4dfad` (`2026-12-23`; tracking closure `b10b8eb`, `2026-12-24`)
   - **Commit Message:** `docs: approve Task 2.11 Phase 2 UI/UX review and sign-off`
   - **Committed Scope:** 6 files changed, 284 insertions, 21 deletions
-
----
-
-## Next Phase / Task (Not Started)
-
-**Phase 3 — Project Foundation & Frontend (Task 3.1)**
-
-**Status:** **Not Started** (unblocked and ready to begin).
-
-- **Phase 3 inputs queued:** Approved Phase 1 blueprint (`daa3ea8`/`1d27d42`), complete Phase 2 design package (`Tasks 2.1–2.11` through `4b4dfad`), dedicated `accent.onBg` CSS token requirement, and carried-forward open/deferred items.
 
 ---
 
