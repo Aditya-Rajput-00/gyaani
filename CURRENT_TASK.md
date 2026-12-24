@@ -1,19 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.1 Completed; Task 3.2 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.2 Completed; Task 3.3 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.2: Design Tokens, Fonts & 4-Theme CSS**
+**Phase 3 — Task 3.3: Routing, Placeholder API Client & App State**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 3.2 Scope (`Approved` plan):** Light, Dark, Light HC, and Dark HC semantic CSS tokens, `bp.xs`–`bp.2xl` breakpoints, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` font setup, `0.90×`–`1.30×` text scaling (`MVP-038`), `dvh`/safe-area utilities, and dedicated **`accent.onBg`** (`#171717` Light/Dark, `#000000` HC — preventing `dark.text.primary` `#F3EDDA` on `#F25623`, which fails WCAG at `2.93:1`).
-- **Remaining Phase 3 Sequence:** `3.3` Routing, Placeholder API Client & App State → `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Task 3.3 Scope (`Approved` plan):** Routes, typed mock API client with canonical `request_id` error shape, offline detection (`MVP-047`), and persisted theme/text-size context (`data-theme`, `data-text-scale`).
+- **Remaining Phase 3 Sequence:** `3.4` Reusable UI Components → `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Carried-Forward Notes from Task 3.2:** Dedicated `--accent-on-bg` (`#171717` Light/Dark, `#000000` HC) is active; fonts use system fallbacks pending bundling/verification; verify `dark-hc` hover (`#ff8760`) contrast in QA; scope/remove temporary `main` rule in `base.css` in Tasks 3.5–3.6; unused `frontend/src/index.css` remains in place.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.2)
+
+**Phase 3 — Task 3.2: Design Tokens, Fonts & 4-Theme CSS** is **Completed**.
+
+- **Delivered scope:** Created `frontend/src/styles/tokens.css` (core palette, type/spacing/radius/motion/bp scales, `0.90×`–`1.30×` text scaling, 4 themes incl. `--accent-on-bg`) and `frontend/src/styles/base.css` (`100dvh`, safe-area, `16px+` mobile inputs, `:lang(hi)`, `:focus-visible`, `prefers-reduced-motion`); updated `frontend/src/main.tsx`. `prettier --check`, `eslint`, and `tsc -b && vite build` passed.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `728f7d0` (`2026-12-24`)
+  - **Commit Message:** `feat(frontend): add design tokens, fonts, and 4-theme CSS (Task 3.2)`
+  - **Committed Scope:** 3 files changed, 508 insertions(+), 1 deletion(-)
 
 ---
 
@@ -25,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `766b194` (`2026-12-24`)
+  - **Commit:** `766b194` (`2026-12-24`; tracking closure `e821ec6`)
   - **Commit Message:** `feat(frontend): scaffold React, Vite, and TypeScript tooling (Task 3.1)`
   - **Committed Scope:** 16 files changed, 3059 insertions(+)
 
@@ -292,6 +307,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `728f7d0` — Phase 3, Task 3.2 (`tokens.css`, `base.css`, `main.tsx` — 4-theme CSS & `accent.onBg`)
 - `766b194` — Phase 3, Task 3.1 (`frontend/` React + Vite + TypeScript scaffold, ESLint, Prettier, `.gitignore`, `.env.example`)
 - `32ef893` — Dev guardrails (workspace `ponytail` skills + `AGENTS.md`)
 - `e0cf677` — Phase 3 approved 8-task breakdown (`Tasks 3.1–3.8`)

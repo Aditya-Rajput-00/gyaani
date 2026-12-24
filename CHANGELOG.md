@@ -30,8 +30,9 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **2.10** | `RESPONSIVE_TABLET_AND_MOBILE_LAYOUTS.md` — Responsive Tablet & Mobile Layouts | `v0.1.0` | `43aab9a` | Pushed (`origin/master`, `2026-12-23`) |
 | **2.11** | `PHASE_2_UI_UX_REVIEW_AND_APPROVAL.md` — Phase 2 UI/UX Review & Approval Package | `v0.1.0` | `4b4dfad` | Pushed (`origin/master`, `2026-12-23`) |
 | **3.1** | `frontend/` — React + Vite + TypeScript Scaffold & Tooling | `0.1.0` | `766b194` | Pushed (`origin/master`, `2026-12-24`) |
+| **3.2** | `frontend/src/styles/` — Design Tokens, Fonts & 4-Theme CSS | `0.1.0` | `728f7d0` | Pushed (`origin/master`, `2026-12-24`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.2: Design Tokens, Fonts & 4-Theme CSS** is **Not Started** (carrying forward dedicated `accent.onBg`).
+> **Next Planned Task:** **Phase 3 — Task 3.3: Routing, Placeholder API Client & App State** is **Not Started**.
 
 ---
 
@@ -39,6 +40,11 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ### 24 December 2026 (`2026-12-24`)
 
+- **`728f7d0` — Phase 3, Task 3.2 Completed (`tokens.css`, `base.css` & `main.tsx`):**
+  - **Commit Message:** `feat(frontend): add design tokens, fonts, and 4-theme CSS (Task 3.2)` (`3 files changed, 508 insertions(+), 1 deletion(-)`; pushed to `origin/master`).
+  - **Scope:** Implemented `light`/`dark`/`light-hc`/`dark-hc` semantic tokens incl. dedicated **`--accent-on-bg`** (`#171717` Light/Dark, `#000000` HC), `0.90×`–`1.30×` text scaling, `bp.xs`–`bp.2xl` reference vars, system-fallback font stacks, `100dvh`/safe-area, `16px+` mobile inputs, `:lang(hi)`, `:focus-visible`, and `prefers-reduced-motion: reduce` (`prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.2 is Completed (`2/8`).**
+  - **Carried-Forward Notes:** System-fallback fonts pending bundling/verification, `dark-hc` hover (`#ff8760`) QA check, temporary `main` rule in `base.css` (scope/remove in Tasks 3.5–3.6), and unused `frontend/src/index.css`.
+- **`e821ec6` — Task 3.1 Tracking Closure (`766b194`):** `docs: close Phase 3 Task 3.1 tracking (766b194)` (`5 files changed, 51 insertions(+), 26 deletions(-)`; pushed to `origin/master`).
 - **`766b194` — Phase 3, Task 3.1 Completed (`frontend/` Scaffold & Tooling):**
   - **Commit Message:** `feat(frontend): scaffold React, Vite, and TypeScript tooling (Task 3.1)` (`16 files changed, 3059 insertions(+)`; pushed to `origin/master`).
   - **Scope:** Lightweight React (`^19.3.1`), Vite (`^8.4.6`), and TypeScript (`^6.0.3`) scaffold inside `frontend/` with ESLint, Prettier, `.gitignore`, `.env.example`, and minimal `Gyaani (ज्ञानी)` view (`eslint`, `prettier --check`, `tsc -b && vite build` passed; `0` vulnerabilities). **Task 3.1 is Completed (`1/8`).**

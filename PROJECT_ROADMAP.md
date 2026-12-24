@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.1 Completed; Task 3.2 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.2 Completed; Task 3.3 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
-| **Phase 3** | Project Foundation & Frontend | **In Progress** | 1/8 Completed; 7/8 Not Started (Task 3.2 next) |
+| **Phase 3** | Project Foundation & Frontend | **In Progress** | 2/8 Completed; 6/8 Not Started (Task 3.3 next) |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
@@ -250,13 +250,18 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | Task | Description | Core Scope & Key Guardrails | Deliverable / Commit | Status |
 | :--- | :--- | :--- | :---: | :--- |
 | **Task 3.1** | Frontend Scaffolding & Tooling | React + Vite + TypeScript setup, lint/format, `.gitignore`, `.env.example`, dev/build check *(no backend/DB code yet)* | `766b194` | **Completed** |
-| **Task 3.2** | Design Tokens, Fonts & 4-Theme CSS | Light, Dark, Light HC, Dark HC, `bp.xs`–`bp.2xl`, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono`, `0.90×`–`1.30×` text scaling (`MVP-038`), `dvh`/safe-area, dedicated **`accent.onBg`** (`#171717` Light/Dark, `#000000` HC) | — | **Not Started** |
+| **Task 3.2** | Design Tokens, Fonts & 4-Theme CSS | Light, Dark, Light HC, Dark HC, `bp.xs`–`bp.2xl`, `Inter`/`Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono`, `0.90×`–`1.30×` text scaling (`MVP-038`), `dvh`/safe-area, dedicated **`accent.onBg`** (`#171717` Light/Dark, `#000000` HC) | `728f7d0` | **Completed** |
 | **Task 3.3** | Routing, Placeholder API Client & App State | Routes, typed mock API with canonical `request_id` error shape, offline detection (`MVP-047`), persisted theme/text-size context | — | **Not Started** |
 | **Task 3.4** | Reusable UI Components | Task 2.3 components, `16px+` mobile inputs, modal/confirm **`Cancel` default**, provenance badges (`Verified PYQ`/`AI-Generated`/`Student-Created`), Private/Shared AI pill (`MEM-004`), `chunk_id` citations, Job Tracker, Low-Confidence Banner, sheet caps `85vh` (standard) / `92vh` (Ask AI) | — | **Not Started** |
 | **Task 3.5** | App Shell & Responsive Navigation | Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, distraction-free Exam Sim header (`MVP-053`) | — | **Not Started** |
 | **Task 3.6** | Landing, Auth & Onboarding Screens | Public landing, `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`; unchecked consent defaults (**`ai_training_opt_in = false`**, **`leaderboard_opt_in = false`**) | — | **Not Started** |
 | **Task 3.7** | Core App Screens w/ Mock Data | `/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, `/history` *(using typed mock data only; zero live backend/AI calls)* | — | **Not Started** |
 | **Task 3.8** | Phase 3 Build Check, Responsive QA & Exit Gate | Production build check, `320px`/`400%` zoom reflow, 4-theme check, keyboard/ARIA sanity pass, and formal Phase 3 exit sign-off package | — | **Not Started** |
+
+### Task 3.2 Closure & Follow-Up Notes
+- **Task 3.2 (`728f7d0`, `2026-12-24`, pushed to `origin/master`):** Added `frontend/src/styles/tokens.css`, `frontend/src/styles/base.css`, and updated `frontend/src/main.tsx` (`3 files changed, 508 insertions(+), 1 deletion(-)`; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). Includes dedicated **`accent.onBg`** (`#171717` Light/Dark, `#000000` HC), all 4 themes, `0.90×`–`1.30×` scaling, `100dvh`/safe-area utilities, `:focus-visible` double-ring HC, `:lang(hi)` rules, and `prefers-reduced-motion: reduce`. **Task 3.2 is Completed.**
+- **Carried-Forward Notes:** Font stacks use system fallbacks pending bundling/verification; verify `dark-hc` hover contrast (`#ff8760` w/ `#000000`) during QA; scope/remove temporary `main` rule in `base.css` during Tasks 3.5–3.6; clean up unused `frontend/src/index.css` when convenient.
+- **Next Task:** **Task 3.3 — Routing, Placeholder API Client & App State** (**Not Started**).
 
 ### Task 3.1 Closure & Dev Tooling Note
 - **Task 3.1 (`766b194`, `2026-12-24`, pushed to `origin/master`):** Lightweight React + Vite + TypeScript scaffold inside `frontend/` (`16 files changed, 3059 insertions(+)`; `eslint`, `prettier --check`, and `tsc -b && vite build` passed; `0` npm vulnerabilities). **Task 3.1 is Completed.**

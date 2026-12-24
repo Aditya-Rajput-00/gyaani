@@ -437,10 +437,11 @@
   - **3.8:** Phase 3 Build Check, Responsive QA & Exit Gate.
 - **Task 3.1 Frontend Scaffold (`766b194`, `2026-12-24`):** `frontend/` scaffolded with React (`^19.3.1`), Vite (`^8.4.6`), TypeScript (`^6.0.3`), ESLint (`^10.17.0`), Prettier (`^3.10.3`), `.gitignore`, and `.env.example` (`16 files changed, 3059 insertions(+)`; `0` vulnerabilities; `eslint`, `prettier --check`, and `tsc -b && vite build` passed).
 - **Dev Guardrails (`32ef893`, `2026-12-24`):** Workspace-only `ponytail` skills (`.agents/skills/ponytail*`) and `AGENTS.md` guardrails (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts) committed as dev tooling only (excluded from app dependencies).
-- **Task 3.2 Pending:** `Task 3.2` (`Design Tokens, Fonts & 4-Theme CSS`, incl. dedicated `accent.onBg`) is queued as **Not Started**.
+- **Task 3.2 Design Tokens & 4-Theme CSS (`728f7d0`, `2026-12-24`):** Implemented `frontend/src/styles/tokens.css`, `frontend/src/styles/base.css`, and updated `frontend/src/main.tsx` (`3 files changed, 508 insertions(+), 1 deletion(-)`; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). Locks dedicated **`--accent-on-bg`** (`#171717` Light/Dark, `#000000` Light HC/Dark HC), `[data-theme]` 4-theme parity, `[data-text-scale="0.90|1.00|1.15|1.30"]`, `100dvh`/safe-area, `16px+` mobile inputs, `:lang(hi)` rules, HC double focus ring, and `prefers-reduced-motion: reduce`.
+- **Task 3.3 Pending:** `Task 3.3` (`Routing, Placeholder API Client & App State`) is queued as **Not Started**.
 
 ### Proposed
-- **Remaining Package Pins & Library Selections:** Remaining npm libraries for Tasks 3.2–3.7 (font packages, router, Radix, icons, `KaTeX`, chart/diagram libraries) stay **`Proposed`** / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`).
+- **Task 3.2 Carry-Forward Notes & Remaining Libraries:** Font stacks use system fallbacks pending bundling/verification (no `@fontsource` or external CDN links yet); `dark-hc` `--accent-bg-hover: #ff8760` contrast check queued for QA; temporary `main` layout rule in `base.css` to be scoped/removed in Tasks 3.5–3.6; unused `frontend/src/index.css` remains in place. Remaining npm libraries for Tasks 3.3–3.7 (router, Radix, icons, `KaTeX`, chart/diagram libraries) stay **`Proposed`** / `Pending Installation Verification (Phases 3–4)` per `TECH_STACK_AND_PACKAGES.md` (`v0.1.0`).
 
 ### Open Question
 - **Carried-Forward Open Items (Unchanged):** `TU-OQ-02`–`10`, `OQ-02`, `OQ-04`, `OQ-06`–`10`, `OQ-12`–`14`, `MVP-UNR-04`–`09`, `MVP-UNR-11`, `MVP-UNR-13`, `MVP-UNR-15`, `AI-OQ-01`–`05`, `SEC-OQ-01`–`06`, `PyMuPDF` AGPLv3 vs. BSD `pypdf`, and embedding vector dimension.
