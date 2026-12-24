@@ -32,8 +32,9 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.1** | `frontend/` — React + Vite + TypeScript Scaffold & Tooling | `0.1.0` | `766b194` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.2** | `frontend/src/styles/` — Design Tokens, Fonts & 4-Theme CSS | `0.1.0` | `728f7d0` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.3** | `frontend/src/` — Routing, Placeholder API Client & App State | `0.1.0` | `8259b86` | Pushed (`origin/master`, `2026-12-24`) |
+| **3.4** | `frontend/src/components/` — Reusable UI Components | `0.1.0` | `50caf9c` | Pushed (`origin/master`, `2026-12-24`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.4: Reusable UI Components** is **Not Started**.
+> **Next Planned Task:** **Phase 3 — Task 3.5: App Shell & Responsive Navigation** is **Not Started**.
 
 ---
 
@@ -41,6 +42,11 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 
 ### 24 December 2026 (`2026-12-24`)
 
+- **`50caf9c` — Phase 3, Task 3.4 Completed (Reusable UI Component Library):**
+  - **Commit Message:** `feat(frontend): add reusable UI component library (Task 3.4)` (`12 files changed, 1364 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Added 12 modular files under `frontend/src/components/` (`Button`, `Input`/`TextArea`, `StudyCard`, `Modal`/`ConfirmDialog` w/ `Cancel` default focus, `Drawer`/`BottomSheet` w/ `85vh`/`92vh` caps, `ProvenanceBadge`, `AiContextPill`, `CitationChip`, `JobTracker`, `LowConfidenceBanner`, `components.css`, `index.ts`) using Task 3.2 semantic tokens only (zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.4 is Completed (`4/8`).**
+  - **Carried-Forward Notes:** Components not yet imported by routes; no unit/component tests yet; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify during QA/Task 3.8.
+- **`14799f4` — Task 3.3 Tracking Closure (`8259b86`):** `docs: close Phase 3 Task 3.3 tracking (8259b86)` (`5 files changed, 43 insertions(+), 16 deletions(-)`; pushed to `origin/master`).
 - **`8259b86` — Phase 3, Task 3.3 Completed (Routing, Mock API Client & App State):**
   - **Commit Message:** `feat(frontend): add routing, mock API client, and app state (Task 3.3)` (`9 files changed, 401 insertions(+), 11 deletions(-)`; pushed to `origin/master`).
   - **Scope:** Installed `react-router-dom` (`^7.18.8`, `0` vulnerabilities); added `PreferencesContext.tsx`, `useOnlineStatus.ts`, `api/types.ts`, `api/client.ts` (canonical `request_id` error shape), and `routes/AppRoutes.tsx` (15 approved routes + `*` fallback); updated `main.tsx` and `App.tsx` (`prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.3 is Completed (`3/8`).**

@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.3 Completed; Task 3.4 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.4 Completed; Task 3.5 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.4: Reusable UI Components**
+**Phase 3 — Task 3.5: App Shell & Responsive Navigation**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 3.4 Scope (`Approved` plan):** Task 2.3 reusable components using semantic tokens (incl. `--accent-on-bg`), `16px+` mobile inputs, modal/confirm **`Cancel` default**, provenance badges (`Verified PYQ`/`AI-Generated`/`Student-Created`), Private/Shared AI pill (`MEM-004`), `chunk_id` citations, Job Tracker, Low-Confidence Banner, and sheet caps (`85vh` standard / `92vh` Ask AI).
-- **Remaining Phase 3 Sequence:** `3.5` App Shell & Responsive Navigation → `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
-- **Carried-Forward Notes (Tasks 3.2–3.3):** No unit/browser tests run yet (Task 3.8 / QA); no OS `prefers-color-scheme` auto-sync yet; single-line `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling/verification; `dark-hc` hover (`#ff8760`) contrast check; temporary `main` rule in `base.css` (scope/remove in Tasks 3.5–3.6); unused `frontend/src/index.css`.
+- **Task 3.5 Scope (`Approved` plan):** Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, and distraction-free Exam Sim header (`MVP-053`).
+- **Remaining Phase 3 Sequence:** `3.6` Landing, Auth & Onboarding Screens → `3.7` Core App Screens w/ Mock Data → `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
+- **Carried-Forward Notes (Tasks 3.2–3.4):** Task 3.4 components not yet imported by routes; no unit/component tests yet; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify during QA/Task 3.8; no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling; `dark-hc` hover (`#ff8760`) contrast check; temporary `main` rule in `base.css` (scope/remove in Tasks 3.5–3.6); unused `frontend/src/index.css`.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.4)
+
+**Phase 3 — Task 3.4: Reusable UI Components** is **Completed**.
+
+- **Delivered scope:** Created 12 modular files under `frontend/src/components/` (`Button`, `Input`/`TextArea`, `StudyCard`, `Modal`/`ConfirmDialog` w/ `Cancel` default focus, `Drawer`/`BottomSheet` w/ `85vh`/`92vh` caps, `ProvenanceBadge`, `AiContextPill`, `CitationChip`, `JobTracker`, `LowConfidenceBanner`, `components.css`, `index.ts`) using Task 3.2 semantic tokens only (incl. `--accent-on-bg`; zero new npm packages). `prettier --check`, `eslint`, and `tsc -b && vite build` passed.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `50caf9c` (`2026-12-24`)
+  - **Commit Message:** `feat(frontend): add reusable UI component library (Task 3.4)`
+  - **Committed Scope:** 12 files changed, 1364 insertions(+)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `8259b86` (`2026-12-24`)
+  - **Commit:** `8259b86` (`2026-12-24`; tracking closure `14799f4`)
   - **Commit Message:** `feat(frontend): add routing, mock API client, and app state (Task 3.3)`
   - **Committed Scope:** 9 files changed, 401 insertions(+), 11 deletions(-)
 
@@ -321,6 +335,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `50caf9c` — Phase 3, Task 3.4 (`frontend/src/components/` — reusable UI component library, zero new packages)
 - `8259b86` — Phase 3, Task 3.3 (`react-router-dom ^7.18.8`, routes, mock API client w/ `request_id`, offline hook, `PreferencesContext`)
 - `728f7d0` — Phase 3, Task 3.2 (`tokens.css`, `base.css`, `main.tsx` — 4-theme CSS & `accent.onBg`)
 - `766b194` — Phase 3, Task 3.1 (`frontend/` React + Vite + TypeScript scaffold, ESLint, Prettier, `.gitignore`, `.env.example`)
