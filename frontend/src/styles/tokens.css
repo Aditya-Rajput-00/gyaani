@@ -1,0 +1,347 @@
+/* Gyaani Design Tokens (Phase 2, Task 2.2 baseline + Task 3.2 accent.onBg) */
+
+:root {
+  /* Core brand palette (Approved) */
+  --brand-cream: #f3edda;
+  --brand-charcoal: #171717;
+  --brand-orange: #f25623;
+  --brand-gray: #4d4d4d;
+
+  /* Typography */
+  --font-sans:
+    'Inter', 'Noto Sans', 'Noto Sans Devanagari', 'Kohinoor Devanagari', system-ui, -apple-system,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --text-scale: 1;
+
+  --type-display: 2.25rem;
+  --type-h1: 1.75rem;
+  --type-h2: 1.375rem;
+  --type-h3: 1.125rem;
+  --type-h4: 1rem;
+  --type-body-lg: 1.0625rem;
+  --type-body: 1rem;
+  --type-body-sm: 0.875rem;
+  --type-label: 0.875rem;
+  --type-caption: 0.75rem;
+  --type-badge: 0.75rem;
+  --type-code: 0.875rem;
+
+  --leading-tight: 1.25;
+  --leading-latin: 1.55;
+  --leading-devanagari: 1.7;
+  --leading-mixed-lg: 1.75;
+  --leading-mixed-sm: 1.65;
+
+  /* Spacing (4px sub-grid, 8px rhythm) */
+  --space-0: 0;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Layout & touch */
+  --container-reading: 720px;
+  --container-max: 1440px;
+  --sidebar-expanded: 240px;
+  --sidebar-rail: 64px;
+  --touch-target: 44px;
+
+  /* Breakpoints (reference values; CSS vars cannot be used inside @media rules)
+   * bp.xs:  320px–639px   (base, < 40rem)
+   * bp.sm:  640px–767px   (@media (min-width: 640px))
+   * bp.md:  768px–1023px  (@media (min-width: 768px))
+   * bp.lg:  1024px–1279px (@media (min-width: 1024px))
+   * bp.xl:  1280px–1535px (@media (min-width: 1280px))
+   * bp.2xl: >= 1536px     (@media (min-width: 1536px))
+   */
+  --bp-xs: 320px;
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-panel: 220ms;
+  --motion-ease: ease-out;
+}
+
+/* Text scaling (MVP-038) */
+:root[data-text-scale='0.90'] {
+  --text-scale: 0.9;
+}
+
+:root[data-text-scale='1.00'] {
+  --text-scale: 1;
+}
+
+:root[data-text-scale='1.15'] {
+  --text-scale: 1.15;
+}
+
+:root[data-text-scale='1.30'] {
+  --text-scale: 1.3;
+}
+
+/* Theme 1: Light (Default) */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --surface-canvas: #f3edda;
+  --surface-subtle: #eae2ca;
+  --surface-card: #faf7ee;
+  --surface-elevated: #ffffff;
+
+  --text-primary: #171717;
+  --text-secondary: #4d4d4d;
+  --text-muted: #595959;
+
+  --border-subtle: #c9bfa5;
+  --border-default: #766d59;
+  --border-strong: #171717;
+  --border-width: 1px;
+
+  --accent-bg: #f25623;
+  --accent-bg-hover: #f56e42;
+  --accent-bg-active: #e85120;
+  --accent-on-bg: #171717;
+  --accent-text: #ad320b;
+  --accent-focus: #ad320b;
+  --focus-ring-gap: transparent;
+
+  --state-success-text: #1e5c34;
+  --state-success-bg: #e5f2e9;
+  --state-success-border: #2e7d4a;
+
+  --state-warning-text: #7a4e00;
+  --state-warning-bg: #fbf0d9;
+  --state-warning-border: #9a6500;
+
+  --state-error-text: #9e1f1f;
+  --state-error-bg: #fbe8e8;
+  --state-error-border: #ba2d2d;
+
+  --state-info-text: #1e4a6b;
+  --state-info-bg: #e6eff5;
+  --state-info-border: #2c648f;
+
+  --state-uncertainty-text: #6e470b;
+  --state-uncertainty-bg: #f7ecda;
+  --state-uncertainty-border: #8f5e10;
+
+  --state-insufficient-text: #4d4d4d;
+  --state-insufficient-bg: #e8e3d5;
+  --state-insufficient-border: #766d59;
+
+  --state-offline-text: #363d44;
+  --state-offline-bg: #e6e8ea;
+  --state-offline-border: #5a6570;
+
+  --elevation-0: none;
+  --elevation-1: none;
+  --elevation-2: 0 4px 12px rgb(23 23 23 / 0.08);
+  --elevation-3: 0 12px 32px rgb(23 23 23 / 0.14);
+  --scrim-bg: rgb(23 23 23 / 0.45);
+}
+
+/* Theme 2: Dark */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-canvas: #171717;
+  --surface-subtle: #1f1f1d;
+  --surface-card: #22211e;
+  --surface-elevated: #2b2a26;
+
+  --text-primary: #f3edda;
+  --text-secondary: #c8c1ae;
+  --text-muted: #aba493;
+
+  --border-subtle: #3a3832;
+  --border-default: #7e786b;
+  --border-strong: #f3edda;
+  --border-width: 1px;
+
+  --accent-bg: #f25623;
+  --accent-bg-hover: #ff6b3d;
+  --accent-bg-active: #e85120;
+  /* Use #171717 on #F25623 (5.23:1 AA); --text-primary (#F3EDDA) fails at 2.93:1. */
+  --accent-on-bg: #171717;
+  --accent-text: #ff7e52;
+  --accent-focus: #ff7e52;
+  --focus-ring-gap: transparent;
+
+  --state-success-text: #7fd69b;
+  --state-success-bg: #162b1e;
+  --state-success-border: #4fb372;
+
+  --state-warning-text: #f2c464;
+  --state-warning-bg: #2e2311;
+  --state-warning-border: #d49b2a;
+
+  --state-error-text: #f59292;
+  --state-error-bg: #321818;
+  --state-error-border: #e06464;
+
+  --state-info-text: #8cc4eb;
+  --state-info-bg: #152633;
+  --state-info-border: #559ad0;
+
+  --state-uncertainty-text: #e9be73;
+  --state-uncertainty-bg: #2b2112;
+  --state-uncertainty-border: #c99538;
+
+  --state-insufficient-text: #c8c1ae;
+  --state-insufficient-bg: #262522;
+  --state-insufficient-border: #7e786b;
+
+  --state-offline-text: #b8c3ce;
+  --state-offline-bg: #1e2328;
+  --state-offline-border: #7a8896;
+
+  --elevation-0: none;
+  --elevation-1: none;
+  --elevation-2: 0 4px 12px rgb(0 0 0 / 0.35);
+  --elevation-3: 0 12px 32px rgb(0 0 0 / 0.5);
+  --scrim-bg: rgb(0 0 0 / 0.65);
+}
+
+/* Theme 3: Light High-Contrast */
+:root[data-theme='light-hc'] {
+  color-scheme: light;
+
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f2f2f2;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+
+  --text-primary: #000000;
+  --text-secondary: #1a1a1a;
+  --text-muted: #1a1a1a;
+
+  --border-subtle: #000000;
+  --border-default: #000000;
+  --border-strong: #000000;
+  --border-width: 2px;
+
+  --accent-bg: #f25623;
+  --accent-bg-hover: #f56e42;
+  --accent-bg-active: #e85120;
+  --accent-on-bg: #000000;
+  --accent-text: #8f2600;
+  --accent-focus: #000000;
+  --focus-ring-gap: #ffffff;
+
+  --state-success-text: #14522a;
+  --state-success-bg: #ffffff;
+  --state-success-border: #14522a;
+
+  --state-warning-text: #6b4100;
+  --state-warning-bg: #ffffff;
+  --state-warning-border: #6b4100;
+
+  --state-error-text: #8c1515;
+  --state-error-bg: #ffffff;
+  --state-error-border: #8c1515;
+
+  --state-info-text: #103e63;
+  --state-info-bg: #ffffff;
+  --state-info-border: #103e63;
+
+  --state-uncertainty-text: #5c3b00;
+  --state-uncertainty-bg: #ffffff;
+  --state-uncertainty-border: #5c3b00;
+
+  --state-insufficient-text: #333333;
+  --state-insufficient-bg: #f2f2f2;
+  --state-insufficient-border: #000000;
+
+  --state-offline-text: #25303a;
+  --state-offline-bg: #f2f2f2;
+  --state-offline-border: #000000;
+
+  --elevation-0: none;
+  --elevation-1: none;
+  --elevation-2: none;
+  --elevation-3: none;
+  --scrim-bg: rgb(0 0 0 / 0.85);
+}
+
+/* Theme 4: Dark High-Contrast */
+:root[data-theme='dark-hc'] {
+  color-scheme: dark;
+
+  --surface-canvas: #000000;
+  --surface-subtle: #141414;
+  --surface-card: #000000;
+  --surface-elevated: #0d0d0d;
+
+  --text-primary: #ffffff;
+  --text-secondary: #f3edda;
+  --text-muted: #f3edda;
+
+  --border-subtle: #ffffff;
+  --border-default: #ffffff;
+  --border-strong: #ffffff;
+  --border-width: 2px;
+
+  --accent-bg: #ff7043;
+  --accent-bg-hover: #ff8760;
+  --accent-bg-active: #f25623;
+  --accent-on-bg: #000000;
+  --accent-text: #ff916b;
+  --accent-focus: #ffffff;
+  --focus-ring-gap: #000000;
+
+  --state-success-text: #8ce8a8;
+  --state-success-bg: #000000;
+  --state-success-border: #8ce8a8;
+
+  --state-warning-text: #ffd470;
+  --state-warning-bg: #000000;
+  --state-warning-border: #ffd470;
+
+  --state-error-text: #ffa3a3;
+  --state-error-bg: #000000;
+  --state-error-border: #ffa3a3;
+
+  --state-info-text: #99d1ff;
+  --state-info-bg: #000000;
+  --state-info-border: #99d1ff;
+
+  --state-uncertainty-text: #f5c97a;
+  --state-uncertainty-bg: #000000;
+  --state-uncertainty-border: #f5c97a;
+
+  --state-insufficient-text: #e6e6e6;
+  --state-insufficient-bg: #141414;
+  --state-insufficient-border: #ffffff;
+
+  --state-offline-text: #c9d6e2;
+  --state-offline-bg: #141414;
+  --state-offline-border: #ffffff;
+
+  --elevation-0: none;
+  --elevation-1: none;
+  --elevation-2: none;
+  --elevation-3: none;
+  --scrim-bg: rgb(0 0 0 / 0.9);
+}
