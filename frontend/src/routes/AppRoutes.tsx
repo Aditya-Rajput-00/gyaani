@@ -1,59 +1,22 @@
-import { useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
-import { Button } from '../components';
-import { AppShell } from '../layouts/AppShell';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import {
+  AnalyticsPage,
+  DashboardPage,
   ForgotPasswordPage,
+  HistoryPage,
   LandingPage,
   LoginPage,
   OnboardingPage,
+  PlannerPage,
+  PracticePage,
   ResetPasswordPage,
+  RevisionPage,
+  SettingsPage,
   SignUpPage,
   VerifyEmailPage,
+  WorkspacesPage,
 } from '../pages';
-
-interface RouteEntry {
-  path: string;
-  title: string;
-  backTo: '/' | '/dashboard';
-  backLabel: string;
-}
-
-const APP_ROUTES: readonly RouteEntry[] = [
-  { path: '/dashboard', title: 'Dashboard', backTo: '/', backLabel: 'Back to Home' },
-  {
-    path: '/workspaces',
-    title: 'Workspaces',
-    backTo: '/dashboard',
-    backLabel: 'Back to Dashboard',
-  },
-  {
-    path: '/revision',
-    title: 'Revision Queue',
-    backTo: '/dashboard',
-    backLabel: 'Back to Dashboard',
-  },
-  {
-    path: '/analytics',
-    title: 'Learning Analytics',
-    backTo: '/dashboard',
-    backLabel: 'Back to Dashboard',
-  },
-  {
-    path: '/planner',
-    title: 'Planner & Goals',
-    backTo: '/dashboard',
-    backLabel: 'Back to Dashboard',
-  },
-  { path: '/settings', title: 'Settings', backTo: '/dashboard', backLabel: 'Back to Dashboard' },
-  {
-    path: '/history',
-    title: 'Saved History',
-    backTo: '/dashboard',
-    backLabel: 'Back to Dashboard',
-  },
-];
 
 function NotFoundView() {
   const isOnline = useOnlineStatus();
@@ -70,42 +33,6 @@ function NotFoundView() {
   );
 }
 
-function ShellPlaceholder({ title, path, backTo, backLabel }: RouteEntry) {
-  return (
-    <AppShell>
-      <h1>{title}</h1>
-      <p>Placeholder view for {path} (implemented in Task 3.7).</p>
-      <p style={{ marginTop: 'var(--space-4)' }}>
-        <Link to={backTo}>{backLabel}</Link>
-      </p>
-    </AppShell>
-  );
-}
-
-function PracticePlaceholder() {
-  const [examMode, setExamMode] = useState(false);
-
-  return (
-    <AppShell
-      variant={examMode ? 'exam' : 'app'}
-      examTitle="Practice · Exam Simulation"
-      onExitExam={() => setExamMode(false)}
-    >
-      <h1>Practice &amp; Question Bank</h1>
-      <p>
-        {examMode
-          ? 'Distraction-free Exam Simulation header active (MVP-053).'
-          : 'Placeholder view for /practice (implemented in Task 3.7).'}
-      </p>
-      <div style={{ marginTop: 'var(--space-4)' }}>
-        <Button variant="secondary" onClick={() => setExamMode((prev) => !prev)}>
-          {examMode ? 'Exit exam preview' : 'Preview exam mode'}
-        </Button>
-      </div>
-    </AppShell>
-  );
-}
-
 export function AppRoutes() {
   return (
     <Routes>
@@ -116,10 +43,14 @@ export function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
-      {APP_ROUTES.map((route) => (
-        <Route key={route.path} path={route.path} element={<ShellPlaceholder {...route} />} />
-      ))}
-      <Route path="/practice" element={<PracticePlaceholder />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/workspaces" element={<WorkspacesPage />} />
+      <Route path="/practice" element={<PracticePage />} />
+      <Route path="/revision" element={<RevisionPage />} />
+      <Route path="/analytics" element={<AnalyticsPage />} />
+      <Route path="/planner" element={<PlannerPage />} />
+      <Route path="/history" element={<HistoryPage />} />
+      <Route path="/settings" element={<SettingsPage />} />
       <Route path="*" element={<NotFoundView />} />
     </Routes>
   );
