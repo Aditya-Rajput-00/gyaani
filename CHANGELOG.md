@@ -35,14 +35,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.4** | `frontend/src/components/` — Reusable UI Components | `0.1.0` | `50caf9c` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.5** | `frontend/src/layouts/` — App Shell & Responsive Navigation | `0.1.0` | `9fd80a5` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.6** | `frontend/src/pages/` — Landing, Auth & Onboarding Screens | `0.1.0` | `011b533` | Pushed (`origin/master`, `2026-12-25`) |
+| **3.7** | `frontend/src/` — Core App Screens w/ Mock Data | `0.1.0` | `86e97ae` | Pushed (`origin/master`, `2026-12-25`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.7: Core App Screens w/ Mock Data** is **Not Started**.
+> **Next Planned Task:** **Phase 3 — Task 3.8: Phase 3 Build Check, Responsive QA & Exit Gate** is **Not Started**.
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 25 December 2026 (`2026-12-25`)
+
+- **`86e97ae` — Phase 3, Task 3.7 Completed (Core App Screens w/ Mock Data):**
+  - **Commit Message:** `feat(frontend): add core app screens with mock data (Task 3.7)` (`10 files changed, 2178 insertions(+), 85 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Added `frontend/src/data/mockAppData.ts` and core app screens (`DashboardPage.tsx`, `WorkspacesPage.tsx`, `PracticePage.tsx`, `RevisionPage.tsx`, `InsightsPages.tsx`, `SettingsPage.tsx`), appended semantic `gy-app-*`/`gy-ws-*` rules to `pages.css`, and wired all 8 authenticated routes in `AppRoutes.tsx` inside `<AppShell>` (zero new npm packages; zero raw hexes; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.7 is Completed (`7/8`).**
+  - **Carried-Forward Notes:** No live browser/responsive QA or unit tests yet (queued for Task 3.8 QA); all screen state in local component state only; no real file uploads, ingestion, OCR/HWR, AI inference, LaTeX (`KaTeX`), or charting library yet; `WorkspacesPage` uses `BottomSheet` (`92vh` cap) across all viewports for `Ask AI`.
+- **`c1998db` — Task 3.6 Tracking Closure (`011b533`):** `docs: close Phase 3 Task 3.6 tracking (011b533)` (`5 files changed, 50 insertions(+), 19 deletions(-)`; pushed to `origin/master`).
 
 - **`011b533` — Phase 3, Task 3.6 Completed (Landing, Auth & Onboarding Screens):**
   - **Commit Message:** `feat(frontend): add landing, auth, and onboarding screens (Task 3.6)` (`6 files changed, 3051 insertions(+), 33 deletions(-)`; pushed to `origin/master`).

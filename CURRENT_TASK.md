@@ -1,20 +1,33 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-25
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.6 Completed; Task 3.7 Not Started)
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.7 Completed; Task 3.8 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.7: Core App Screens w/ Mock Data**
+**Phase 3 — Task 3.8: Phase 3 Build Check, Responsive QA & Exit Gate**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 3.7 Scope (`Approved` plan):** `/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, and `/history` using typed mock data only *(zero live backend/AI calls)*.
-- **Remaining Phase 3 Sequence:** `3.8` Phase 3 Build Check, Responsive QA & Exit Gate.
-- **Carried-Forward Notes (Tasks 3.2–3.6):** No live browser/responsive QA (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, screen reader, `Drawer` focus return, `components.css` HC focus/active-bar) or unit/component tests yet (queued for Task 3.8 QA); deterministic mock auth (`@fail.test`); Step 1 & Step 3 onboarding selections in local state only; `EN`/`HI` UI-chrome toggle stubbed pending `OQ-10`/`MVP-UNR-08`; `TU-OQ-06`, `SEC-OQ-03`, and `OQ-02` open placeholders; `NotFoundView` still depends on `.gy-standalone-main` via `AppShell` importing `layouts.css`; tablet Icon Rail uses `title` + `aria-label`; header bell/language stub/account menu/`Ctrl+K` deferred; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify in QA; no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling; `dark-hc` hover (`#ff8760`) contrast check; unused `frontend/src/index.css`.
+- **Task 3.8 Scope (`Approved` plan):** Production build check, `320px`/`400%` zoom reflow, 4-theme check, keyboard/ARIA sanity pass, and formal Phase 3 exit sign-off package.
+- **Carried-Forward Notes (Tasks 3.2–3.7):** No live browser/responsive QA (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling, `components.css` HC focus/active-bar) or unit/component tests yet; all Task 3.7 screen state in local component state only; no real file uploads, ingestion, OCR/HWR, AI inference, LaTeX (`KaTeX`), or charting library yet; `WorkspacesPage` uses `BottomSheet` (`92vh` cap) across all viewports for `Ask AI`; deterministic mock auth (`@fail.test`); Step 1 & Step 3 onboarding selections in local state only; `EN`/`HI` UI-chrome toggle stubbed pending `OQ-10`/`MVP-UNR-08`; `TU-OQ-06`, `SEC-OQ-03`, and `OQ-02` open placeholders; `NotFoundView` still depends on `.gy-standalone-main` via `AppShell` importing `layouts.css`; tablet Icon Rail uses `title` + `aria-label`; header bell/language stub/account menu/`Ctrl+K` deferred; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify in QA; no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling; `dark-hc` hover (`#ff8760`) contrast check; unused `frontend/src/index.css`.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.7)
+
+**Phase 3 — Task 3.7: Core App Screens w/ Mock Data** is **Completed**.
+
+- **Delivered scope:** Created `frontend/src/data/mockAppData.ts` and core app screens (`DashboardPage.tsx`, `WorkspacesPage.tsx`, `PracticePage.tsx`, `RevisionPage.tsx`, `InsightsPages.tsx`, `SettingsPage.tsx`), appended semantic `gy-app-*`/`gy-ws-*` rules to `pages.css`, and wired all 8 authenticated routes in `AppRoutes.tsx` inside `<AppShell>` using typed mock data only (zero new npm packages; zero raw hexes; `prettier --check`, `eslint`, and `tsc -b && vite build` passed).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `86e97ae` (`2026-12-25`)
+  - **Commit Message:** `feat(frontend): add core app screens with mock data (Task 3.7)`
+  - **Committed Scope:** 10 files changed, 2178 insertions(+), 85 deletions(-)
 
 ---
 
@@ -26,7 +39,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `011b533` (`2026-12-25`)
+  - **Commit:** `011b533` (`2026-12-25`; tracking closure `c1998db`)
   - **Commit Message:** `feat(frontend): add landing, auth, and onboarding screens (Task 3.6)`
   - **Committed Scope:** 6 files changed, 3051 insertions(+), 33 deletions(-)
 
@@ -363,6 +376,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `86e97ae` — Phase 3, Task 3.7 (`mockAppData.ts` + 8 core app screens + `AppRoutes.tsx`, zero new packages)
 - `011b533` — Phase 3, Task 3.6 (`frontend/src/pages/` Landing, Auth & Onboarding + wired `AppRoutes.tsx`, zero new packages)
 - `9fd80a5` — Phase 3, Task 3.5 (`AppShell.tsx`, `layouts.css`, scoped `base.css`, wired `AppRoutes.tsx`)
 - `50caf9c` — Phase 3, Task 3.4 (`frontend/src/components/` — reusable UI component library, zero new packages)
