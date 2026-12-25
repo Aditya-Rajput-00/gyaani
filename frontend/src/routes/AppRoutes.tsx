@@ -3,6 +3,15 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { Button } from '../components';
 import { AppShell } from '../layouts/AppShell';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
+import {
+  ForgotPasswordPage,
+  LandingPage,
+  LoginPage,
+  OnboardingPage,
+  ResetPasswordPage,
+  SignUpPage,
+  VerifyEmailPage,
+} from '../pages';
 
 interface RouteEntry {
   path: string;
@@ -10,16 +19,6 @@ interface RouteEntry {
   backTo: '/' | '/dashboard';
   backLabel: string;
 }
-
-const STANDALONE_ROUTES: readonly RouteEntry[] = [
-  { path: '/', title: 'Gyaani (ज्ञानी)', backTo: '/dashboard', backLabel: 'Go to Dashboard' },
-  { path: '/login', title: 'Log In', backTo: '/', backLabel: 'Back to Home' },
-  { path: '/signup', title: 'Sign Up', backTo: '/', backLabel: 'Back to Home' },
-  { path: '/verify-email', title: 'Verify Email', backTo: '/', backLabel: 'Back to Home' },
-  { path: '/forgot-password', title: 'Forgot Password', backTo: '/', backLabel: 'Back to Home' },
-  { path: '/reset-password', title: 'Reset Password', backTo: '/', backLabel: 'Back to Home' },
-  { path: '/onboarding', title: 'Onboarding', backTo: '/dashboard', backLabel: 'Go to Dashboard' },
-];
 
 const APP_ROUTES: readonly RouteEntry[] = [
   { path: '/dashboard', title: 'Dashboard', backTo: '/', backLabel: 'Back to Home' },
@@ -56,20 +55,16 @@ const APP_ROUTES: readonly RouteEntry[] = [
   },
 ];
 
-function StandalonePlaceholder({ title, path, backTo, backLabel }: RouteEntry) {
+function NotFoundView() {
   const isOnline = useOnlineStatus();
 
   return (
     <main className="gy-standalone-main">
-      <h1>{title}</h1>
-      <p>
-        {path === '/'
-          ? 'Learn Smarter. Remember Better.'
-          : `Placeholder view for ${path} (implemented in Task 3.6).`}
-      </p>
-      {!isOnline && <p role="status">Offline — showing cached route placeholder.</p>}
+      <h1>Page Not Found</h1>
+      <p>The page you requested does not exist.</p>
+      {!isOnline && <p role="status">Offline — showing cached route fallback.</p>}
       <p style={{ marginTop: 'var(--space-4)' }}>
-        <Link to={backTo}>{backLabel}</Link>
+        <Link to="/">Back to Home</Link>
       </p>
     </main>
   );
@@ -114,24 +109,18 @@ function PracticePlaceholder() {
 export function AppRoutes() {
   return (
     <Routes>
-      {STANDALONE_ROUTES.map((route) => (
-        <Route key={route.path} path={route.path} element={<StandalonePlaceholder {...route} />} />
-      ))}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignUpPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/onboarding" element={<OnboardingPage />} />
       {APP_ROUTES.map((route) => (
         <Route key={route.path} path={route.path} element={<ShellPlaceholder {...route} />} />
       ))}
       <Route path="/practice" element={<PracticePlaceholder />} />
-      <Route
-        path="*"
-        element={
-          <StandalonePlaceholder
-            path="*"
-            title="Page Not Found"
-            backTo="/"
-            backLabel="Back to Home"
-          />
-        }
-      />
+      <Route path="*" element={<NotFoundView />} />
     </Routes>
   );
 }
