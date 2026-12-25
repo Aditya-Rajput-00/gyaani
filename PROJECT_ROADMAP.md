@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-24
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.5 Completed; Task 3.6 Not Started)
+**Last Updated:** 2026-12-25
+**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.6 Completed; Task 3.7 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
-| **Phase 3** | Project Foundation & Frontend | **In Progress** | 5/8 Completed; 3/8 Not Started (Task 3.6 next) |
+| **Phase 3** | Project Foundation & Frontend | **In Progress** | 6/8 Completed; 2/8 Not Started (Task 3.7 next) |
 | **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
@@ -254,9 +254,14 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 3.3** | Routing, Placeholder API Client & App State | Routes, typed mock API with canonical `request_id` error shape, offline detection (`MVP-047`), persisted theme/text-size context | `8259b86` | **Completed** |
 | **Task 3.4** | Reusable UI Components | Task 2.3 components, `16px+` mobile inputs, modal/confirm **`Cancel` default**, provenance badges (`Verified PYQ`/`AI-Generated`/`Student-Created`), Private/Shared AI pill (`MEM-004`), `chunk_id` citations, Job Tracker, Low-Confidence Banner, sheet caps `85vh` (standard) / `92vh` (Ask AI) | `50caf9c` | **Completed** |
 | **Task 3.5** | App Shell & Responsive Navigation | Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, distraction-free Exam Sim header (`MVP-053`) | `9fd80a5` | **Completed** |
-| **Task 3.6** | Landing, Auth & Onboarding Screens | Public landing, `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`; unchecked consent defaults (**`ai_training_opt_in = false`**, **`leaderboard_opt_in = false`**) | — | **Not Started** |
+| **Task 3.6** | Landing, Auth & Onboarding Screens | Public landing, `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`; unchecked consent defaults (**`ai_training_opt_in = false`**, **`leaderboard_opt_in = false`**) | `011b533` | **Completed** |
 | **Task 3.7** | Core App Screens w/ Mock Data | `/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, `/history` *(using typed mock data only; zero live backend/AI calls)* | — | **Not Started** |
 | **Task 3.8** | Phase 3 Build Check, Responsive QA & Exit Gate | Production build check, `320px`/`400%` zoom reflow, 4-theme check, keyboard/ARIA sanity pass, and formal Phase 3 exit sign-off package | — | **Not Started** |
+
+### Task 3.6 Closure & Follow-Up Notes
+- **Task 3.6 (`011b533`, `2026-12-25`, pushed to `origin/master`):** Added `frontend/src/pages/` (`pages.css`, `LandingPage.tsx`, `AuthPages.tsx`, `OnboardingPage.tsx`, `index.ts`) and wired `/`, `/login`, `/signup`, `/verify-email`, `/forgot-password`, `/reset-password`, and `/onboarding` in `AppRoutes.tsx` (`6 files changed, 3051 insertions(+), 33 deletions(-)`; zero new npm packages; zero raw hexes in `pages/`; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.6 is Completed.**
+- **Carried-Forward Notes:** No live browser/responsive QA (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, screen reader, `Drawer` focus return) or unit tests yet (queued for Task 3.8 QA); deterministic mock auth (`@fail.test` demonstrates non-enumerating `request_id` error path); Step 1 & Step 3 onboarding selections live in local component state only; `EN`/`HI` UI-chrome toggle stubbed pending `OQ-10`/`MVP-UNR-08`; `TU-OQ-06`, `SEC-OQ-03`, and `OQ-02` remain open placeholders; `NotFoundView` still depends on `.gy-standalone-main` via `AppShell` importing `layouts.css`.
+- **Next Task:** **Task 3.7 — Core App Screens w/ Mock Data** (**Not Started**).
 
 ### Task 3.5 Closure & Follow-Up Notes
 - **Task 3.5 (`9fd80a5`, `2026-12-24`, pushed to `origin/master`):** Added `frontend/src/layouts/AppShell.tsx` & `layouts.css`, scoped `base.css` (removed temporary global `main` rule), and wrapped authenticated routes in `AppRoutes.tsx` incl. `/practice` `variant="exam"` preview (`4 files changed, 773 insertions(+), 33 deletions(-)`; zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.5 is Completed.**

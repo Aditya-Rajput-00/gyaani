@@ -34,14 +34,24 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.3** | `frontend/src/` — Routing, Placeholder API Client & App State | `0.1.0` | `8259b86` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.4** | `frontend/src/components/` — Reusable UI Components | `0.1.0` | `50caf9c` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.5** | `frontend/src/layouts/` — App Shell & Responsive Navigation | `0.1.0` | `9fd80a5` | Pushed (`origin/master`, `2026-12-24`) |
+| **3.6** | `frontend/src/pages/` — Landing, Auth & Onboarding Screens | `0.1.0` | `011b533` | Pushed (`origin/master`, `2026-12-25`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.6: Landing, Auth & Onboarding Screens** is **Not Started**.
+> **Next Planned Task:** **Phase 3 — Task 3.7: Core App Screens w/ Mock Data** is **Not Started**.
 
 ---
 
 ## Committed History (`origin/master`)
 
+### 25 December 2026 (`2026-12-25`)
+
+- **`011b533` — Phase 3, Task 3.6 Completed (Landing, Auth & Onboarding Screens):**
+  - **Commit Message:** `feat(frontend): add landing, auth, and onboarding screens (Task 3.6)` (`6 files changed, 3051 insertions(+), 33 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Added `frontend/src/pages/` (`pages.css`, `LandingPage.tsx`, `AuthPages.tsx`, `OnboardingPage.tsx`, `index.ts`) and wired `/`, `/login`, `/signup`, `/verify-email`, `/forgot-password`, `/reset-password`, and `/onboarding` in `AppRoutes.tsx` with unchecked consent defaults (`ai_training_opt_in = false`, `leaderboard_opt_in = false`), `WCAG 3.3.8` paste-friendly inputs, non-enumerating errors/confirmations, 45s resend cooldown stub, and live theme/text-scale preview (zero new npm packages; zero raw hexes in `pages/`; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.6 is Completed (`6/8`).**
+  - **Carried-Forward Notes:** No live browser/responsive QA or unit tests yet (queued for Task 3.8 QA); deterministic mock auth (`@fail.test`); Step 1 & Step 3 onboarding selections in local state only; `EN`/`HI` UI-chrome toggle stubbed pending `OQ-10`/`MVP-UNR-08`; `TU-OQ-06`, `SEC-OQ-03`, and `OQ-02` open placeholders; `NotFoundView` still depends on `.gy-standalone-main` via `AppShell` importing `layouts.css`.
+
 ### 24 December 2026 (`2026-12-24`)
+
+- **`05b5776` — Task 3.5 Tracking Closure (`9fd80a5`):** `docs: close Phase 3 Task 3.5 tracking (9fd80a5)` (`5 files changed, 43 insertions(+), 16 deletions(-)`; pushed to `origin/master`).
 
 - **`9fd80a5` — Phase 3, Task 3.5 Completed (App Shell & Responsive Navigation):**
   - **Commit Message:** `feat(frontend): add app shell and responsive navigation (Task 3.5)` (`4 files changed, 773 insertions(+), 33 deletions(-)`; pushed to `origin/master`).
