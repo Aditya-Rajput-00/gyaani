@@ -25,9 +25,15 @@ export function Drawer({ open, onClose, title, side = 'right', footer, children 
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
-      openerRef.current?.focus();
+      if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;
     }
+
+    return () => {
+      if (dialog.open) dialog.close();
+      if (open && openerRef.current?.isConnected) openerRef.current.focus();
+      if (open) openerRef.current = null;
+    };
   }, [open]);
 
   return (
@@ -92,9 +98,15 @@ export function BottomSheet({
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
-      openerRef.current?.focus();
+      if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;
     }
+
+    return () => {
+      if (dialog.open) dialog.close();
+      if (open && openerRef.current?.isConnected) openerRef.current.focus();
+      if (open) openerRef.current = null;
+    };
   }, [open]);
 
   return (

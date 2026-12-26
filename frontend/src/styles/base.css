@@ -126,6 +126,26 @@ textarea {
   border: 0;
 }
 
+.gy-standalone-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.gy-standalone-main > h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--type-display);
+}
+
+.gy-standalone-main > p {
+  color: var(--text-secondary);
+  font-size: var(--type-body-lg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

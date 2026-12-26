@@ -24,9 +24,15 @@ export function Modal({ open, onClose, title, footer, children }: ModalProps) {
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
-      openerRef.current?.focus();
+      if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;
     }
+
+    return () => {
+      if (dialog.open) dialog.close();
+      if (open && openerRef.current?.isConnected) openerRef.current.focus();
+      if (open) openerRef.current = null;
+    };
   }, [open]);
 
   return (
@@ -95,9 +101,15 @@ export function ConfirmDialog({
       cancelRef.current?.focus();
     } else if (dialog.open) {
       dialog.close();
-      openerRef.current?.focus();
+      if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;
     }
+
+    return () => {
+      if (dialog.open) dialog.close();
+      if (open && openerRef.current?.isConnected) openerRef.current.focus();
+      if (open) openerRef.current = null;
+    };
   }, [open]);
 
   return (

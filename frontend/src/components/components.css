@@ -90,7 +90,14 @@
 }
 
 .gy-btn--destructive:hover:not(:disabled) {
-  filter: brightness(0.96);
+  background-color: var(--state-error-text);
+  border-color: var(--state-error-text);
+  color: var(--state-error-bg);
+}
+
+:root[data-theme='light-hc'] .gy-btn--destructive:hover:not(:disabled),
+:root[data-theme='dark-hc'] .gy-btn--destructive:hover:not(:disabled) {
+  border-color: var(--border-strong);
 }
 
 .gy-btn--icon {
