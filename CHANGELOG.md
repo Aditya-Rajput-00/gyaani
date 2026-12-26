@@ -38,14 +38,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.7** | `frontend/src/` — Core App Screens w/ Mock Data | `0.1.0` | `86e97ae` | Pushed (`origin/master`, `2026-12-25`) |
 | **3.8** | `frontend/src/` — Phase 3 Audit Cleanup & Exit Gate | `0.1.0` | `eb09adc` | Pushed (`origin/master`, `2026-12-26`) |
 | **4.1** | `backend/` & `.gitignore` — Python Venv & FastAPI Service | `0.1.0` | `9a0642b` | Pushed (`origin/master`, `2026-12-27`) |
+| **4.2** | `backend/app/` & `.env.example` — Backend Modules & Config | `0.1.0` | `b7608de` | Pushed (`origin/master`, `2026-12-27`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.2: Backend modules and configuration structure** is **Not Started**. *(Phase 3 live browser QA & Task 4.1 live loopback check deferred/pending manual verification.)*
+> **Next Planned Task:** **Phase 4 — Task 4.3: Configure database and migration workflow** is **Not Started** *(resolve **`OQ-03`** before locking database configuration)*.
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 27 December 2026 (`2026-12-27`)
+
+- **`b7608de` — Phase 4, Task 4.2 Completed (Backend Modules & Configuration Structure):**
+  - **Commit Message:** `feat(backend): add module layout and env config (Task 4.2)` (`7 files changed, 42 insertions(+), 1 deletion(-)`; pushed to `origin/master`).
+  - **Scope:** Added subpackage markers (`api/`, `core/`, `db/`, `services/`), frozen `Settings` dataclass & `get_settings()` in `backend/app/core/config.py`, wired `Settings` (`title`, `version`) into `backend/app/main.py`, and added non-secret `backend/.env.example` (zero new external dependencies; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI check). **Task 4.2 is Completed.**
+  - **Carried-Forward Notes:** `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback probe (`WinError 10061` inside sandbox) not yet re-verified locally; `requirements.txt` unpinned; PostgreSQL + `pgvector` + FTS stays **`Proposed`** pending **`OQ-03`** (`Open Question`, before locking Task 4.3 DB configuration).
+- **`cc3b9c8` — Task 4.1 Tracking Closure (`9a0642b`):** `docs: close Phase 4 Task 4.1 tracking (9a0642b)` (`5 files changed, 61 insertions(+), 19 deletions(-)`; pushed to `origin/master`).
 
 - **`9a0642b` — Phase 4, Task 4.1 Completed (Python Virtual Environment & FastAPI Service):**
   - **Commit Message:** `feat(backend): scaffold Python venv and FastAPI service (Task 4.1)` (`4 files changed, 22 insertions(+)`; pushed to `origin/master`).

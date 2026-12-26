@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-27
-**Current Phase:** Phase 4 — Backend & Database (Task 4.1 Completed; Task 4.2 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.2 Completed; Task 4.3 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Task 4.2: Backend modules and configuration structure**
+**Phase 4 — Task 4.3: Configure database and migration workflow**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 4.2 Prerequisite Status:** **Phase 4 — Task 4.1** (`9a0642b`, `2026-12-27`) is **Completed** and pushed to `origin/master`. Task 4.2 awaits explicit instruction.
-- **Phase 4 Carry-Forward Notes (from Task 4.1):** Live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` inside the sandbox) not yet re-verified locally; `backend/requirements.txt` currently unpinned (`fastapi`, `uvicorn`); PostgreSQL + `pgvector` + FTS remains **`Proposed`** pending **`OQ-03`** (`Open Question`, before Task 4.3 database configuration).
+- **Task 4.3 Prerequisite / Open Item:** **Phase 4 — Tasks 4.1–4.2** (`9a0642b`, closure `cc3b9c8`; `b7608de`) are **Completed** and pushed to `origin/master`. Resolve **`OQ-03`** (`Open Question`: database dev setup) before locking Task 4.3 database configuration; PostgreSQL + `pgvector` + FTS remains **`Proposed`**.
+- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.2):** `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` inside the sandbox) not yet re-verified locally; `backend/requirements.txt` currently unpinned (`fastapi`, `uvicorn`).
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.2)
+
+**Phase 4 — Task 4.2: Backend modules and configuration structure** is **Completed**.
+
+- **Delivered scope:** Created subpackage markers (`backend/app/api/__init__.py`, `core/__init__.py`, `db/__init__.py`, `services/__init__.py`), frozen `Settings` dataclass & `get_settings()` in `backend/app/core/config.py`, wired `Settings` (`title`, `version`) into `backend/app/main.py`, and added non-secret `backend/.env.example` (zero new external dependencies). Verified imports and `GET /health` (`200`, `{"status":"ok"}`) via in-process ASGI check.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `b7608de` (`b7608de0797fa002baec4b4a69a73c759f338305`, `2026-12-27`)
+  - **Commit Message:** `feat(backend): add module layout and env config (Task 4.2)`
+  - **Committed Scope:** 7 files changed, 42 insertions(+), 1 deletion(-)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `9a0642b` (`9a0642bdb8bc3ed3b65afa1183d9d2202fc18c23`, `2026-12-27`)
+  - **Commit:** `9a0642b` (`9a0642bdb8bc3ed3b65afa1183d9d2202fc18c23`, `2026-12-27`; tracking closure `cc3b9c8`)
   - **Commit Message:** `feat(backend): scaffold Python venv and FastAPI service (Task 4.1)`
   - **Committed Scope:** 4 files changed, 22 insertions(+)
 
@@ -405,6 +419,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `b7608de` — Phase 4, Task 4.2 (`backend/app/` subpackages, `core/config.py`, wired `main.py`, `.env.example`, zero new deps)
 - `9a0642b` — Phase 4, Task 4.1 (`backend/.venv` setup notes, `requirements.txt`, `app/main.py` `/health`, root `.gitignore`)
 - `eb09adc` — Phase 3, Task 3.8 cleanup & Exit Gate (deleted `index.css`, moved `.gy-standalone-main`, destructive hover inversion, overlay unmount focus restore; Phase 3 `8/8` Completed)
 - `86e97ae` — Phase 3, Task 3.7 (`mockAppData.ts` + 8 core app screens + `AppRoutes.tsx`, zero new packages)

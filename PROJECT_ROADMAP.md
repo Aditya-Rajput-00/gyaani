@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-27
-**Current Phase:** Phase 4 — Backend & Database (Task 4.1 Completed; Task 4.2 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.2 Completed; Task 4.3 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Task 4.1 Completed (`9a0642b`); Task 4.2 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.2 Completed (`9a0642b`, `b7608de`); Task 4.3 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -305,7 +305,13 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | Task | Description | Core Scope & Key Guardrails | Deliverable / Commit | Status |
 | :--- | :--- | :--- | :---: | :--- |
 | **Task 4.1** | Python Virtual Environment & FastAPI Service | `backend/.venv` (Python `3.13.5`), `backend/requirements.txt` (`fastapi 0.168.5`, `uvicorn 0.58.0`), `backend/app/main.py` (`GET /health` -> `{"status": "ok"}`), root `.gitignore` | `9a0642b` | **Completed** |
-| **Task 4.2** | Backend Modules & Configuration Structure | Modular backend package layout, typed environment settings, and config structure *(not yet started)* | — | **Not Started** |
+| **Task 4.2** | Backend Modules & Configuration Structure | Subpackage markers (`api/`, `core/`, `db/`, `services/`), frozen `Settings` dataclass & `get_settings()` in `backend/app/core/config.py`, wired into `backend/app/main.py`, non-secret `backend/.env.example` *(zero new deps)* | `b7608de` | **Completed** |
+| **Task 4.3** | Configure Database & Migration Workflow | Database engine/session & migration workflow *(blocked on resolving **`OQ-03`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`**)* | — | **Not Started** |
+
+### Task 4.2 Closure & Follow-Up Notes
+- **Task 4.2 (`b7608de`, `2026-12-27`, pushed to `origin/master`):** Added `backend/app/{api,core,db,services}/__init__.py`, frozen `Settings` dataclass & `get_settings()` in `backend/app/core/config.py`, updated `backend/app/main.py` to use `Settings` (`title`, `version`), and added non-secret `backend/.env.example` (`7 files changed, 42 insertions(+), 1 deletion(-)`; zero new external dependencies; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI check). **Task 4.2 is Completed.**
+- **Carried-Forward Notes:** `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback probe (`WinError 10061` in sandbox) still needs local re-verification; `requirements.txt` remains unpinned (`fastapi`, `uvicorn`); PostgreSQL + `pgvector` + FTS stays **`Proposed`** pending **`OQ-03`** (`Open Question`, must be resolved before locking Task 4.3 database configuration).
+- **Next Task:** **Phase 4 — Task 4.3: Configure database and migration workflow** (**Not Started**).
 
 ### Task 4.1 Closure & Follow-Up Notes
 - **Task 4.1 (`9a0642b`, `2026-12-27`, pushed to `origin/master`):** Scaffolded `backend/` (`requirements.txt`, `app/__init__.py`, `app/main.py`) and root `.gitignore` (`4 files changed, 22 insertions(+)`; `backend/.venv/` gitignored). Python `3.13.5`, `fastapi 0.168.5`, `uvicorn 0.58.0`. `GET /health` returned `200` `{"status":"ok"}` via in-process ASGI check (**Task 4.1 is Completed**).
