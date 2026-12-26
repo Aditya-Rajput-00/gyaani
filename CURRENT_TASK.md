@@ -1,19 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-26
-**Current Phase:** Phase 3 Completed (8/8) — Next: Phase 4: Backend & Database (Task 4.1 Not Started)
+**Last Updated:** 2026-12-27
+**Current Phase:** Phase 4 — Backend & Database (Task 4.1 Completed; Task 4.2 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Backend & Database: Task 4.1**
+**Phase 4 — Task 4.2: Backend modules and configuration structure**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Phase 4 Prerequisite Status:** Phase 1 (`10/10`), Phase 2 (`11/11`), and Phase 3 (`8/8`) are **Completed** and pushed to `origin/master` (latest code commit `eb09adc`). Task 4.1 planning/scaffolding awaits explicit instruction.
+- **Task 4.2 Prerequisite Status:** **Phase 4 — Task 4.1** (`9a0642b`, `2026-12-27`) is **Completed** and pushed to `origin/master`. Task 4.2 awaits explicit instruction.
+- **Phase 4 Carry-Forward Notes (from Task 4.1):** Live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` inside the sandbox) not yet re-verified locally; `backend/requirements.txt` currently unpinned (`fastapi`, `uvicorn`); PostgreSQL + `pgvector` + FTS remains **`Proposed`** pending **`OQ-03`** (`Open Question`, before Task 4.3 database configuration).
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.1)
+
+**Phase 4 — Task 4.1: Python virtual environment and FastAPI service** is **Completed**.
+
+- **Delivered scope:** Created root `.gitignore` (`backend/.venv/`, `__pycache__/`, `*.pyc`, `.env`), `backend/requirements.txt` (`fastapi`, `uvicorn`), `backend/app/__init__.py`, and `backend/app/main.py` (`GET /health` -> `{"status": "ok"}`). Created gitignored `backend/.venv/` with Python `3.13.5`, `fastapi 0.168.5`, `uvicorn 0.58.0`. Verified `GET /health` (`200`, `{"status":"ok"}`) via in-process ASGI check; live loopback probe hit `WinError 10061` inside the sandbox and remains pending local re-verification.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `9a0642b` (`9a0642bdb8bc3ed3b65afa1183d9d2202fc18c23`, `2026-12-27`)
+  - **Commit Message:** `feat(backend): scaffold Python venv and FastAPI service (Task 4.1)`
+  - **Committed Scope:** 4 files changed, 22 insertions(+)
 
 ---
 
@@ -25,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `eb09adc` (`2026-12-26`)
+  - **Commit:** `eb09adc` (`2026-12-26`; tracking closure `a57393c`)
   - **Commit Message:** `fix(frontend): complete Task 3.8 low-risk cleanup fixes`
   - **Committed Scope:** 6 files changed, 56 insertions(+), 61 deletions(-)
 
@@ -390,6 +405,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `9a0642b` — Phase 4, Task 4.1 (`backend/.venv` setup notes, `requirements.txt`, `app/main.py` `/health`, root `.gitignore`)
 - `eb09adc` — Phase 3, Task 3.8 cleanup & Exit Gate (deleted `index.css`, moved `.gy-standalone-main`, destructive hover inversion, overlay unmount focus restore; Phase 3 `8/8` Completed)
 - `86e97ae` — Phase 3, Task 3.7 (`mockAppData.ts` + 8 core app screens + `AppRoutes.tsx`, zero new packages)
 - `011b533` — Phase 3, Task 3.6 (`frontend/src/pages/` Landing, Auth & Onboarding + wired `AppRoutes.tsx`, zero new packages)

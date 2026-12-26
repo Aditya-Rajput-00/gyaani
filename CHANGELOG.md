@@ -37,14 +37,24 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.6** | `frontend/src/pages/` — Landing, Auth & Onboarding Screens | `0.1.0` | `011b533` | Pushed (`origin/master`, `2026-12-25`) |
 | **3.7** | `frontend/src/` — Core App Screens w/ Mock Data | `0.1.0` | `86e97ae` | Pushed (`origin/master`, `2026-12-25`) |
 | **3.8** | `frontend/src/` — Phase 3 Audit Cleanup & Exit Gate | `0.1.0` | `eb09adc` | Pushed (`origin/master`, `2026-12-26`) |
+| **4.1** | `backend/` & `.gitignore` — Python Venv & FastAPI Service | `0.1.0` | `9a0642b` | Pushed (`origin/master`, `2026-12-27`) |
 
-> **Next Planned Phase / Task:** **Phase 4: Backend & Database — Task 4.1** is **Not Started**. *(Phase 3 live browser QA & automated tests deferred/pending manual verification.)*
+> **Next Planned Task:** **Phase 4 — Task 4.2: Backend modules and configuration structure** is **Not Started**. *(Phase 3 live browser QA & Task 4.1 live loopback check deferred/pending manual verification.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
+### 27 December 2026 (`2026-12-27`)
+
+- **`9a0642b` — Phase 4, Task 4.1 Completed (Python Virtual Environment & FastAPI Service):**
+  - **Commit Message:** `feat(backend): scaffold Python venv and FastAPI service (Task 4.1)` (`4 files changed, 22 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Created root `.gitignore` (`backend/.venv/`, `__pycache__/`, `*.pyc`, `.env`), `backend/requirements.txt` (`fastapi`, `uvicorn`), `backend/app/__init__.py`, and `backend/app/main.py` (`GET /health` -> `{"status": "ok"}`). Installed Python `3.13.5`, `fastapi 0.168.5`, `uvicorn 0.58.0` into gitignored `backend/.venv/`. Verified `GET /health` (`200`, `{"status":"ok"}`) via in-process ASGI check. **Task 4.1 is Completed.**
+  - **Carried-Forward Notes:** Live TCP loopback probe (`WinError 10061` inside sandbox) not yet re-verified locally; `requirements.txt` unpinned; PostgreSQL + `pgvector` + FTS stays **`Proposed`** pending **`OQ-03`** (`Open Question`, before Task 4.3).
+
 ### 26 December 2026 (`2026-12-26`)
+
+- **`a57393c` — Task 3.8 Tracking Closure (`eb09adc`):** `docs: close Phase 3 Task 3.8 tracking and unlock Phase 4 (eb09adc)` (`5 files changed, 50 insertions(+), 19 deletions(-)`; pushed to `origin/master`).
 
 - **`eb09adc` — Phase 3, Task 3.8 Completed (Cleanup Fixes & Phase 3 Exit Gate):**
   - **Commit Message:** `fix(frontend): complete Task 3.8 low-risk cleanup fixes` (`6 files changed, 56 insertions(+), 61 deletions(-)`; pushed to `origin/master`).

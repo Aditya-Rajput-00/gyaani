@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-26
-**Current Phase:** Phase 3 Completed (8/8) — Next: Phase 4 — Backend & Database (Task 4.1 Not Started)
+**Last Updated:** 2026-12-27
+**Current Phase:** Phase 4 — Backend & Database (Task 4.1 Completed; Task 4.2 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **Not Started** | Unblocked — Task 4.1 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Task 4.1 Completed (`9a0642b`); Task 4.2 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -300,6 +300,20 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 
 ---
 
-## Phases 4–14: Upcoming Phases (Pending Task Planning)
+## Phase 4: Backend & Database (Initial Status)
 
-Detailed task breakdowns for Phases 4 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.
+| Task | Description | Core Scope & Key Guardrails | Deliverable / Commit | Status |
+| :--- | :--- | :--- | :---: | :--- |
+| **Task 4.1** | Python Virtual Environment & FastAPI Service | `backend/.venv` (Python `3.13.5`), `backend/requirements.txt` (`fastapi 0.168.5`, `uvicorn 0.58.0`), `backend/app/main.py` (`GET /health` -> `{"status": "ok"}`), root `.gitignore` | `9a0642b` | **Completed** |
+| **Task 4.2** | Backend Modules & Configuration Structure | Modular backend package layout, typed environment settings, and config structure *(not yet started)* | — | **Not Started** |
+
+### Task 4.1 Closure & Follow-Up Notes
+- **Task 4.1 (`9a0642b`, `2026-12-27`, pushed to `origin/master`):** Scaffolded `backend/` (`requirements.txt`, `app/__init__.py`, `app/main.py`) and root `.gitignore` (`4 files changed, 22 insertions(+)`; `backend/.venv/` gitignored). Python `3.13.5`, `fastapi 0.168.5`, `uvicorn 0.58.0`. `GET /health` returned `200` `{"status":"ok"}` via in-process ASGI check (**Task 4.1 is Completed**).
+- **Carried-Forward Notes:** Live TCP loopback probe (`http://127.0.0.1:8019/health`) hit `WinError 10061` in the sandbox and still needs local verification outside the sandbox; `requirements.txt` remains unpinned (`fastapi`, `uvicorn`); PostgreSQL + `pgvector` + FTS stays **`Proposed`** pending **`OQ-03`** (`Open Question`, to be finalized before Task 4.3 database configuration).
+- **Next Task:** **Phase 4 — Task 4.2: Backend modules and configuration structure** (**Not Started**).
+
+---
+
+## Phases 5–14: Upcoming Phases (Pending Task Planning)
+
+Detailed task breakdowns for Phases 5 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.
