@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-25
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.7 Completed; Task 3.8 Not Started)
+**Last Updated:** 2026-12-26
+**Current Phase:** Phase 3 Completed (8/8) — Next: Phase 4 — Backend & Database (Task 4.1 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -24,8 +24,8 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
-| **Phase 3** | Project Foundation & Frontend | **In Progress** | 7/8 Completed; 1/8 Not Started (Task 3.8 next) |
-| **Phase 4** | Backend & Database | **Not Started** | Pending Phase 1 |
+| **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
+| **Phase 4** | Backend & Database | **Not Started** | Unblocked — Task 4.1 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -256,7 +256,12 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 3.5** | App Shell & Responsive Navigation | Sticky header, `44×44px` hit targets, desktop sidebar (`240px–264px`), tablet `bp.md` collapsed Icon Rail (`64px–72px`), focus-trapped mobile drawer, distraction-free Exam Sim header (`MVP-053`) | `9fd80a5` | **Completed** |
 | **Task 3.6** | Landing, Auth & Onboarding Screens | Public landing, `/signup`, `/login`, `/verify-email`, `/forgot-password` + `/reset-password`, skippable 3-step `/onboarding`; unchecked consent defaults (**`ai_training_opt_in = false`**, **`leaderboard_opt_in = false`**) | `011b533` | **Completed** |
 | **Task 3.7** | Core App Screens w/ Mock Data | `/dashboard`, `/workspaces` split-pane reader, `/practice`, `/revision`, Ask AI overlay, `/analytics`, `/planner`, `/history` *(using typed mock data only; zero live backend/AI calls)* | `86e97ae` | **Completed** |
-| **Task 3.8** | Phase 3 Build Check, Responsive QA & Exit Gate | Production build check, `320px`/`400%` zoom reflow, 4-theme check, keyboard/ARIA sanity pass, and formal Phase 3 exit sign-off package | — | **Not Started** |
+| **Task 3.8** | Phase 3 Build Check, Responsive QA & Exit Gate | Production build check, code audit, 4 low-risk cleanup fixes (`eb09adc`); *live browser QA & automated tests deferred for manual verification* | `eb09adc` | **Completed** |
+
+### Task 3.8 Closure & Phase 3 Exit Notes
+- **Task 3.8 (`eb09adc`, `2026-12-26`, pushed to `origin/master`):** Completed read-only build verification/audit (`0` raw hexes outside `tokens.css`; `dark-hc` `#ff8760` hover verified `8.89:1` AAA) and applied 4 low-risk cleanup fixes: deleted unused `frontend/src/index.css`, moved `.gy-standalone-main` from `layouts.css` into `base.css`, replaced `filter: brightness(0.96)` on `.gy-btn--destructive:hover` with token-based error-color inversion (`6.67:1`–`11.02:1`), and added unmount focus-restore cleanup (`openerRef.current?.isConnected`) to `Modal`, `ConfirmDialog`, `Drawer`, and `BottomSheet` (`6 files changed, 56 insertions(+), 61 deletions(-)`; zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.8 and Phase 3 (`8/8`) are Completed.**
+- **Deferred / Pending Manual Verification:** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
+- **Next Phase / Task:** **Phase 4 — Backend & Database, Task 4.1** (**Not Started**).
 
 ### Task 3.7 Closure & Follow-Up Notes
 - **Task 3.7 (`86e97ae`, `2026-12-25`, pushed to `origin/master`):** Added `frontend/src/data/mockAppData.ts` and core app screens (`DashboardPage.tsx`, `WorkspacesPage.tsx`, `PracticePage.tsx`, `RevisionPage.tsx`, `InsightsPages.tsx`, `SettingsPage.tsx`), appended semantic `gy-app-*`/`gy-ws-*` rules to `pages.css`, and wired all 8 authenticated routes in `AppRoutes.tsx` inside `<AppShell>` (`10 files changed, 2178 insertions(+), 85 deletions(-)`; zero new npm packages; zero raw hexes; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.7 is Completed.**

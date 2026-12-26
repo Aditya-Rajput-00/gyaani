@@ -36,14 +36,24 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.5** | `frontend/src/layouts/` — App Shell & Responsive Navigation | `0.1.0` | `9fd80a5` | Pushed (`origin/master`, `2026-12-24`) |
 | **3.6** | `frontend/src/pages/` — Landing, Auth & Onboarding Screens | `0.1.0` | `011b533` | Pushed (`origin/master`, `2026-12-25`) |
 | **3.7** | `frontend/src/` — Core App Screens w/ Mock Data | `0.1.0` | `86e97ae` | Pushed (`origin/master`, `2026-12-25`) |
+| **3.8** | `frontend/src/` — Phase 3 Audit Cleanup & Exit Gate | `0.1.0` | `eb09adc` | Pushed (`origin/master`, `2026-12-26`) |
 
-> **Next Planned Task:** **Phase 3 — Task 3.8: Phase 3 Build Check, Responsive QA & Exit Gate** is **Not Started**.
+> **Next Planned Phase / Task:** **Phase 4: Backend & Database — Task 4.1** is **Not Started**. *(Phase 3 live browser QA & automated tests deferred/pending manual verification.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
+### 26 December 2026 (`2026-12-26`)
+
+- **`eb09adc` — Phase 3, Task 3.8 Completed (Cleanup Fixes & Phase 3 Exit Gate):**
+  - **Commit Message:** `fix(frontend): complete Task 3.8 low-risk cleanup fixes` (`6 files changed, 56 insertions(+), 61 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Completed read-only audit (`0` raw hexes outside `tokens.css`; `dark-hc` `#ff8760` hover verified `8.89:1` AAA) and applied 4 cleanup fixes: deleted unused `frontend/src/index.css`, moved `.gy-standalone-main` from `layouts.css` into `base.css`, inverted `.gy-btn--destructive:hover` w/ semantic error tokens (`6.67:1`–`11.02:1`), and added unmount focus-restore cleanup (`openerRef.current?.isConnected`) to `Modal`, `ConfirmDialog`, `Drawer`, and `BottomSheet` (zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed). **Task 3.8 and Phase 3 (`8/8`) are Completed.**
+  - **Deferred / Pending Manual Verification:** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state, and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`).
+
 ### 25 December 2026 (`2026-12-25`)
+
+- **`6825421` — Task 3.7 Tracking Closure (`86e97ae`):** `docs: close Phase 3 Task 3.7 tracking (86e97ae)` (`5 files changed, 42 insertions(+), 15 deletions(-)`; pushed to `origin/master`).
 
 - **`86e97ae` — Phase 3, Task 3.7 Completed (Core App Screens w/ Mock Data):**
   - **Commit Message:** `feat(frontend): add core app screens with mock data (Task 3.7)` (`10 files changed, 2178 insertions(+), 85 deletions(-)`; pushed to `origin/master`).

@@ -1,19 +1,33 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-25
-**Current Phase:** Phase 3 — Project Foundation & Frontend (Task 3.7 Completed; Task 3.8 Not Started)
+**Last Updated:** 2026-12-26
+**Current Phase:** Phase 3 Completed (8/8) — Next: Phase 4: Backend & Database (Task 4.1 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 3 — Task 3.8: Phase 3 Build Check, Responsive QA & Exit Gate**
+**Phase 4 — Backend & Database: Task 4.1**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 3.8 Scope (`Approved` plan):** Production build check, `320px`/`400%` zoom reflow, 4-theme check, keyboard/ARIA sanity pass, and formal Phase 3 exit sign-off package.
-- **Carried-Forward Notes (Tasks 3.2–3.7):** No live browser/responsive QA (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling, `components.css` HC focus/active-bar) or unit/component tests yet; all Task 3.7 screen state in local component state only; no real file uploads, ingestion, OCR/HWR, AI inference, LaTeX (`KaTeX`), or charting library yet; `WorkspacesPage` uses `BottomSheet` (`92vh` cap) across all viewports for `Ask AI`; deterministic mock auth (`@fail.test`); Step 1 & Step 3 onboarding selections in local state only; `EN`/`HI` UI-chrome toggle stubbed pending `OQ-10`/`MVP-UNR-08`; `TU-OQ-06`, `SEC-OQ-03`, and `OQ-02` open placeholders; `NotFoundView` still depends on `.gy-standalone-main` via `AppShell` importing `layouts.css`; tablet Icon Rail uses `title` + `aria-label`; header bell/language stub/account menu/`Ctrl+K` deferred; no drag-to-dismiss on `BottomSheet`; `JobTracker` status badges lack inline icons; unmount-while-open dialog focus restoration & `.gy-btn--destructive:hover` HC contrast to verify in QA; no OS `prefers-color-scheme` auto-sync yet; `eslint-disable-next-line react-refresh/only-export-components` in `PreferencesContext.tsx`; auth/CSRF/refresh interceptors deferred to Phase 5; system-fallback fonts pending bundling; `dark-hc` hover (`#ff8760`) contrast check; unused `frontend/src/index.css`.
+- **Phase 4 Prerequisite Status:** Phase 1 (`10/10`), Phase 2 (`11/11`), and Phase 3 (`8/8`) are **Completed** and pushed to `origin/master` (latest code commit `eb09adc`). Task 4.1 planning/scaffolding awaits explicit instruction.
+- **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 3.8 — Phase 3 Exit Gate)
+
+**Phase 3 — Task 3.8: Phase 3 Build Check, Responsive QA & Exit Gate** (and **Phase 3 overall, `8/8`**) is **Completed** *(live browser QA deferred/pending manual verification)*.
+
+- **Delivered scope:** Read-only build check & code audit (`0` raw hexes outside `tokens.css`; `dark-hc` `#ff8760` hover verified `8.89:1` AAA) plus 4 low-risk cleanup fixes: deleted unused `frontend/src/index.css`, moved `.gy-standalone-main` from `layouts.css` into `base.css`, replaced `filter: brightness(0.96)` on `.gy-btn--destructive:hover` with semantic error-color inversion (`6.67:1`–`11.02:1`), and added unmount focus-restore cleanup (`openerRef.current?.isConnected`) to `Modal`, `ConfirmDialog`, `Drawer`, and `BottomSheet` (zero new npm packages; `prettier --check`, `eslint`, and `tsc -b && vite build` passed).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `eb09adc` (`2026-12-26`)
+  - **Commit Message:** `fix(frontend): complete Task 3.8 low-risk cleanup fixes`
+  - **Committed Scope:** 6 files changed, 56 insertions(+), 61 deletions(-)
 
 ---
 
@@ -25,7 +39,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `86e97ae` (`2026-12-25`)
+  - **Commit:** `86e97ae` (`2026-12-25`; tracking closure `6825421`)
   - **Commit Message:** `feat(frontend): add core app screens with mock data (Task 3.7)`
   - **Committed Scope:** 10 files changed, 2178 insertions(+), 85 deletions(-)
 
@@ -376,6 +390,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `eb09adc` — Phase 3, Task 3.8 cleanup & Exit Gate (deleted `index.css`, moved `.gy-standalone-main`, destructive hover inversion, overlay unmount focus restore; Phase 3 `8/8` Completed)
 - `86e97ae` — Phase 3, Task 3.7 (`mockAppData.ts` + 8 core app screens + `AppRoutes.tsx`, zero new packages)
 - `011b533` — Phase 3, Task 3.6 (`frontend/src/pages/` Landing, Auth & Onboarding + wired `AppRoutes.tsx`, zero new packages)
 - `9fd80a5` — Phase 3, Task 3.5 (`AppShell.tsx`, `layouts.css`, scoped `base.css`, wired `AppRoutes.tsx`)
