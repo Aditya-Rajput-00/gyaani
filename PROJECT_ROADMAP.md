@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2026-12-30
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.3 Completed; Task 4.4 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.4 Completed; Task 4.5 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.3 Completed (`9a0642b`, `b7608de`, `d0f7f1c`); Task 4.4 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.4 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`); Task 4.5 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -307,7 +307,13 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 4.1** | Python Virtual Environment & FastAPI Service | `backend/.venv` (Python `3.13.5`), `backend/requirements.txt` (`fastapi 0.168.5`, `uvicorn 0.58.0`), `backend/app/main.py` (`GET /health` -> `{"status": "ok"}`), root `.gitignore` | `9a0642b` | **Completed** |
 | **Task 4.2** | Backend Modules & Configuration Structure | Subpackage markers (`api/`, `core/`, `db/`, `services/`), frozen `Settings` dataclass & `get_settings()` in `backend/app/core/config.py`, wired into `backend/app/main.py`, non-secret `backend/.env.example` *(zero new deps)* | `b7608de` | **Completed** |
 | **Task 4.3** | Configure Database & Migration Workflow | SQLAlchemy `2.1.10`, Alembic `1.20.1`, `psycopg[binary]` `3.3.11`; `Base` (`db/base.py`), lazy engine/session helpers (`db/session.py`), `alembic.ini` & `migrations/env.py` wired to `DATABASE_URL` *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** open)* | `d0f7f1c` | **Completed** |
-| **Task 4.4** | Users, Materials, Processing Jobs & Source-Reference Tables | Core ORM models and initial migration *(not yet started)* | — | **Not Started** |
+| **Task 4.4** | Users, Materials, Processing Jobs & Source-Reference Tables | 7 SQLAlchemy 2.x models (`user.py`, `workspace.py`, `material.py`, `job.py`) exported via `app.db.models`/`Base`; initial Alembic migration `20261230_0001_task_4_4_core_tables.py` *(no locked `pgvector` dimension; **`OQ-03`** open)* | `e1ed080` | **Completed** |
+| **Task 4.5** | Quizzes, Questions, Attempts & Answer Tables | Assessment ORM models and migration *(not yet started)* | — | **Not Started** |
+
+### Task 4.4 Closure & Follow-Up Notes
+- **Task 4.4 (`e1ed080`, `2026-12-30`, pushed to `origin/master`):** Added 7 SQLAlchemy 2.x models (`users`, `workspaces`, `workspace_members`, `materials`, `material_source_assets`, `source_references`, `processing_jobs`) across `backend/app/db/models/{user,workspace,material,job,__init__}.py`, wired `app.db.models` in `backend/app/db/__init__.py` & `backend/migrations/env.py`, and added Alembic revision `backend/migrations/versions/20261230_0001_task_4_4_core_tables.py` (`8 files changed, 712 insertions(+), 1 deletion(-)`; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI; `alembic heads` -> `20261230_0001 (head)`; offline PostgreSQL SQL rendered). **Task 4.4 is Completed.**
+- **Carried-Forward Notes:** No live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline SQL output was sliced (`First 45`) and offline `downgrade --sql` not executed; app-level lifecycle guards (sole-owner transfer/delete, single-owner `personal` workspace, email normalization, `ON DELETE RESTRICT` on active source links) belong to Phase 4–5 services; `requirements.txt` unpinned; no `.env` loader yet; host TCP loopback check (`WinError 10061` in sandbox) pending.
+- **Next Task:** **Phase 4 — Task 4.5: Quizzes, questions, attempts and answer tables** (**Not Started**).
 
 ### Task 4.3 Closure & Follow-Up Notes
 - **Task 4.3 (`d0f7f1c`, `2026-12-30`, pushed to `origin/master`):** Added `backend/app/db/base.py` (`Base`), `backend/app/db/session.py` (lazy `get_engine()`, `get_session_factory()`, `get_db()` raising safe `RuntimeError` when `DATABASE_URL` is unset), exported `Base` in `backend/app/db/__init__.py`, added `backend/alembic.ini`, `backend/migrations/env.py`, `script.py.mako`, `versions/.gitkeep`, and updated `backend/requirements.txt` (`sqlalchemy 2.1.10`, `alembic 1.20.1`, `psycopg[binary] 3.3.11`) (`8 files changed, 199 insertions(+)`; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI; `alembic heads` exited `0`). **Task 4.3 is Completed.**

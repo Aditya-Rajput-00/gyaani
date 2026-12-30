@@ -40,14 +40,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.1** | `backend/` & `.gitignore` — Python Venv & FastAPI Service | `0.1.0` | `9a0642b` | Pushed (`origin/master`, `2026-12-27`) |
 | **4.2** | `backend/app/` & `.env.example` — Backend Modules & Config | `0.1.0` | `b7608de` | Pushed (`origin/master`, `2026-12-27`) |
 | **4.3** | `backend/` — SQLAlchemy Engine & Alembic Migrations | `0.1.0` | `d0f7f1c` | Pushed (`origin/master`, `2026-12-30`) |
+| **4.4** | `backend/` — Core ORM Models & Initial Migration | `0.1.0` | `e1ed080` | Pushed (`origin/master`, `2026-12-30`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.4: Users, materials, processing jobs and source-reference tables** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
+> **Next Planned Task:** **Phase 4 — Task 4.5: Quizzes, questions, attempts and answer tables** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 30 December 2026 (`2026-12-30`)
+
+- **`e1ed080` — Phase 4, Task 4.4 Completed (Core ORM Models & Initial Migration):**
+  - **Commit Message:** `feat(backend): add core users, workspace, material, and job models (Task 4.4)` (`8 files changed, 712 insertions(+), 1 deletion(-)`; pushed to `origin/master`).
+  - **Scope:** Added 7 SQLAlchemy 2.x models across `backend/app/db/models/{user,workspace,material,job,__init__}.py` (`users`, `workspaces`, `workspace_members`, `materials`, `material_source_assets`, `source_references`, `processing_jobs`), exported via `app.db.models`/`Base`, wired `migrations/env.py`, and added initial Alembic revision `20261230_0001_task_4_4_core_tables.py` (no locked `pgvector` dimension; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI; offline PostgreSQL SQL rendered). **Task 4.4 is Completed.**
+  - **Carried-Forward Notes:** No live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`**); offline SQL preview was sliced (`First 45`) and offline `downgrade --sql` not executed; service-layer lifecycle guards pending Phase 4–5; `requirements.txt` unpinned; no `.env` loader yet; host TCP loopback probe (`WinError 10061` in sandbox) pending.
+- **`7c00e40` — Task 4.3 Tracking Closure (`d0f7f1c`):** `docs: close Phase 4 Task 4.3 tracking (d0f7f1c)` (`5 files changed, 50 insertions(+), 18 deletions(-)`; pushed to `origin/master`).
 
 - **`d0f7f1c` — Phase 4, Task 4.3 Completed (Database & Migration Workflow):**
   - **Commit Message:** `feat(backend): configure SQLAlchemy engine and Alembic migrations (Task 4.3)` (`8 files changed, 199 insertions(+)`; pushed to `origin/master`).
