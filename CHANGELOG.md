@@ -39,14 +39,24 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **3.8** | `frontend/src/` — Phase 3 Audit Cleanup & Exit Gate | `0.1.0` | `eb09adc` | Pushed (`origin/master`, `2026-12-26`) |
 | **4.1** | `backend/` & `.gitignore` — Python Venv & FastAPI Service | `0.1.0` | `9a0642b` | Pushed (`origin/master`, `2026-12-27`) |
 | **4.2** | `backend/app/` & `.env.example` — Backend Modules & Config | `0.1.0` | `b7608de` | Pushed (`origin/master`, `2026-12-27`) |
+| **4.3** | `backend/` — SQLAlchemy Engine & Alembic Migrations | `0.1.0` | `d0f7f1c` | Pushed (`origin/master`, `2026-12-30`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.3: Configure database and migration workflow** is **Not Started** *(resolve **`OQ-03`** before locking database configuration)*.
+> **Next Planned Task:** **Phase 4 — Task 4.4: Users, materials, processing jobs and source-reference tables** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
+### 30 December 2026 (`2026-12-30`)
+
+- **`d0f7f1c` — Phase 4, Task 4.3 Completed (Database & Migration Workflow):**
+  - **Commit Message:** `feat(backend): configure SQLAlchemy engine and Alembic migrations (Task 4.3)` (`8 files changed, 199 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Added `backend/app/db/base.py` (`Base`), `backend/app/db/session.py` (lazy engine/session helpers raising safe `RuntimeError` when `DATABASE_URL` is unset), exported `Base` in `backend/app/db/__init__.py`, added `backend/alembic.ini`, `backend/migrations/env.py`, `script.py.mako`, `versions/.gitkeep`, and updated `backend/requirements.txt` (`sqlalchemy 2.1.10`, `alembic 1.20.1`, `psycopg[binary] 3.3.11`). Verified imports, `GET /health` (`200`, `{"status":"ok"}`) via in-process ASGI, and `alembic heads` (`0`). **Task 4.3 is Completed.**
+  - **Carried-Forward Notes:** No live DB connection or migration `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`**); `requirements.txt` unpinned; no `.env` loader yet; live TCP loopback probe (`WinError 10061` inside sandbox) not yet re-verified locally.
+
 ### 27 December 2026 (`2026-12-27`)
+
+- **`6c6f42d` — Task 4.2 Tracking Closure (`b7608de`):** `docs: close Phase 4 Task 4.2 tracking (b7608de)` (`5 files changed, 43 insertions(+), 14 deletions(-)`; pushed to `origin/master`).
 
 - **`b7608de` — Phase 4, Task 4.2 Completed (Backend Modules & Configuration Structure):**
   - **Commit Message:** `feat(backend): add module layout and env config (Task 4.2)` (`7 files changed, 42 insertions(+), 1 deletion(-)`; pushed to `origin/master`).

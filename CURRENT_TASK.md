@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-27
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.2 Completed; Task 4.3 Not Started)
+**Last Updated:** 2026-12-30
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.3 Completed; Task 4.4 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Task 4.3: Configure database and migration workflow**
+**Phase 4 — Task 4.4: Users, materials, processing jobs and source-reference tables**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 4.3 Prerequisite / Open Item:** **Phase 4 — Tasks 4.1–4.2** (`9a0642b`, closure `cc3b9c8`; `b7608de`) are **Completed** and pushed to `origin/master`. Resolve **`OQ-03`** (`Open Question`: database dev setup) before locking Task 4.3 database configuration; PostgreSQL + `pgvector` + FTS remains **`Proposed`**.
-- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.2):** `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` inside the sandbox) not yet re-verified locally; `backend/requirements.txt` currently unpinned (`fastapi`, `uvicorn`).
+- **Task 4.4 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.3** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`) are **Completed** and pushed to `origin/master`. Task 4.4 awaits explicit instruction.
+- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.3):** No live DB connection or migration `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`**); `backend/requirements.txt` remains unpinned (`fastapi`, `uvicorn`, `sqlalchemy`, `alembic`, `psycopg[binary]`); `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` inside the sandbox) not yet re-verified locally.
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.3)
+
+**Phase 4 — Task 4.3: Configure database and migration workflow** is **Completed**.
+
+- **Delivered scope:** Created `backend/app/db/base.py` (`Base`), `backend/app/db/session.py` (lazy `get_engine()`, `get_session_factory()`, `get_db()` raising safe `RuntimeError` when `DATABASE_URL` is unset), exported `Base` in `backend/app/db/__init__.py`, added `backend/alembic.ini`, `backend/migrations/env.py` (wired to `Base.metadata` and `get_settings().database_url`), `script.py.mako`, `versions/.gitkeep`, and updated `backend/requirements.txt` (`sqlalchemy 2.1.10`, `alembic 1.20.1`, `psycopg[binary] 3.3.11`). Verified imports, `GET /health` (`200`, `{"status":"ok"}`) via in-process ASGI, and `alembic heads` (`0`). No live DB connection or migrations run yet (`OQ-03` open).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `d0f7f1c` (`d0f7f1cb71abd5c5954ffa282bf94de1b537b3be`, `2026-12-30`)
+  - **Commit Message:** `feat(backend): configure SQLAlchemy engine and Alembic migrations (Task 4.3)`
+  - **Committed Scope:** 8 files changed, 199 insertions(+)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `b7608de` (`b7608de0797fa002baec4b4a69a73c759f338305`, `2026-12-27`)
+  - **Commit:** `b7608de` (`b7608de0797fa002baec4b4a69a73c759f338305`, `2026-12-27`; tracking closure `6c6f42d`)
   - **Commit Message:** `feat(backend): add module layout and env config (Task 4.2)`
   - **Committed Scope:** 7 files changed, 42 insertions(+), 1 deletion(-)
 
@@ -419,6 +433,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `d0f7f1c` — Phase 4, Task 4.3 (SQLAlchemy `2.1.10`, Alembic `1.20.1`, `psycopg[binary]` `3.3.11`, `db/base.py`, `db/session.py`, `migrations/env.py`)
 - `b7608de` — Phase 4, Task 4.2 (`backend/app/` subpackages, `core/config.py`, wired `main.py`, `.env.example`, zero new deps)
 - `9a0642b` — Phase 4, Task 4.1 (`backend/.venv` setup notes, `requirements.txt`, `app/main.py` `/health`, root `.gitignore`)
 - `eb09adc` — Phase 3, Task 3.8 cleanup & Exit Gate (deleted `index.css`, moved `.gy-standalone-main`, destructive hover inversion, overlay unmount focus restore; Phase 3 `8/8` Completed)
