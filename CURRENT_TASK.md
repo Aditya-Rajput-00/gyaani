@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2026-12-31
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.5 Completed; Task 4.6 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.6 Completed; Task 4.7 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Task 4.6: Flashcards, revision schedules and learning events tables**
+**Phase 4 — Task 4.7: Next backend/API task *(TBD)***
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 4.6 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.5** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`) are **Completed** and pushed to `origin/master`. Task 4.6 awaits explicit instruction.
-- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.5):** No live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `attempt_responses` snapshot immutability & cross-workspace FK consistency (`quiz.workspace_id == attempt.workspace_id`) deferred to Phase 8 services; `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows under standard SQL/PostgreSQL semantics; service-layer lifecycle guards pending Phase 4–5; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
+- **Task 4.7 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.6** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`) are **Completed** and pushed to `origin/master`. Task 4.7 scope and execution await explicit instruction.
+- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.6):** No live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `scheduler_algorithm="sm2_baseline"` / `ease_factor=2.5` defaults provisional pending **`OQ-08`**; Phase 9 cross-workspace consistency & revision-version incrementing pending; `uq_learning_events_user_client_id` allows multiple `NULL` `client_event_id` rows (and `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows — partial unique index note); Phase 8 `attempt_responses` immutability/cross-workspace checks & Phase 4–5 lifecycle guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.6)
+
+**Phase 4 — Task 4.6: Flashcards, revision schedules and learning events tables** is **Completed**.
+
+- **Delivered scope:** Created `FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, and `LearningEvent` in `backend/app/db/models/study.py`, exported via `backend/app/db/models/__init__.py`, and added Alembic revision `backend/migrations/versions/20261231_0003_task_4_6_flashcard_schedule_event_tables.py` chaining off `20261230_0002` (`ON DELETE SET NULL` shared creator attribution, `ON DELETE CASCADE` private schedules/events, lightweight per-card edit history preserving stable `flashcard_id`; `16` tables on `Base.metadata`; `alembic heads` -> `20261231_0003 (head)`; full offline PostgreSQL upgrade SQL rendered; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `2a6d53a` (`2a6d53a1071b16e84b27914adc39c68a46da892e`, `2026-12-31`)
+  - **Commit Message:** `feat(backend): add flashcard, revision schedule, and learning event models (Task 4.6)`
+  - **Committed Scope:** 3 files changed, 495 insertions(+)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `d43f130` (`d43f1302e9d7d2b3d7d3aaf481ec3902957496c7`, `2026-12-31`)
+  - **Commit:** `d43f130` (`d43f1302e9d7d2b3d7d3aaf481ec3902957496c7`, `2026-12-31`; tracking closure `a53aee4`)
   - **Commit Message:** `feat(backend): add quiz, question, attempt, and response models (Task 4.5)`
   - **Committed Scope:** 3 files changed, 450 insertions(+)
 
@@ -461,6 +475,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `2a6d53a` — Phase 4, Task 4.6 (`FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, `LearningEvent` + Alembic `20261231_0003`)
 - `d43f130` — Phase 4, Task 4.5 (`Quiz`, `Question`, `QuizAttempt`, `AttemptResponse` + Alembic `20261230_0002_task_4_5_quiz_tables.py`)
 - `e1ed080` — Phase 4, Task 4.4 (7 SQLAlchemy 2.x core models + Alembic `20261230_0001_task_4_4_core_tables.py`)
 - `d0f7f1c` — Phase 4, Task 4.3 (SQLAlchemy `2.1.10`, Alembic `1.20.1`, `psycopg[binary]` `3.3.11`, `db/base.py`, `db/session.py`, `migrations/env.py`)

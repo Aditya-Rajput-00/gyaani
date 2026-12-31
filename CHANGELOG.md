@@ -42,14 +42,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.3** | `backend/` — SQLAlchemy Engine & Alembic Migrations | `0.1.0` | `d0f7f1c` | Pushed (`origin/master`, `2026-12-30`) |
 | **4.4** | `backend/` — Core ORM Models & Initial Migration | `0.1.0` | `e1ed080` | Pushed (`origin/master`, `2026-12-30`) |
 | **4.5** | `backend/` — Quiz, Question, Attempt & Response Models | `0.1.0` | `d43f130` | Pushed (`origin/master`, `2026-12-31`) |
+| **4.6** | `backend/` — Flashcard, Schedule & Learning Event Models | `0.1.0` | `2a6d53a` | Pushed (`origin/master`, `2026-12-31`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.6: Flashcards, revision schedules and learning events tables** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
+> **Next Planned Task:** **Phase 4 — Task 4.7: Next backend/API task *(TBD)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 31 December 2026 (`2026-12-31`)
+
+- **`2a6d53a` — Phase 4, Task 4.6 Completed (Flashcard, Revision Schedule & Learning Event Models):**
+  - **Commit Message:** `feat(backend): add flashcard, revision schedule, and learning event models (Task 4.6)` (`3 files changed, 495 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Added `FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, and `LearningEvent` in `backend/app/db/models/study.py`, exported via `models/__init__.py`, and added Alembic revision `20261231_0003_task_4_6_flashcard_schedule_event_tables.py` chaining off `20261230_0002` (`16` tables on `Base.metadata`; full offline PostgreSQL upgrade SQL rendered; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). **Task 4.6 is Completed.**
+  - **Carried-Forward Notes:** No live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `OQ-08` SR defaults provisional; Phase 9 cross-workspace consistency & revision-version checks pending; `uq_learning_events_user_client_id` allows multiple `NULL` `client_event_id` rows; `requirements.txt` unpinned; no `.env` loader yet; host TCP loopback probe (`WinError 10061` in sandbox) pending.
+- **`a53aee4` — Task 4.5 Tracking Closure (`d43f130`):** `docs: close Phase 4 Task 4.5 tracking (d43f130)` (`5 files changed, 50 insertions(+), 18 deletions(-)`; pushed to `origin/master`).
 
 - **`d43f130` — Phase 4, Task 4.5 Completed (Quiz, Question, Attempt & Response Models):**
   - **Commit Message:** `feat(backend): add quiz, question, attempt, and response models (Task 4.5)` (`3 files changed, 450 insertions(+)`; pushed to `origin/master`).
