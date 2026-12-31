@@ -41,14 +41,24 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.2** | `backend/app/` & `.env.example` — Backend Modules & Config | `0.1.0` | `b7608de` | Pushed (`origin/master`, `2026-12-27`) |
 | **4.3** | `backend/` — SQLAlchemy Engine & Alembic Migrations | `0.1.0` | `d0f7f1c` | Pushed (`origin/master`, `2026-12-30`) |
 | **4.4** | `backend/` — Core ORM Models & Initial Migration | `0.1.0` | `e1ed080` | Pushed (`origin/master`, `2026-12-30`) |
+| **4.5** | `backend/` — Quiz, Question, Attempt & Response Models | `0.1.0` | `d43f130` | Pushed (`origin/master`, `2026-12-31`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.5: Quizzes, questions, attempts and answer tables** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
+> **Next Planned Task:** **Phase 4 — Task 4.6: Flashcards, revision schedules and learning events tables** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
+### 31 December 2026 (`2026-12-31`)
+
+- **`d43f130` — Phase 4, Task 4.5 Completed (Quiz, Question, Attempt & Response Models):**
+  - **Commit Message:** `feat(backend): add quiz, question, attempt, and response models (Task 4.5)` (`3 files changed, 450 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Added `Quiz`, `Question`, `QuizAttempt`, and `AttemptResponse` in `backend/app/db/models/quiz.py`, exported via `models/__init__.py`, and added Alembic revision `20261230_0002_task_4_5_quiz_tables.py` chaining off `20261230_0001` (provenance check blocking `ai_generated`/`student_created` PYQ claims, `ON DELETE SET NULL` `"Deleted User"` attribution, immutable attempt-time snapshot fields; `11` tables on `Base.metadata`; full offline PostgreSQL upgrade SQL rendered; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). **Task 4.5 is Completed.**
+  - **Carried-Forward Notes:** No live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `attempt_responses` snapshot immutability & cross-workspace checks deferred to Phase 8; `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows; `requirements.txt` unpinned; no `.env` loader yet; host TCP loopback probe (`WinError 10061` in sandbox) pending.
+
 ### 30 December 2026 (`2026-12-30`)
+
+- **`174be48` — Task 4.4 Tracking Closure (`e1ed080`):** `docs: close Phase 4 Task 4.4 tracking (e1ed080)` (`5 files changed, 43 insertions(+), 14 deletions(-)`; pushed to `origin/master`).
 
 - **`e1ed080` — Phase 4, Task 4.4 Completed (Core ORM Models & Initial Migration):**
   - **Commit Message:** `feat(backend): add core users, workspace, material, and job models (Task 4.4)` (`8 files changed, 712 insertions(+), 1 deletion(-)`; pushed to `origin/master`).

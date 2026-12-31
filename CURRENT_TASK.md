@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-30
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.4 Completed; Task 4.5 Not Started)
+**Last Updated:** 2026-12-31
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.5 Completed; Task 4.6 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Task 4.5: Quizzes, questions, attempts and answer tables**
+**Phase 4 — Task 4.6: Flashcards, revision schedules and learning events tables**
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 4.5 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.4** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`) are **Completed** and pushed to `origin/master`. Task 4.5 awaits explicit instruction.
-- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.4):** No live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline SQL preview was sliced (`First 45`) and offline `downgrade --sql` not executed; service-layer lifecycle guards (sole-owner transfer/delete, single-owner `personal` workspace, email normalization, `ON DELETE RESTRICT` on active source links) pending Phase 4–5 services; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
+- **Task 4.6 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.5** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`) are **Completed** and pushed to `origin/master`. Task 4.6 awaits explicit instruction.
+- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.5):** No live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `attempt_responses` snapshot immutability & cross-workspace FK consistency (`quiz.workspace_id == attempt.workspace_id`) deferred to Phase 8 services; `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows under standard SQL/PostgreSQL semantics; service-layer lifecycle guards pending Phase 4–5; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.5)
+
+**Phase 4 — Task 4.5: Quizzes, questions, attempts and answer tables** is **Completed**.
+
+- **Delivered scope:** Created `Quiz`, `Question`, `QuizAttempt`, and `AttemptResponse` in `backend/app/db/models/quiz.py`, exported via `backend/app/db/models/__init__.py`, and added Alembic revision `backend/migrations/versions/20261230_0002_task_4_5_quiz_tables.py` chaining off `20261230_0001`. Enforces provenance check blocking `ai_generated`/`student_created` from `is_official_pyq_verified = true`, `ON DELETE SET NULL` for `"Deleted User"` attribution, and immutable attempt-time snapshot fields (`11` tables on `Base.metadata`; `alembic heads` -> `20261230_0002 (head)`; full offline PostgreSQL upgrade SQL rendered; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `d43f130` (`d43f1302e9d7d2b3d7d3aaf481ec3902957496c7`, `2026-12-31`)
+  - **Commit Message:** `feat(backend): add quiz, question, attempt, and response models (Task 4.5)`
+  - **Committed Scope:** 3 files changed, 450 insertions(+)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `e1ed080` (`e1ed080bb7b8f452d593b65a25ddf9a8fc7fe6e9`, `2026-12-30`)
+  - **Commit:** `e1ed080` (`e1ed080bb7b8f452d593b65a25ddf9a8fc7fe6e9`, `2026-12-30`; tracking closure `174be48`)
   - **Commit Message:** `feat(backend): add core users, workspace, material, and job models (Task 4.4)`
   - **Committed Scope:** 8 files changed, 712 insertions(+), 1 deletion(-)
 
@@ -447,6 +461,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `d43f130` — Phase 4, Task 4.5 (`Quiz`, `Question`, `QuizAttempt`, `AttemptResponse` + Alembic `20261230_0002_task_4_5_quiz_tables.py`)
 - `e1ed080` — Phase 4, Task 4.4 (7 SQLAlchemy 2.x core models + Alembic `20261230_0001_task_4_4_core_tables.py`)
 - `d0f7f1c` — Phase 4, Task 4.3 (SQLAlchemy `2.1.10`, Alembic `1.20.1`, `psycopg[binary]` `3.3.11`, `db/base.py`, `db/session.py`, `migrations/env.py`)
 - `b7608de` — Phase 4, Task 4.2 (`backend/app/` subpackages, `core/config.py`, wired `main.py`, `.env.example`, zero new deps)

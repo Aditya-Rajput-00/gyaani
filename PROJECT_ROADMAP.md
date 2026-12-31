@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-30
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.4 Completed; Task 4.5 Not Started)
+**Last Updated:** 2026-12-31
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.5 Completed; Task 4.6 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.4 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`); Task 4.5 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.5 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`); Task 4.6 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -308,7 +308,13 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 4.2** | Backend Modules & Configuration Structure | Subpackage markers (`api/`, `core/`, `db/`, `services/`), frozen `Settings` dataclass & `get_settings()` in `backend/app/core/config.py`, wired into `backend/app/main.py`, non-secret `backend/.env.example` *(zero new deps)* | `b7608de` | **Completed** |
 | **Task 4.3** | Configure Database & Migration Workflow | SQLAlchemy `2.1.10`, Alembic `1.20.1`, `psycopg[binary]` `3.3.11`; `Base` (`db/base.py`), lazy engine/session helpers (`db/session.py`), `alembic.ini` & `migrations/env.py` wired to `DATABASE_URL` *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** open)* | `d0f7f1c` | **Completed** |
 | **Task 4.4** | Users, Materials, Processing Jobs & Source-Reference Tables | 7 SQLAlchemy 2.x models (`user.py`, `workspace.py`, `material.py`, `job.py`) exported via `app.db.models`/`Base`; initial Alembic migration `20261230_0001_task_4_4_core_tables.py` *(no locked `pgvector` dimension; **`OQ-03`** open)* | `e1ed080` | **Completed** |
-| **Task 4.5** | Quizzes, Questions, Attempts & Answer Tables | Assessment ORM models and migration *(not yet started)* | — | **Not Started** |
+| **Task 4.5** | Quizzes, Questions, Attempts & Answer Tables | `Quiz`, `Question`, `QuizAttempt`, `AttemptResponse` (`models/quiz.py`), provenance check blocking `ai_generated`/`student_created` PYQ claims (`MVP-052`), `ON DELETE SET NULL` attribution, immutable snapshots; Alembic `20261230_0002_task_4_5_quiz_tables.py` | `d43f130` | **Completed** |
+| **Task 4.6** | Flashcards, Revision Schedules & Learning Events Tables | Revision & learning-event ORM models and migration *(not yet started)* | — | **Not Started** |
+
+### Task 4.5 Closure & Follow-Up Notes
+- **Task 4.5 (`d43f130`, `2026-12-31`, pushed to `origin/master`):** Added `Quiz`, `Question`, `QuizAttempt`, and `AttemptResponse` in `backend/app/db/models/quiz.py`, exported via `backend/app/db/models/__init__.py`, and added Alembic revision `backend/migrations/versions/20261230_0002_task_4_5_quiz_tables.py` chaining off `20261230_0001` (`3 files changed, 450 insertions(+)`; `11` tables on `Base.metadata`; `alembic heads` -> `20261230_0002 (head)`; full offline PostgreSQL upgrade SQL rendered; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). **Task 4.5 is Completed.**
+- **Carried-Forward Notes:** No live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `attempt_responses` snapshot immutability & cross-workspace FK consistency (`quiz.workspace_id == attempt.workspace_id`) deferred to Phase 8 services; `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows under standard SQL/PostgreSQL semantics; `requirements.txt` unpinned; no `.env` loader yet; host TCP loopback check (`WinError 10061` in sandbox) pending.
+- **Next Task:** **Phase 4 — Task 4.6: Flashcards, revision schedules and learning events tables** (**Not Started**).
 
 ### Task 4.4 Closure & Follow-Up Notes
 - **Task 4.4 (`e1ed080`, `2026-12-30`, pushed to `origin/master`):** Added 7 SQLAlchemy 2.x models (`users`, `workspaces`, `workspace_members`, `materials`, `material_source_assets`, `source_references`, `processing_jobs`) across `backend/app/db/models/{user,workspace,material,job,__init__}.py`, wired `app.db.models` in `backend/app/db/__init__.py` & `backend/migrations/env.py`, and added Alembic revision `backend/migrations/versions/20261230_0001_task_4_4_core_tables.py` (`8 files changed, 712 insertions(+), 1 deletion(-)`; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI; `alembic heads` -> `20261230_0001 (head)`; offline PostgreSQL SQL rendered). **Task 4.4 is Completed.**
