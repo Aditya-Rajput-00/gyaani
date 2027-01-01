@@ -44,14 +44,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.5** | `backend/` — Quiz, Question, Attempt & Response Models | `0.1.0` | `d43f130` | Pushed (`origin/master`, `2026-12-31`) |
 | **4.6** | `backend/` — Flashcard, Schedule & Learning Event Models | `0.1.0` | `2a6d53a` | Pushed (`origin/master`, `2026-12-31`) |
 | **4.7** | `backend/app/schemas/` — Pydantic v2 Validation & Serialization Schemas | `0.1.0` | `45c73c1` | Pushed (`origin/master`, `2027-01-01`) |
+| **4.8** | `backend/app/` — `/api/v1/` Router Skeletons & Service Stubs | `0.1.0` | `af0593c` | Pushed (`origin/master`, `2027-01-01`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.8: Next backend/API task *(TBD)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** and **`OQ-08`** remain **`Open Question`**.)*
+> **Next Planned Task:** **Phase 4 — Task 4.9: Next backend/API task *(TBD)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** and **`OQ-08`** remain **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 1 January 2027 (`2027-01-01`)
+
+- **`af0593c` — Phase 4, Task 4.8 Completed (`/api/v1/` Router Skeletons & Service Stubs):**
+  - **Commit Message:** `feat(backend): add /api/v1 router skeletons and service stubs (Task 4.8)` (`13 files changed, 554 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Added/updated 13 files across `backend/app/api/v1/` (`__init__.py`, `router.py`, `workspaces.py`, `materials.py`, `quizzes.py`, `study.py`), `backend/app/services/` (`__init__.py`, `workspace_service.py`, `material_service.py`, `quiz_service.py`, `study_service.py`), `backend/app/api/__init__.py`, and `backend/app/main.py` — wired to `get_db()` and Task 4.7 schemas (`19` OpenAPI paths, `GET /health` `200` `{"status":"ok"}`, `501 NOT_IMPLEMENTED` stub w/ echoed `X-Request-ID` via in-process ASGI; `alembic upgrade head` skipped w/ `DATABASE_URL` unset). **Task 4.8 is Completed.**
+  - **Carried-Forward Notes:** `501` stubs only (no DB queries, auth/RBAC/`OQ-02` middleware, workspace isolation, or path-vs-body ID checks yet); `RuntimeError` without DB override/`DATABASE_URL`; only `GET /health` and `GET /api/v1/workspaces` invoked via ASGI (`17` other `/api/v1/*` handlers checked via OpenAPI only); FastAPI `0.168.5` `app.routes` loop quirk (use `app.openapi()["paths"]`); regex email validation without `email-validator`; no live ORM `from_attributes` round-trip or `pytest` suite yet; no bound-TCP loopback check (`WinError 10061` in sandbox); deferred update/delete and `options_json`/`youtube_url` payload-shape validators; no live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); `OQ-08` SR defaults provisional; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **`6392748` — Task 4.7 Tracking Closure (`45c73c1`):** `docs: close Phase 4 Task 4.7 tracking (45c73c1)` (`5 files changed, 51 insertions(+), 20 deletions(-)`; pushed to `origin/master`).
 
 - **`45c73c1` — Phase 4, Task 4.7 Completed (Pydantic v2 Data Models & Validation Schemas):**
   - **Commit Message:** `feat(backend): add Pydantic v2 validation and serialization schemas (Task 4.7)` (`6 files changed, 571 insertions(+)`; pushed to `origin/master`).

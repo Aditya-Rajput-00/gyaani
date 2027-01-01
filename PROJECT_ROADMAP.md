@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2027-01-01
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.7 Completed; Task 4.8 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.8 Completed; Task 4.9 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.7 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`); Task 4.8 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.8 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`, `af0593c`); Task 4.9 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -311,7 +311,13 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 4.5** | Quizzes, Questions, Attempts & Answer Tables | `Quiz`, `Question`, `QuizAttempt`, `AttemptResponse` (`models/quiz.py`), provenance check blocking `ai_generated`/`student_created` PYQ claims (`MVP-052`), `ON DELETE SET NULL` attribution, immutable snapshots; Alembic `20261230_0002_task_4_5_quiz_tables.py` | `d43f130` | **Completed** |
 | **Task 4.6** | Flashcards, Revision Schedules & Learning Events Tables | `FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, `LearningEvent` (`models/study.py`), stable `flashcard_id` history, private schedules/events; Alembic `20261231_0003_task_4_6_flashcard_schedule_event_tables.py` | `2a6d53a` | **Completed** |
 | **Task 4.7** | Pydantic v2 Data Models & Validation Schemas | 6 files under `backend/app/schemas/` exporting `38` symbols, `16`-model ORM alignment (`0` mismatches), provenance & unchecked consent defaults | `45c73c1` | **Completed** |
-| **Task 4.8** | Next Backend / API Task *(TBD)* | Scope to be confirmed before implementation *(not yet started)* | — | **Not Started** |
+| **Task 4.8** | Initial FastAPI `/api/v1/` Router Skeletons & Service Stubs | `13` files across `api/v1/`, `services/`, `api/__init__.py`, `services/__init__.py`, `main.py`; `19` OpenAPI paths, `501 NOT_IMPLEMENTED` w/ `X-Request-ID`, `GET /health` `200` | `af0593c` | **Completed** |
+| **Task 4.9** | Next Backend / API Task *(TBD)* | Scope to be confirmed before implementation *(not yet started)* | — | **Not Started** |
+
+### Task 4.8 Closure & Follow-Up Notes
+- **Task 4.8 (`af0593c`, `2027-01-01`, pushed to `origin/master`):** Added FastAPI `/api/v1/` router skeletons and service-layer stubs wired to `get_db()` and Task 4.7 schemas (`13 files changed, 554 insertions(+)`) across `backend/app/api/v1/` (`__init__.py`, `router.py`, `workspaces.py`, `materials.py`, `quizzes.py`, `study.py`), `backend/app/services/` (`__init__.py`, `workspace_service.py`, `material_service.py`, `quiz_service.py`, `study_service.py`), `backend/app/api/__init__.py`, and `backend/app/main.py`. Verified `19` OpenAPI paths (`18` `/api/v1/*` paths / `19` operations + `GET /health`), `GET /health` `200` `{"status":"ok"}`, and canonical `501 NOT_IMPLEMENTED` stub response w/ echoed `X-Request-ID` via in-process ASGI (`alembic upgrade head` skipped because `DATABASE_URL` is unset). Task 4.7 tracking closure recorded in `6392748`. **Task 4.8 is Completed.**
+- **Carried-Forward Notes:** All `/api/v1/*` routes are `501` stubs only — no DB queries, auth/RBAC/`OQ-02` middleware, workspace isolation, or path-vs-body ID checks (`quiz_id`, `deck_id`, `attempt_id`) yet; hitting stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; only `GET /health` and `GET /api/v1/workspaces` were invoked via ASGI (remaining `17` `/api/v1/*` handlers verified via `app.openapi()` only); FastAPI `0.168.5` mounted sub-routers caused a naive `app.routes` loop to report `0` (use `app.openapi()["paths"]` for accurate inspection). Prior Phase 4 carry-forwards remain: no live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** SR defaults provisional; regex email validation without `email-validator`; no live ORM `from_attributes` round-trip or `pytest` suite yet; no bound-TCP loopback check (`WinError 10061` in sandbox); deferred update/delete and `options_json`/`youtube_url` payload-shape validators; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **Next Task:** **Phase 4 — Task 4.9: Next backend/API task *(TBD)*** (**Not Started**).
 
 ### Task 4.7 Closure & Follow-Up Notes
 - **Task 4.7 (`45c73c1`, `2027-01-01`, pushed to `origin/master`):** Added 6 Pydantic v2 schema modules under `backend/app/schemas/` (`__init__.py`, `common.py`, `auth_workspace.py`, `material_job.py`, `quiz.py`, `study.py`) exporting `38` symbols aligned with `/api/v1/` `snake_case` contracts and Tasks 4.4–4.6 ORM models (`6 files changed, 571 insertions(+)`; `16`-model ORM alignment check with `0` mismatches; `8` negative validation checks passed; valid payload checks passed; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). Task 4.6 tracking closure recorded in `6037a90`. **Task 4.7 is Completed.**
