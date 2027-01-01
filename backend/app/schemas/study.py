@@ -19,6 +19,12 @@ class FlashcardDeckCreate(SchemaBase):
     origin: DeckOrigin = "manual"
 
 
+class FlashcardDeckUpdate(SchemaBase):
+    title: str | None = Field(default=None, min_length=1, max_length=240)
+    description: str | None = None
+    output_language: OutputLanguage | None = None
+
+
 class FlashcardDeckRead(SchemaBase):
     deck_id: UUID
     workspace_id: UUID
@@ -42,6 +48,12 @@ class FlashcardCreate(SchemaBase):
     provenance: Provenance = "student_created"
     origin: CardOrigin = "manual"
     why_recommended: str | None = None
+
+
+class FlashcardUpdate(SchemaBase):
+    front_text: str | None = Field(default=None, min_length=1)
+    back_text: str | None = Field(default=None, min_length=1)
+    change_summary: str | None = None
 
 
 class FlashcardRead(SchemaBase):

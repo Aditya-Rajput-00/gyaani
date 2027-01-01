@@ -22,6 +22,14 @@ class QuizCreate(SchemaBase):
     time_limit_seconds: int | None = Field(default=None, ge=0)
 
 
+class QuizUpdate(SchemaBase):
+    title: str | None = Field(default=None, min_length=1, max_length=240)
+    quiz_mode: QuizMode | None = None
+    output_language: OutputLanguage | None = None
+    difficulty: QuizDifficulty | None = None
+    time_limit_seconds: int | None = Field(default=None, ge=0)
+
+
 class QuizRead(SchemaBase):
     quiz_id: UUID
     workspace_id: UUID
@@ -61,6 +69,18 @@ class QuestionCreate(SchemaBase):
             raise ValueError(
                 "Only verified_pyq questions may set is_official_pyq_verified=True."
             )
+        return self
+
+    @model_validator(mode="after")
+    def validate_options_for_type(self) -> "QuestionCreate":
+        if self.question_type == "mcq":
+            if not self.options_json or len(self.options_json) < 2:
+                raise ValueError("MCQ questions require options_json with at least 2 options.")
+        elif self.question_type == "true_false":
+            if self.options_json is not None and len(self.options_json) != 2:
+                raise ValueError("true_false questions accept None or exactly 2 options.")
+        elif self.question_type == "short_answer" and self.options_json is not None:
+            raise ValueError("short_answer questions must not include options_json.")
         return self
 
 

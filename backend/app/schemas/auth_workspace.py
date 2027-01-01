@@ -54,6 +54,13 @@ class WorkspaceCreate(SchemaBase):
     default_output_language: OutputLanguage = "en"
 
 
+class WorkspaceUpdate(SchemaBase):
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    category: WorkspaceCategory | None = None
+    description: str | None = None
+    default_output_language: OutputLanguage | None = None
+
+
 class WorkspaceRead(SchemaBase):
     workspace_id: UUID
     owner_user_id: UUID | None = None

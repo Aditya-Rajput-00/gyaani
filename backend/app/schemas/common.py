@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Any, Generic, Literal, TypeVar
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -39,3 +40,9 @@ class ApiSuccessResponse(SchemaBase, Generic[T]):
 class ApiErrorResponse(SchemaBase):
     ok: Literal[False] = False
     error: ApiError
+
+
+class DeleteResponse(SchemaBase):
+    deleted: bool = True
+    resource_id: UUID
+    deletion_state: DeletionState | None = None

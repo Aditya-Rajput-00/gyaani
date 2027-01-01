@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
-from app.api.v1 import not_implemented_response
+from app.api.v1 import id_mismatch_response, not_implemented_response
 from app.db.session import get_db
 from app.schemas import (
     ApiErrorResponse,
@@ -23,7 +23,10 @@ from app.services import study_service
 router = APIRouter(
     prefix="/study",
     tags=["study"],
-    responses={501: {"model": ApiErrorResponse}},
+    responses={
+        400: {"model": ApiErrorResponse},
+        501: {"model": ApiErrorResponse},
+    },
 )
 
 
@@ -51,6 +54,8 @@ def create_flashcard(
     request: Request,
     db: Session = Depends(get_db),
 ) -> ApiSuccessResponse[FlashcardRead] | JSONResponse:
+    if payload.deck_id != deck_id:
+        return id_mismatch_response(request, "deck_id")
     try:
         study_service.create_flashcard(db, deck_id, payload)
     except NotImplementedError as exc:

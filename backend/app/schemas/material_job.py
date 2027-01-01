@@ -1,10 +1,15 @@
 from datetime import datetime
 from typing import Literal
+from urllib.parse import urlparse
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from app.schemas.common import DeletionState, JobStatus, OutputLanguage, Provenance, SchemaBase
+
+_YOUTUBE_HOSTS = frozenset(
+    {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "music.youtube.com"}
+)
 
 MaterialKind = Literal["summary", "notes", "formula_sheet", "visual", "study_kit", "uploaded_doc"]
 AssetKind = Literal[
@@ -26,6 +31,13 @@ class MaterialCreate(SchemaBase):
     material_kind: MaterialKind = "study_kit"
     output_language: OutputLanguage = "en"
     provenance: Provenance = "ai_generated"
+    content_text: str | None = None
+
+
+class MaterialUpdate(SchemaBase):
+    title: str | None = Field(default=None, min_length=1, max_length=240)
+    material_kind: MaterialKind | None = None
+    output_language: OutputLanguage | None = None
     content_text: str | None = None
 
 
@@ -55,6 +67,19 @@ class MaterialSourceAssetCreate(SchemaBase):
     content_sha256: str | None = Field(default=None, max_length=64)
     youtube_url: str | None = None
     retain_original: bool = True
+
+    @model_validator(mode="after")
+    def validate_youtube_url(self) -> "MaterialSourceAssetCreate":
+        if self.asset_kind == "youtube_video":
+            if not self.youtube_url:
+                raise ValueError("youtube_url is required when asset_kind='youtube_video'.")
+            parsed = urlparse(self.youtube_url)
+            host = (parsed.hostname or "").lower()
+            if parsed.scheme not in {"http", "https"} or host not in _YOUTUBE_HOSTS:
+                raise ValueError("youtube_url must be an http/https YouTube URL.")
+        elif self.youtube_url is not None:
+            raise ValueError("youtube_url is only allowed when asset_kind='youtube_video'.")
+        return self
 
 
 class MaterialSourceAssetRead(SchemaBase):

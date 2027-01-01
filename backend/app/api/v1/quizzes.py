@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
-from app.api.v1 import not_implemented_response
+from app.api.v1 import id_mismatch_response, not_implemented_response
 from app.db.session import get_db
 from app.schemas import (
     ApiErrorResponse,
@@ -22,7 +22,10 @@ from app.services import quiz_service
 router = APIRouter(
     prefix="/quizzes",
     tags=["quizzes"],
-    responses={501: {"model": ApiErrorResponse}},
+    responses={
+        400: {"model": ApiErrorResponse},
+        501: {"model": ApiErrorResponse},
+    },
 )
 
 
@@ -37,6 +40,8 @@ def submit_attempt_response(
     request: Request,
     db: Session = Depends(get_db),
 ) -> ApiSuccessResponse[AttemptResponseRead] | JSONResponse:
+    if payload.attempt_id != attempt_id:
+        return id_mismatch_response(request, "attempt_id")
     try:
         quiz_service.submit_attempt_response(db, attempt_id, payload)
     except NotImplementedError as exc:
@@ -77,6 +82,8 @@ def create_question(
     request: Request,
     db: Session = Depends(get_db),
 ) -> ApiSuccessResponse[QuestionRead] | JSONResponse:
+    if payload.quiz_id is not None and payload.quiz_id != quiz_id:
+        return id_mismatch_response(request, "quiz_id")
     try:
         quiz_service.create_question(db, quiz_id, payload)
     except NotImplementedError as exc:
