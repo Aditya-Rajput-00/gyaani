@@ -2,7 +2,7 @@
 
 **Tagline:** *Learn Smarter. Remember Better.*
 **Last Updated:** 2027-01-01
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.8 Completed; Task 4.9 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.9 Completed; Phase 4 closure / Phase 5 — Task 5.1 TBD Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.8 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`, `af0593c`); Task 4.9 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.9 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`, `af0593c`, `1be92f1`); Phase 4 closure / Phase 5 — Task 5.1 TBD *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -312,7 +312,12 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 4.6** | Flashcards, Revision Schedules & Learning Events Tables | `FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, `LearningEvent` (`models/study.py`), stable `flashcard_id` history, private schedules/events; Alembic `20261231_0003_task_4_6_flashcard_schedule_event_tables.py` | `2a6d53a` | **Completed** |
 | **Task 4.7** | Pydantic v2 Data Models & Validation Schemas | 6 files under `backend/app/schemas/` exporting `38` symbols, `16`-model ORM alignment (`0` mismatches), provenance & unchecked consent defaults | `45c73c1` | **Completed** |
 | **Task 4.8** | Initial FastAPI `/api/v1/` Router Skeletons & Service Stubs | `13` files across `api/v1/`, `services/`, `api/__init__.py`, `services/__init__.py`, `main.py`; `19` OpenAPI paths, `501 NOT_IMPLEMENTED` w/ `X-Request-ID`, `GET /health` `200` | `af0593c` | **Completed** |
-| **Task 4.9** | Next Backend / API Task *(TBD)* | Scope to be confirmed before implementation *(not yet started)* | — | **Not Started** |
+| **Task 4.9** | Backend Contract Hardening, Payload-Shape Validation, ID Guards & Smoke Tests | `44` schema exports, `validate_youtube_url`, `validate_options_for_type`, `PATH_BODY_ID_MISMATCH` `400` guards, `pytest-9.2.0` (`9 passed in 4.51s`) | `1be92f1` | **Completed** |
+
+### Task 4.9 Closure & Follow-Up Notes
+- **Task 4.9 (`1be92f1`, `2027-01-01`, pushed to `origin/master`):** Hardened schemas and `/api/v1/` route contracts and added minimal `pytest` smoke tests (`10 files changed, 466 insertions(+), 9 deletions(-)`): added `DeleteResponse`, `WorkspaceUpdate`, `MaterialUpdate`, `QuizUpdate`, `FlashcardDeckUpdate`, and `FlashcardUpdate` (`44` exports in `app.schemas.__all__`, preserving all `38` prior exports); added `validate_youtube_url` (`http`/`https` YouTube host allowlist) and `validate_options_for_type` (`mcq >= 2`, `true_false` `None` or `2`, `short_answer` `None`); added `error_response()` and `id_mismatch_response()` (`400`, `PATH_BODY_ID_MISMATCH`, `X-Request-ID`) wired into `quizzes.py` (`quiz_id`, `attempt_id`) and `study.py` (`deck_id`); installed `pytest-9.2.0` in gitignored `backend/.venv/`; and added `backend/tests/test_api_and_schemas.py` (**`9 passed in 4.51s`**). Task 4.8 tracking closure recorded in `207d1f6`. **Task 4.9 is Completed.**
+- **Carried-Forward Notes:** `pytest-9.2.0` is installed in `backend/.venv/` only (not yet recorded in `backend/requirements.txt` or a `requirements-dev.txt`); `validate_youtube_url` checks scheme/host allowlist only (not video ID path/query structure or transcript availability, pending `OQ-04`); `QuestionCreate` checks option count only (not whether `correct_answer` matches an option); update/delete routes are not mounted yet (schemas only); all `/api/v1/*` handlers remain `501 NOT_IMPLEMENTED` stubs (no DB queries, auth/RBAC/`OQ-02` middleware, or workspace isolation yet); hitting stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; no live DB connection, Alembic `upgrade`/`downgrade`, or ORM `from_attributes` round-trip yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** and **`OQ-02`** remain **`Open Question`**; regex email validation without `email-validator`; no bound-TCP loopback check (`WinError 10061` in sandbox); offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **Next Step:** **Phase 4 closure / Phase 5 — Task 5.1 *(TBD unless explicitly confirmed)*** (**Not Started**).
 
 ### Task 4.8 Closure & Follow-Up Notes
 - **Task 4.8 (`af0593c`, `2027-01-01`, pushed to `origin/master`):** Added FastAPI `/api/v1/` router skeletons and service-layer stubs wired to `get_db()` and Task 4.7 schemas (`13 files changed, 554 insertions(+)`) across `backend/app/api/v1/` (`__init__.py`, `router.py`, `workspaces.py`, `materials.py`, `quizzes.py`, `study.py`), `backend/app/services/` (`__init__.py`, `workspace_service.py`, `material_service.py`, `quiz_service.py`, `study_service.py`), `backend/app/api/__init__.py`, and `backend/app/main.py`. Verified `19` OpenAPI paths (`18` `/api/v1/*` paths / `19` operations + `GET /health`), `GET /health` `200` `{"status":"ok"}`, and canonical `501 NOT_IMPLEMENTED` stub response w/ echoed `X-Request-ID` via in-process ASGI (`alembic upgrade head` skipped because `DATABASE_URL` is unset). Task 4.7 tracking closure recorded in `6392748`. **Task 4.8 is Completed.**

@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2027-01-01
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.8 Completed; Task 4.9 Not Started)
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.9 Completed; Phase 4 closure / Phase 5 — Task 5.1 TBD Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Task 4.9: Next backend/API task *(TBD)***
+**Phase 4 closure / Phase 5 — Task 5.1 *(TBD unless explicitly confirmed)***
 
-**Status:** **Not Started** *(do not start implementation until instructed)*.
+**Status:** **Not Started** *(do not start Phase 5 implementation until instructed)*.
 
-- **Task 4.9 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.8** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`, closure `6037a90`; `45c73c1`, closure `6392748`; `af0593c`) are **Completed** and pushed to `origin/master`. Task 4.9 scope and execution await explicit instruction.
-- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.8):** Task 4.8 `/api/v1/*` handlers return `501 NOT_IMPLEMENTED` stubs only — no DB queries, auth/RBAC/`OQ-02` middleware, workspace isolation, or path-vs-body ID checks (`quiz_id`, `deck_id`, `attempt_id`) yet; hitting stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; only `GET /health` and `GET /api/v1/workspaces` were invoked via ASGI (`17` other `/api/v1/*` handlers checked via `app.openapi()` only); FastAPI `0.168.5` mounted sub-routers made a naive `app.routes` loop report `0` (use `app.openapi()["paths"]`). Prior carry-forwards remain: Task 4.7 regex email validation without `email-validator`, no live ORM `from_attributes` round-trip or `pytest` suite yet, deferred update/delete and `options_json`/`youtube_url` payload-shape validators; no live DB connection or `upgrade`/`downgrade` run yet (`alembic upgrade head` skipped w/ `DATABASE_URL` unset; **`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `scheduler_algorithm="sm2_baseline"` / `ease_factor=2.5` defaults provisional pending **`OQ-08`**; Phase 9 cross-workspace consistency & revision-version incrementing pending; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 8 `attempt_responses` immutability/cross-workspace checks & Phase 4–5 lifecycle guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
+- **Prerequisite Status:** **Phase 4 — Tasks 4.1–4.9** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`, closure `6037a90`; `45c73c1`, closure `6392748`; `af0593c`, closure `207d1f6`; `1be92f1`) are **Completed** and pushed to `origin/master`. Phase 4 closure or Phase 5 — Task 5.1 scope awaits explicit confirmation.
+- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.9):** `pytest-9.2.0` is installed in `backend/.venv/` only (not yet listed in `backend/requirements.txt` or a `requirements-dev.txt`); `validate_youtube_url` checks `http`/`https` scheme and YouTube host allowlist only (not video ID path/query structure or transcript availability, pending `OQ-04`); `QuestionCreate` checks option count only (not `correct_answer` membership); update/delete routes are not mounted yet (schemas only); `/api/v1/*` handlers remain `501 NOT_IMPLEMENTED` stubs (no DB queries, auth/RBAC/`OQ-02` middleware, or workspace isolation yet); hitting stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; FastAPI `0.168.5` mounted sub-routers make a naive `app.routes` loop report `0` (use `app.openapi()["paths"]`). Prior carry-forwards remain: regex email validation without `email-validator`; no live DB connection, Alembic `upgrade`/`downgrade`, or ORM `from_attributes` round-trip yet (`alembic upgrade head` skipped w/ `DATABASE_URL` unset; **`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** and **`OQ-02`** remain **`Open Question`**; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.9)
+
+**Phase 4 — Task 4.9: Backend contract hardening, payload-shape validation, path-vs-body ID guards, and minimal `pytest` smoke tests** is **Completed**.
+
+- **Delivered scope:** Hardened schemas (`DeleteResponse`, `WorkspaceUpdate`, `MaterialUpdate`, `QuizUpdate`, `FlashcardDeckUpdate`, `FlashcardUpdate` — `44` exports in `app.schemas.__all__`; `validate_youtube_url` and `validate_options_for_type`), added `error_response()` / `id_mismatch_response()` (`400`, `PATH_BODY_ID_MISMATCH`, `X-Request-ID`) wired into `quizzes.py` (`quiz_id`, `attempt_id`) and `study.py` (`deck_id`), installed `pytest-9.2.0` in gitignored `backend/.venv/`, and added `backend/tests/test_api_and_schemas.py` (`9 passed in 4.51s` via in-process ASGI + `get_db` override).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `1be92f1` (`1be92f17b2e06f1c37a4de096cb8362dc00ca959`, `2027-01-01`)
+  - **Commit Message:** `feat(backend): harden schemas, path-body ID guards, and smoke tests (Task 4.9)`
+  - **Committed Scope:** 10 files changed, 466 insertions(+), 9 deletions(-)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `af0593c` (`af0593cac71c67dc72264eb9507a84cd4c36d12e`, `2027-01-01`)
+  - **Commit:** `af0593c` (`af0593cac71c67dc72264eb9507a84cd4c36d12e`, `2027-01-01`; tracking closure `207d1f6`)
   - **Commit Message:** `feat(backend): add /api/v1 router skeletons and service stubs (Task 4.8)`
   - **Committed Scope:** 13 files changed, 554 insertions(+)
 
@@ -503,6 +517,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `1be92f1` — Phase 4, Task 4.9 (contract hardening, `44` schema exports, `validate_youtube_url`/`validate_options_for_type`, `PATH_BODY_ID_MISMATCH` `400` guards, `pytest-9.2.0` smoke suite `9 passed`)
 - `af0593c` — Phase 4, Task 4.8 (`/api/v1/` router skeletons & service stubs wired to `get_db()` and `app.schemas`, `19` OpenAPI paths, `501 NOT_IMPLEMENTED`)
 - `45c73c1` — Phase 4, Task 4.7 (`backend/app/schemas/` Pydantic v2 validation & serialization schemas, `38` symbols, `16`-model ORM alignment `0` mismatches)
 - `2a6d53a` — Phase 4, Task 4.6 (`FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, `LearningEvent` + Alembic `20261231_0003`)

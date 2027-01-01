@@ -45,14 +45,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.6** | `backend/` — Flashcard, Schedule & Learning Event Models | `0.1.0` | `2a6d53a` | Pushed (`origin/master`, `2026-12-31`) |
 | **4.7** | `backend/app/schemas/` — Pydantic v2 Validation & Serialization Schemas | `0.1.0` | `45c73c1` | Pushed (`origin/master`, `2027-01-01`) |
 | **4.8** | `backend/app/` — `/api/v1/` Router Skeletons & Service Stubs | `0.1.0` | `af0593c` | Pushed (`origin/master`, `2027-01-01`) |
+| **4.9** | `backend/` — Contract Hardening, ID Guards & `pytest` Smoke Suite | `0.1.0` | `1be92f1` | Pushed (`origin/master`, `2027-01-01`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.9: Next backend/API task *(TBD)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** and **`OQ-08`** remain **`Open Question`**.)*
+> **Next Planned Step:** **Phase 4 closure / Phase 5 — Task 5.1 *(TBD unless explicitly confirmed)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`**, **`OQ-08`**, and **`OQ-02`** remain **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 1 January 2027 (`2027-01-01`)
+
+- **`1be92f1` — Phase 4, Task 4.9 Completed (Contract Hardening, Payload-Shape Validation, ID Guards & Smoke Tests):**
+  - **Commit Message:** `feat(backend): harden schemas, path-body ID guards, and smoke tests (Task 4.9)` (`10 files changed, 466 insertions(+), 9 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Added `DeleteResponse`, `WorkspaceUpdate`, `MaterialUpdate`, `QuizUpdate`, `FlashcardDeckUpdate`, and `FlashcardUpdate` (`44` exports in `app.schemas.__all__`, preserving all `38` prior exports); added `validate_youtube_url` and `validate_options_for_type`; added `error_response()` and `id_mismatch_response()` (`400`, `PATH_BODY_ID_MISMATCH`, `X-Request-ID`) wired into `quizzes.py` (`quiz_id`, `attempt_id`) and `study.py` (`deck_id`); installed `pytest-9.2.0` in gitignored `backend/.venv/`; and added `backend/tests/test_api_and_schemas.py` (**`9 passed in 4.51s`**). **Task 4.9 is Completed.**
+  - **Carried-Forward Notes:** `pytest-9.2.0` not in `requirements.txt`/dev requirements; `validate_youtube_url` host/scheme-only pending `OQ-04`; `QuestionCreate` option-count-only check; update/delete routes not mounted yet; `501` stubs only (no DB queries, auth/RBAC/`OQ-02` middleware, or workspace isolation yet); `RuntimeError` without DB override/`DATABASE_URL`; regex email validation without `email-validator`; no live DB/Alembic `upgrade`/`downgrade` or ORM `from_attributes` round-trip yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); `OQ-08` and `OQ-02` remain **`Open Question`**; no bound-TCP loopback check (`WinError 10061` in sandbox); offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **`207d1f6` — Task 4.8 Tracking Closure (`af0593c`):** `docs: close Phase 4 Task 4.8 tracking (af0593c)` (`5 files changed, 45 insertions(+), 16 deletions(-)`; pushed to `origin/master`).
 
 - **`af0593c` — Phase 4, Task 4.8 Completed (`/api/v1/` Router Skeletons & Service Stubs):**
   - **Commit Message:** `feat(backend): add /api/v1 router skeletons and service stubs (Task 4.8)` (`13 files changed, 554 insertions(+)`; pushed to `origin/master`).
