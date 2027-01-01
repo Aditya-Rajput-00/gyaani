@@ -43,12 +43,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.4** | `backend/` — Core ORM Models & Initial Migration | `0.1.0` | `e1ed080` | Pushed (`origin/master`, `2026-12-30`) |
 | **4.5** | `backend/` — Quiz, Question, Attempt & Response Models | `0.1.0` | `d43f130` | Pushed (`origin/master`, `2026-12-31`) |
 | **4.6** | `backend/` — Flashcard, Schedule & Learning Event Models | `0.1.0` | `2a6d53a` | Pushed (`origin/master`, `2026-12-31`) |
+| **4.7** | `backend/app/schemas/` — Pydantic v2 Validation & Serialization Schemas | `0.1.0` | `45c73c1` | Pushed (`origin/master`, `2027-01-01`) |
 
-> **Next Planned Task:** **Phase 4 — Task 4.7: Next backend/API task *(TBD)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** remains **`Open Question`**.)*
+> **Next Planned Task:** **Phase 4 — Task 4.8: Next backend/API task *(TBD)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-03`** and **`OQ-08`** remain **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
+
+### 1 January 2027 (`2027-01-01`)
+
+- **`45c73c1` — Phase 4, Task 4.7 Completed (Pydantic v2 Data Models & Validation Schemas):**
+  - **Commit Message:** `feat(backend): add Pydantic v2 validation and serialization schemas (Task 4.7)` (`6 files changed, 571 insertions(+)`; pushed to `origin/master`).
+  - **Scope:** Added 6 Pydantic v2 schema modules under `backend/app/schemas/` (`__init__.py`, `common.py`, `auth_workspace.py`, `material_job.py`, `quiz.py`, `study.py`) exporting `38` symbols aligned with `/api/v1/` `snake_case` contracts and Tasks 4.4–4.6 ORM models (`16`-model ORM alignment check with `0` mismatches; `8` negative validation checks passed; valid payload checks passed; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). **Task 4.7 is Completed.**
+  - **Carried-Forward Notes:** Regex email validation without `email-validator`; no live ORM `from_attributes` round-trip or `pytest` suite yet; no bound-TCP loopback check (`WinError 10061` in sandbox); deferred update/delete schemas and `options_json`/`youtube_url` payload-shape validators; no live DB connection or `upgrade`/`downgrade` run yet (`OQ-03` remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); `OQ-08` SR defaults provisional; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **`6037a90` — Task 4.6 Tracking Closure (`2a6d53a`):** Task 4.6 tracking closure commit pushed to `origin/master` prior to Task 4.7.
 
 ### 31 December 2026 (`2026-12-31`)
 

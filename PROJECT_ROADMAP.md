@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2026-12-31
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.6 Completed; Task 4.7 Not Started)
+**Last Updated:** 2027-01-01
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.7 Completed; Task 4.8 Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,7 +25,7 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.6 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`); Task 4.7 next *(Not Started)* |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.7 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`); Task 4.8 next *(Not Started)* |
 | **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
@@ -310,7 +310,13 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 | **Task 4.4** | Users, Materials, Processing Jobs & Source-Reference Tables | 7 SQLAlchemy 2.x models (`user.py`, `workspace.py`, `material.py`, `job.py`) exported via `app.db.models`/`Base`; initial Alembic migration `20261230_0001_task_4_4_core_tables.py` *(no locked `pgvector` dimension; **`OQ-03`** open)* | `e1ed080` | **Completed** |
 | **Task 4.5** | Quizzes, Questions, Attempts & Answer Tables | `Quiz`, `Question`, `QuizAttempt`, `AttemptResponse` (`models/quiz.py`), provenance check blocking `ai_generated`/`student_created` PYQ claims (`MVP-052`), `ON DELETE SET NULL` attribution, immutable snapshots; Alembic `20261230_0002_task_4_5_quiz_tables.py` | `d43f130` | **Completed** |
 | **Task 4.6** | Flashcards, Revision Schedules & Learning Events Tables | `FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, `LearningEvent` (`models/study.py`), stable `flashcard_id` history, private schedules/events; Alembic `20261231_0003_task_4_6_flashcard_schedule_event_tables.py` | `2a6d53a` | **Completed** |
-| **Task 4.7** | Next Backend / API Task *(TBD)* | Scope to be confirmed before implementation *(not yet started)* | — | **Not Started** |
+| **Task 4.7** | Pydantic v2 Data Models & Validation Schemas | 6 files under `backend/app/schemas/` exporting `38` symbols, `16`-model ORM alignment (`0` mismatches), provenance & unchecked consent defaults | `45c73c1` | **Completed** |
+| **Task 4.8** | Next Backend / API Task *(TBD)* | Scope to be confirmed before implementation *(not yet started)* | — | **Not Started** |
+
+### Task 4.7 Closure & Follow-Up Notes
+- **Task 4.7 (`45c73c1`, `2027-01-01`, pushed to `origin/master`):** Added 6 Pydantic v2 schema modules under `backend/app/schemas/` (`__init__.py`, `common.py`, `auth_workspace.py`, `material_job.py`, `quiz.py`, `study.py`) exporting `38` symbols aligned with `/api/v1/` `snake_case` contracts and Tasks 4.4–4.6 ORM models (`6 files changed, 571 insertions(+)`; `16`-model ORM alignment check with `0` mismatches; `8` negative validation checks passed; valid payload checks passed; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). Task 4.6 tracking closure recorded in `6037a90`. **Task 4.7 is Completed.**
+- **Carried-Forward Notes:** Regex email validation without `email-validator`; no live ORM `from_attributes` round-trip or `pytest` suite yet; no bound-TCP loopback check (`WinError 10061` in sandbox); update/delete schemas and stricter payload-shape validators (`options_json` per `question_type`, `youtube_url` format) deferred until corresponding API routes. Prior Phase 4 carry-forwards remain: no live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** SR defaults provisional; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **Next Task:** **Phase 4 — Task 4.8: Next backend/API task *(TBD)*** (**Not Started**).
 
 ### Task 4.6 Closure & Follow-Up Notes
 - **Task 4.6 (`2a6d53a`, `2026-12-31`, pushed to `origin/master`):** Added `FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, and `LearningEvent` in `backend/app/db/models/study.py`, exported via `backend/app/db/models/__init__.py`, and added Alembic revision `backend/migrations/versions/20261231_0003_task_4_6_flashcard_schedule_event_tables.py` chaining off `20261230_0002` (`3 files changed, 495 insertions(+)`; `16` tables on `Base.metadata`; `alembic heads` -> `20261231_0003 (head)`; full offline PostgreSQL upgrade SQL rendered; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI). **Task 4.6 is Completed.**

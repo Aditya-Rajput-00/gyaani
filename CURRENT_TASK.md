@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
-**Last Updated:** 2026-12-31
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.6 Completed; Task 4.7 Not Started)
+**Last Updated:** 2027-01-01
+**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.7 Completed; Task 4.8 Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 4 — Task 4.7: Next backend/API task *(TBD)***
+**Phase 4 — Task 4.8: Next backend/API task *(TBD)***
 
 **Status:** **Not Started** *(do not start implementation until instructed)*.
 
-- **Task 4.7 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.6** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`) are **Completed** and pushed to `origin/master`. Task 4.7 scope and execution await explicit instruction.
-- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.6):** No live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `scheduler_algorithm="sm2_baseline"` / `ease_factor=2.5` defaults provisional pending **`OQ-08`**; Phase 9 cross-workspace consistency & revision-version incrementing pending; `uq_learning_events_user_client_id` allows multiple `NULL` `client_event_id` rows (and `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows — partial unique index note); Phase 8 `attempt_responses` immutability/cross-workspace checks & Phase 4–5 lifecycle guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
+- **Task 4.8 Prerequisite Status:** **Phase 4 — Tasks 4.1–4.7** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`, closure `6037a90`; `45c73c1`) are **Completed** and pushed to `origin/master`. Task 4.8 scope and execution await explicit instruction.
+- **Phase 4 Carry-Forward Notes (from Tasks 4.1–4.7):** Task 4.7 uses regex email validation without `email-validator`, has no live ORM `from_attributes` round-trip or `pytest` suite yet, and defers update/delete schemas plus `options_json`/`youtube_url` payload-shape validators until API routes are built. Prior carry-forwards remain: no live DB connection or `upgrade`/`downgrade` run yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `scheduler_algorithm="sm2_baseline"` / `ease_factor=2.5` defaults provisional pending **`OQ-08`**; Phase 9 cross-workspace consistency & revision-version incrementing pending; `uq_learning_events_user_client_id` allows multiple `NULL` `client_event_id` rows (and `uq_attempt_responses_attempt_question` allows multiple `NULL` `question_id` rows — partial unique index note); Phase 8 `attempt_responses` immutability/cross-workspace checks & Phase 4–5 lifecycle guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 4.7)
+
+**Phase 4 — Task 4.7: Pydantic v2 data models and validation schemas** is **Completed**.
+
+- **Delivered scope:** Created 6 Pydantic v2 schema modules under `backend/app/schemas/` (`__init__.py`, `common.py`, `auth_workspace.py`, `material_job.py`, `quiz.py`, `study.py`) exporting `38` symbols aligned with `/api/v1/` `snake_case` contracts and Tasks 4.4–4.6 ORM models (`SchemaBase` w/ `from_attributes=True`, canonical `ApiSuccessResponse[T]`/`ApiErrorResponse` envelopes w/ `request_id`, unchecked consent defaults `ai_training_opt_in=False` & `leaderboard_opt_in=False`, owner `can_comment=True`, PYQ provenance verification, `correct_count <= total_questions`, provisional `OQ-08` SR defaults; `16`-model ORM alignment check with `0` mismatches; `8` negative validation checks passed; `GET /health` verified `200` `{"status":"ok"}` via in-process ASGI).
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `45c73c1` (`45c73c1762d47f0553d75d69a4f8de1293bdc2cd`, `2027-01-01`)
+  - **Commit Message:** `feat(backend): add Pydantic v2 validation and serialization schemas (Task 4.7)`
+  - **Committed Scope:** 6 files changed, 571 insertions(+)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `2a6d53a` (`2a6d53a1071b16e84b27914adc39c68a46da892e`, `2026-12-31`)
+  - **Commit:** `2a6d53a` (`2a6d53a1071b16e84b27914adc39c68a46da892e`, `2026-12-31`; tracking closure `6037a90`)
   - **Commit Message:** `feat(backend): add flashcard, revision schedule, and learning event models (Task 4.6)`
   - **Committed Scope:** 3 files changed, 495 insertions(+)
 
@@ -475,6 +489,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `45c73c1` — Phase 4, Task 4.7 (`backend/app/schemas/` Pydantic v2 validation & serialization schemas, `38` symbols, `16`-model ORM alignment `0` mismatches)
 - `2a6d53a` — Phase 4, Task 4.6 (`FlashcardDeck`, `Flashcard`, `FlashcardRevision`, `RevisionSchedule`, `LearningEvent` + Alembic `20261231_0003`)
 - `d43f130` — Phase 4, Task 4.5 (`Quiz`, `Question`, `QuizAttempt`, `AttemptResponse` + Alembic `20261230_0002_task_4_5_quiz_tables.py`)
 - `e1ed080` — Phase 4, Task 4.4 (7 SQLAlchemy 2.x core models + Alembic `20261230_0001_task_4_4_core_tables.py`)
