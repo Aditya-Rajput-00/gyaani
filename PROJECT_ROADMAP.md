@@ -1,8 +1,8 @@
 # Project Roadmap: Gyaani (ज्ञानी)
 
 **Tagline:** *Learn Smarter. Remember Better.*
-**Last Updated:** 2027-01-01
-**Current Phase:** Phase 4 — Backend & Database (Tasks 4.1–4.9 Completed; Phase 4 closure / Phase 5 — Task 5.1 TBD Not Started)
+**Last Updated:** 2027-01-02
+**Current Phase:** Phase 5 — Authentication & User Management (Task 5.1 Completed; Task 5.2 TBD Not Started)
 **Overall Phase 1 Progress:** 10/10 tasks Completed
 
 ---
@@ -25,8 +25,8 @@
 | **Phase 1** | Product Planning & Architecture | **Completed** | 10/10 Completed |
 | **Phase 2** | UI/UX & Design System | **Completed** | 11/11 Completed |
 | **Phase 3** | Project Foundation & Frontend | **Completed** | 8/8 Completed *(live browser QA deferred)* |
-| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.9 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`, `af0593c`, `1be92f1`); Phase 4 closure / Phase 5 — Task 5.1 TBD *(Not Started)* |
-| **Phase 5** | Authentication & User Management | **Not Started** | Pending planning & foundation |
+| **Phase 4** | Backend & Database | **In Progress** | Tasks 4.1–4.9 Completed (`9a0642b`, `b7608de`, `d0f7f1c`, `e1ed080`, `d43f130`, `2a6d53a`, `45c73c1`, `af0593c`, `1be92f1`); formal closure pending |
+| **Phase 5** | Authentication & User Management | **In Progress** | Task 5.1 Completed (`b870c58`); Task 5.2 TBD *(Not Started)* |
 | **Phase 6** | Document & YouTube Processing | **Not Started** | Pending planning & foundation |
 | **Phase 7** | Core AI Learning Engine | **Not Started** | Pending planning & foundation |
 | **Phase 8** | Interactive Learning Features | **Not Started** | Pending planning & foundation |
@@ -317,7 +317,7 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 ### Task 4.9 Closure & Follow-Up Notes
 - **Task 4.9 (`1be92f1`, `2027-01-01`, pushed to `origin/master`):** Hardened schemas and `/api/v1/` route contracts and added minimal `pytest` smoke tests (`10 files changed, 466 insertions(+), 9 deletions(-)`): added `DeleteResponse`, `WorkspaceUpdate`, `MaterialUpdate`, `QuizUpdate`, `FlashcardDeckUpdate`, and `FlashcardUpdate` (`44` exports in `app.schemas.__all__`, preserving all `38` prior exports); added `validate_youtube_url` (`http`/`https` YouTube host allowlist) and `validate_options_for_type` (`mcq >= 2`, `true_false` `None` or `2`, `short_answer` `None`); added `error_response()` and `id_mismatch_response()` (`400`, `PATH_BODY_ID_MISMATCH`, `X-Request-ID`) wired into `quizzes.py` (`quiz_id`, `attempt_id`) and `study.py` (`deck_id`); installed `pytest-9.2.0` in gitignored `backend/.venv/`; and added `backend/tests/test_api_and_schemas.py` (**`9 passed in 4.51s`**). Task 4.8 tracking closure recorded in `207d1f6`. **Task 4.9 is Completed.**
 - **Carried-Forward Notes:** `pytest-9.2.0` is installed in `backend/.venv/` only (not yet recorded in `backend/requirements.txt` or a `requirements-dev.txt`); `validate_youtube_url` checks scheme/host allowlist only (not video ID path/query structure or transcript availability, pending `OQ-04`); `QuestionCreate` checks option count only (not whether `correct_answer` matches an option); update/delete routes are not mounted yet (schemas only); all `/api/v1/*` handlers remain `501 NOT_IMPLEMENTED` stubs (no DB queries, auth/RBAC/`OQ-02` middleware, or workspace isolation yet); hitting stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; no live DB connection, Alembic `upgrade`/`downgrade`, or ORM `from_attributes` round-trip yet (**`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** and **`OQ-02`** remain **`Open Question`**; regex email validation without `email-validator`; no bound-TCP loopback check (`WinError 10061` in sandbox); offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
-- **Next Step:** **Phase 4 closure / Phase 5 — Task 5.1 *(TBD unless explicitly confirmed)*** (**Not Started**).
+- **Next Step:** **Phase 5 — Task 5.1 (`b870c58`)** subsequently completed; **Task 5.2 *(TBD unless explicitly confirmed)*** is **Not Started**.
 
 ### Task 4.8 Closure & Follow-Up Notes
 - **Task 4.8 (`af0593c`, `2027-01-01`, pushed to `origin/master`):** Added FastAPI `/api/v1/` router skeletons and service-layer stubs wired to `get_db()` and Task 4.7 schemas (`13 files changed, 554 insertions(+)`) across `backend/app/api/v1/` (`__init__.py`, `router.py`, `workspaces.py`, `materials.py`, `quizzes.py`, `study.py`), `backend/app/services/` (`__init__.py`, `workspace_service.py`, `material_service.py`, `quiz_service.py`, `study_service.py`), `backend/app/api/__init__.py`, and `backend/app/main.py`. Verified `19` OpenAPI paths (`18` `/api/v1/*` paths / `19` operations + `GET /health`), `GET /health` `200` `{"status":"ok"}`, and canonical `501 NOT_IMPLEMENTED` stub response w/ echoed `X-Request-ID` via in-process ASGI (`alembic upgrade head` skipped because `DATABASE_URL` is unset). Task 4.7 tracking closure recorded in `6392748`. **Task 4.8 is Completed.**
@@ -361,6 +361,19 @@ The task and its tracking updates were committed and pushed to `origin/master` (
 
 ---
 
-## Phases 5–14: Upcoming Phases (Pending Task Planning)
+## Phase 5: Authentication & User Management (Initial Status)
 
-Detailed task breakdowns for Phases 5 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.
+| Task | Description | Core Scope & Key Guardrails | Deliverable / Commit | Status |
+| :--- | :--- | :--- | :---: | :--- |
+| **Task 5.1** | Authentication & User Management Foundation | `backend/app/core/security.py` (stdlib `hashlib.scrypt` placeholder, token/session dataclasses, Bearer/CSRF/cookie extractors), `schemas/auth.py` + `schemas/__init__.py` (`44` → `48` exports, `ai_training_opt_in=False`, `leaderboard_opt_in=False`), `services/auth_service.py` stubs, `api/v1/auth.py` (`6` routes, `18` → `24` `/api/v1` paths / `25` total, `501 NOT_IMPLEMENTED` w/ `X-Request-ID`), mounted in `api/v1/router.py` | `b870c58` | **Completed** |
+
+### Task 5.1 Closure & Follow-Up Notes
+- **Task 5.1 (`b870c58`, `b870c5811da00725d8ec0dbfa3f57b0e6b0871c4`, `2027-01-02`, pushed to `origin/master`):** Added the vendor-neutral authentication and user-management foundation inside `backend/app/` (`6 files changed, 399 insertions(+), 1 deletion(-)`): `backend/app/core/security.py`, `backend/app/schemas/auth.py`, `backend/app/schemas/__init__.py` (`44` → `48` exports), `backend/app/services/auth_service.py`, `backend/app/api/v1/auth.py` (`POST /register`, `POST /login`, `POST /refresh`, `POST /logout`, `POST /logout-all`, `GET /me`; `18` → `24` `/api/v1` paths, `25` total), and `backend/app/api/v1/router.py`. Verified `GET /health` `200` `{"status":"ok"}` and `SELF_CHECK: OK` via in-process ASGI. Task 4.9 tracking closure recorded in `eeff15e`. **Task 5.1 is Completed.**
+- **Carried-Forward Notes:** All 6 `/api/v1/auth/*` endpoints remain `501 NOT_IMPLEMENTED` stubs (no real token signing, CSRF/Origin enforcement, `token_family_id` persistence, rate limiting, or password-hash storage yet); calling stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; stdlib `hashlib.scrypt` is a provisional placeholder pending **`OQ-02`** (**`Open Question`**); password length bounds (`8..128`) are provisional pending **`SEC-OQ-03`** (**`Open Question`**); `backend/tests/test_api_and_schemas.py` has 2 expected count-assertion failures (`18` → `24` v1 paths, `44` → `48` schema exports) pending test updates (`2 failed, 7 passed in 5.21s`); Google OAuth start/callback and password-reset endpoints/schemas remain deferred pending `OQ-02` / `SEC-OQ-03`. Prior Phase 4 carry-forwards remain: `pytest-9.2.0` not in `requirements.txt`/dev requirements; `validate_youtube_url` host/scheme-only pending `OQ-04`; `QuestionCreate` option-count-only check; update/delete routes not mounted yet; regex email validation without `email-validator`; no live DB, Alembic `upgrade`/`downgrade`, ORM `from_attributes` round-trip, or TCP loopback check (`WinError 10061` in sandbox) run yet (**`OQ-03`** and **`OQ-08`** remain **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **Next Task:** **Phase 5 — Task 5.2 *(next auth/user-management task, TBD unless explicitly confirmed)*** (**Not Started**).
+
+---
+
+## Phases 6–14: Upcoming Phases (Pending Task Planning)
+
+Detailed task breakdowns for Phases 6 through 14 have not yet been planned and remain **Not Started**. Per `MVP_SCOPE.md`, internal development across later phases may occur incrementally, but public Day-One launch is gated until all finalized MVP requirements are implemented, tested, secured, and verified.
