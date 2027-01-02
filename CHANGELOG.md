@@ -47,14 +47,21 @@ All notable verified documentation and planning milestones for **Gyaani** are re
 | **4.8** | `backend/app/` — `/api/v1/` Router Skeletons & Service Stubs | `0.1.0` | `af0593c` | Pushed (`origin/master`, `2027-01-01`) |
 | **4.9** | `backend/` — Contract Hardening, ID Guards & `pytest` Smoke Suite | `0.1.0` | `1be92f1` | Pushed (`origin/master`, `2027-01-01`) |
 | **5.1** | `backend/app/` — Authentication & User Management Foundation | `0.1.0` | `b870c58` | Pushed (`origin/master`, `2027-01-02`) |
+| **5.2** | `backend/tests/` — Smoke Count Sync & Auth Foundation Tests | `0.1.0` | `adb43ba` | Pushed (`origin/master`, `2027-01-02`) |
 
-> **Next Planned Step:** **Phase 5 — Task 5.2 *(next auth/user-management task, TBD unless explicitly confirmed)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-02`**, **`OQ-03`**, **`OQ-08`**, and **`SEC-OQ-03`** remain **`Open Question`**.)*
+> **Next Planned Step:** **Phase 5 — Task 5.3 *(TBD unless explicitly confirmed)*** is **Not Started**. *(PostgreSQL + `pgvector` + FTS remains **`Proposed`**; **`OQ-02`**, **`OQ-03`**, **`OQ-08`**, and **`SEC-OQ-03`** remain **`Open Question`**.)*
 
 ---
 
 ## Committed History (`origin/master`)
 
 ### 2 January 2027 (`2027-01-02`)
+
+- **`adb43ba` — Phase 5, Task 5.2 Completed (Smoke Test Count Sync & Auth Foundation Tests):**
+  - **Commit Message:** `test(backend): sync OpenAPI/schema counts and add auth foundation tests (Task 5.2)` (`adb43ba88bc5b64b744514909747db53fdd73016`; `2 files changed, 285 insertions(+), 3 deletions(-)`; pushed to `origin/master`).
+  - **Scope:** Updated `backend/tests/test_api_and_schemas.py` (`18` → `24` `/api/v1` paths, `19` → `25` total OpenAPI paths, `44` → `48` `app.schemas.__all__` exports) and added `backend/tests/test_auth_foundation.py` covering `security.py` hashing/verification & malformed-hash rejections, Bearer/CSRF/refresh-cookie/session-header extraction, `SessionTokens` masked `__repr__` & `TokenClaims` defaults, `auth.py` schema validation & `False` consent defaults, and all 6 `/api/v1/auth/*` routes returning `501 NOT_IMPLEMENTED` w/ echoed/generated `X-Request-ID`. Verified **`39 passed in 8.94s`**. **Task 5.2 is Completed.**
+  - **Carried-Forward Notes:** All 6 `/api/v1/auth/*` routes remain `501 NOT_IMPLEMENTED` stubs (no real token signing, CSRF/Origin enforcement, `token_family_id` persistence, rate limiting, or password-hash storage yet); calling stub routes without `get_db` override or `DATABASE_URL` raises `RuntimeError`; `_asgi_request` is duplicated locally in `test_auth_foundation.py` (no shared `conftest.py` yet); no live DB, Alembic `upgrade`/`downgrade`, TCP loopback (`WinError 10061` in sandbox), or HTTP `422` ASGI check run; `pytest-9.2.0` remains in `backend/.venv/` only (not in `requirements.txt`/dev requirements); stdlib `hashlib.scrypt` is provisional pending **`OQ-02`** (**`Open Question`**); password length bounds (`8..128`) are provisional pending **`SEC-OQ-03`** (**`Open Question`**); Google OAuth start/callback and password-reset endpoints/schemas remain deferred pending `OQ-02` / `SEC-OQ-03`. Prior Phase 4 carry-forwards remain: `validate_youtube_url` host/scheme-only pending `OQ-04`; `QuestionCreate` option-count-only check; update/delete routes not mounted yet; regex email validation without `email-validator`; no ORM `from_attributes` round-trip run yet (**`OQ-03`** and **`OQ-08`** remain **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `requirements.txt` unpinned; no `.env` loader yet.
+- **`3df1a01` — Task 5.1 Tracking Closure (`b870c58`):** `docs: close Phase 5 Task 5.1 tracking (b870c58)` (`5 files changed, 63 insertions(+), 25 deletions(-)`; pushed to `origin/master`).
 
 - **`b870c58` — Phase 5, Task 5.1 Completed (Authentication & User Management Foundation):**
   - **Commit Message:** `feat(backend): add auth and user management foundation (Task 5.1)` (`b870c5811da00725d8ec0dbfa3f57b0e6b0871c4`; `6 files changed, 399 insertions(+), 1 deletion(-)`; pushed to `origin/master`).

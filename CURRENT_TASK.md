@@ -1,20 +1,34 @@
 # Current Task: Gyaani (ज्ञानी)
 
 **Last Updated:** 2027-01-02
-**Current Phase:** Phase 5 — Authentication & User Management (Task 5.1 Completed; Task 5.2 TBD Not Started)
+**Current Phase:** Phase 5 — Authentication & User Management (Tasks 5.1–5.2 Completed; Task 5.3 TBD Not Started)
 
 ---
 
 ## Active / Next Task (Not Started)
 
-**Phase 5 — Task 5.2 *(next auth/user-management task, TBD unless explicitly confirmed)***
+**Phase 5 — Task 5.3 *(next auth/user-management task, TBD unless explicitly confirmed)***
 
-**Status:** **Not Started** *(do not start Task 5.2 implementation until instructed)*.
+**Status:** **Not Started** *(do not start Task 5.3 implementation until instructed)*.
 
-- **Prerequisite Status:** **Phase 4 — Tasks 4.1–4.9** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`, closure `6037a90`; `45c73c1`, closure `6392748`; `af0593c`, closure `207d1f6`; `1be92f1`, closure `eeff15e`) and **Phase 5 — Task 5.1** (`b870c58`, `2027-01-02`) are **Completed** and pushed to `origin/master` *(formal Phase 4 closure pending)*. Task 5.2 scope awaits explicit confirmation.
-- **Task 5.1 & Phase 4 Carry-Forward Notes:** All 6 `/api/v1/auth/*` endpoints remain `501 NOT_IMPLEMENTED` stubs (no real token signing, CSRF/Origin enforcement, `token_family_id` persistence, rate limiting, or password-hash storage yet); calling stub routes without overriding `get_db()` or setting `DATABASE_URL` raises `RuntimeError`; stdlib `hashlib.scrypt` is a provisional placeholder pending **`OQ-02`** (**`Open Question`**); password length bounds (`8..128`) are provisional pending **`SEC-OQ-03`** (**`Open Question`**); `backend/tests/test_api_and_schemas.py` has 2 expected count-assertion failures (`18` → `24` v1 paths, `44` → `48` schema exports) pending test updates (`2 failed, 7 passed in 5.21s`); Google OAuth start/callback and password-reset endpoints/schemas remain deferred pending `OQ-02` / `SEC-OQ-03`. Prior Phase 4 carry-forwards remain: `pytest-9.2.0` is installed in `backend/.venv/` only (not yet listed in `backend/requirements.txt` or a `requirements-dev.txt`); `validate_youtube_url` checks `http`/`https` scheme and YouTube host allowlist only (not video ID path/query structure or transcript availability, pending `OQ-04`); `QuestionCreate` checks option count only (not `correct_answer` membership); update/delete routes are not mounted yet (schemas only); FastAPI `0.168.5` mounted sub-routers make a naive `app.routes` loop report `0` (use `app.openapi()["paths"]`); regex email validation without `email-validator`; no live DB connection, Alembic `upgrade`/`downgrade`, or ORM `from_attributes` round-trip yet (`alembic upgrade head` skipped w/ `DATABASE_URL` unset; **`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** remains **`Open Question`**; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet); live TCP loopback verification (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox) pending on host.
+- **Prerequisite Status:** **Phase 4 — Tasks 4.1–4.9** (`9a0642b`, closure `cc3b9c8`; `b7608de`, closure `6c6f42d`; `d0f7f1c`, closure `7c00e40`; `e1ed080`, closure `174be48`; `d43f130`, closure `a53aee4`; `2a6d53a`, closure `6037a90`; `45c73c1`, closure `6392748`; `af0593c`, closure `207d1f6`; `1be92f1`, closure `eeff15e`) and **Phase 5 — Tasks 5.1–5.2** (`b870c58`, closure `3df1a01`; `adb43ba`, `2027-01-02`) are **Completed** and pushed to `origin/master` *(formal Phase 4 closure pending)*. Next Phase 5 task scope awaits explicit confirmation.
+- **Task 5.2, Task 5.1 & Phase 4 Carry-Forward Notes:** All 6 `/api/v1/auth/*` endpoints remain `501 NOT_IMPLEMENTED` stubs (no real token signing, CSRF/Origin enforcement, `token_family_id` persistence, rate limiting, or password-hash storage yet); calling stub routes without `get_db` override or `DATABASE_URL` raises `RuntimeError`; `_asgi_request` is duplicated locally in `backend/tests/test_auth_foundation.py` (no shared `conftest.py` yet); no live DB, Alembic `upgrade`/`downgrade`, TCP loopback (`http://127.0.0.1:8019/health` hit `WinError 10061` in sandbox), or HTTP `422` ASGI check run; `pytest-9.2.0` remains in `backend/.venv/` only (not yet listed in `backend/requirements.txt` or a `requirements-dev.txt`); stdlib `hashlib.scrypt` is a provisional placeholder pending **`OQ-02`** (**`Open Question`**); password length bounds (`8..128`) are provisional pending **`SEC-OQ-03`** (**`Open Question`**); Google OAuth start/callback and password-reset endpoints/schemas remain deferred pending `OQ-02` / `SEC-OQ-03`. Prior Phase 4 carry-forwards remain: `validate_youtube_url` checks `http`/`https` scheme and YouTube host allowlist only (not video ID path/query structure or transcript availability, pending `OQ-04`); `QuestionCreate` checks option count only (not `correct_answer` membership); update/delete routes are not mounted yet (schemas only); FastAPI `0.168.5` mounted sub-routers make a naive `app.routes` loop report `0` (use `app.openapi()["paths"]`); regex email validation without `email-validator`; no ORM `from_attributes` round-trip run yet (`alembic upgrade head` skipped w/ `DATABASE_URL` unset; **`OQ-03`** remains **`Open Question`**; PostgreSQL + `pgvector` + FTS remains **`Proposed`** w/ no locked `pgvector` dimension); **`OQ-08`** remains **`Open Question`**; offline `downgrade --sql` not executed; `uq_learning_events_user_client_id` / `uq_attempt_responses_attempt_question` allow multiple `NULL` keys; Phase 4–5/8/9 service-layer guards pending; `backend/requirements.txt` unpinned; `get_settings()` reads process env vars directly (no `.env` loader yet).
 - **Deferred / Pending Manual Verification (from Phase 3):** Live browser checks (`320px`/`768px`/`1024px`/`400%` zoom, 4 themes rendered live, screen reader, `Drawer`/`BottomSheet`/`ConfirmDialog` focus handling), unit/component tests, bundled fonts (`Inter`/`Noto Sans`/`Noto Sans Devanagari`/`JetBrains Mono`), OS `prefers-color-scheme` auto-sync, mock-only screen state (only `theme`/`textScale` persist), and open placeholders (`OQ-10`/`MVP-UNR-08`, `TU-OQ-06`, `SEC-OQ-03`, `OQ-02`). `PreferencesContext.tsx` retains its standard React Fast Refresh `eslint-disable` comment.
 - **Dev Guardrails Active (`32ef893`):** Workspace `ponytail` skills (`.agents/skills/`) + [AGENTS.md](file:///d:/Project/gyaani/AGENTS.md) (`full` default, surgical changes, Gyaani requirements/WCAG/security override shortcuts).
+
+---
+
+## Closed Task (Task 5.2)
+
+**Phase 5 — Task 5.2: Update Phase 4 smoke test counts and add auth foundation unit/ASGI tests** is **Completed**.
+
+- **Delivered scope:** Updated `backend/tests/test_api_and_schemas.py` (`18` → `24` `/api/v1` paths, `19` → `25` total OpenAPI paths, `44` → `48` `app.schemas.__all__` exports) and added `backend/tests/test_auth_foundation.py` (unit + in-process ASGI tests covering `security.py` hashing/verification & 10 malformed/non-canonical/oversized-memory hash rejections, Bearer/CSRF/refresh-cookie/session-header extraction, `SessionTokens` masked `__repr__` & `TokenClaims` defaults, `auth.py` schema validation & `False` consent defaults, and all 6 `/api/v1/auth/*` routes returning `501 NOT_IMPLEMENTED` w/ echoed/generated `X-Request-ID` via `get_db` override). Verified **`39 passed in 8.94s`**.
+- **Verified Git Details:**
+  - **Branch:** `master`
+  - **Remote:** `origin/master` (Push successful)
+  - **Commit:** `adb43ba` (`adb43ba88bc5b64b744514909747db53fdd73016`, `2027-01-02`)
+  - **Commit Message:** `test(backend): sync OpenAPI/schema counts and add auth foundation tests (Task 5.2)`
+  - **Committed Scope:** 2 files changed, 285 insertions(+), 3 deletions(-)
 
 ---
 
@@ -26,7 +40,7 @@
 - **Verified Git Details:**
   - **Branch:** `master`
   - **Remote:** `origin/master` (Push successful)
-  - **Commit:** `b870c58` (`b870c5811da00725d8ec0dbfa3f57b0e6b0871c4`, `2027-01-02`)
+  - **Commit:** `b870c58` (`b870c5811da00725d8ec0dbfa3f57b0e6b0871c4`, `2027-01-02`; tracking closure `3df1a01`)
   - **Commit Message:** `feat(backend): add auth and user management foundation (Task 5.1)`
   - **Committed Scope:** 6 files changed, 399 insertions(+), 1 deletion(-)
 
@@ -531,6 +545,7 @@
 
 ## Git History Summary (`origin/master`)
 
+- `adb43ba` — Phase 5, Task 5.2 (synced `test_api_and_schemas.py` counts to `24`/`25`/`48` + added `test_auth_foundation.py`; `39 passed in 8.94s`)
 - `b870c58` — Phase 5, Task 5.1 (auth foundation: `core/security.py`, `schemas/auth.py` + `48` exports, `services/auth_service.py`, `6` `/api/v1/auth/*` `501` stubs, `24` `/api/v1` / `25` total paths, `GET /health` `200`, `SELF_CHECK: OK`)
 - `1be92f1` — Phase 4, Task 4.9 (contract hardening, `44` schema exports, `validate_youtube_url`/`validate_options_for_type`, `PATH_BODY_ID_MISMATCH` `400` guards, `pytest-9.2.0` smoke suite `9 passed`)
 - `af0593c` — Phase 4, Task 4.8 (`/api/v1/` router skeletons & service stubs wired to `get_db()` and `app.schemas`, `19` OpenAPI paths, `501 NOT_IMPLEMENTED`)
