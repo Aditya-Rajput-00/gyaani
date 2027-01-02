@@ -82,8 +82,8 @@ def test_openapi_paths_count():
     paths = app.openapi()["paths"]
     v1_paths = [p for p in paths if p.startswith("/api/v1")]
     assert "/health" in paths
-    assert len(v1_paths) == 18
-    assert len(paths) == 19
+    assert len(v1_paths) == 24
+    assert len(paths) == 25
 
 
 def test_stub_returns_501_with_request_id(override_db):
@@ -329,7 +329,7 @@ def test_youtube_url_validation():
 
 
 def test_new_update_and_delete_schemas_and_exports():
-    assert len(schemas.__all__) == 44
+    assert len(schemas.__all__) == 48
     ws_upd = schemas.WorkspaceUpdate(title="Updated Title")
     mat_upd = schemas.MaterialUpdate(output_language="hi")
     quiz_upd = schemas.QuizUpdate(difficulty="hard")
