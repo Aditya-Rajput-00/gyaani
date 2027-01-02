@@ -1,3 +1,9 @@
+from app.schemas.auth import (
+    AuthLoginRequest,
+    AuthRegisterRequest,
+    AuthSessionResponse,
+    CurrentUserProfile,
+)
 from app.schemas.auth_workspace import (
     UserCreate,
     UserRead,
@@ -66,6 +72,10 @@ __all__ = [
     "JobStatus",
     "WorkspaceRole",
     "StudentSegment",
+    "AuthRegisterRequest",
+    "AuthLoginRequest",
+    "AuthSessionResponse",
+    "CurrentUserProfile",
     "UserCreate",
     "UserRead",
     "WorkspaceCreate",
